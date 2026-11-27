@@ -49,7 +49,9 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    requested, ask. Queue mode: only Queued. Set Status "In production" and Owner = config/me.json name. Slug = short
    product id (e.g. `justdun-z12`); working folder `public/jobs/<slug>/`.
 2. **Get the material.** Download the job folder's `assets/` files (Google Drive tools) into `public/jobs/<slug>/assets/`.
-   Read the product link in Chrome (title, claims, colours/variants, photos). If Presenter names a portrait in the
+   Read the product link in Chrome (title, claims, colours/variants, photos). Fill the row's Product name and Colours /
+   variants from the page when they are empty or a placeholder in brackets. Shopee shows product pages only to a
+   logged-in Chrome: a "Login Required" / verify page means a person must log in to Shopee in this Chrome (hard stop). If Presenter names a portrait in the
    Presenters folder, download it.
 3. **Script and plan** → `public/jobs/<slug>/plan.json`: the claims used (quoted), presenter description (or the
    portrait), room, and 4 scenes, each one Vietnamese line of 12-18 words (~5 s) + a start-frame description:
