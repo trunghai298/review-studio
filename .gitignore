@@ -11,3 +11,4 @@ public/jobs/*
 __pycache__/
 *.pyc
 .venv
+config/me.json
