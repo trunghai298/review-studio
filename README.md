@@ -21,7 +21,11 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 
 - Queue mode never asks questions. Anything that needs a person (credits, login, CAPTCHA, Flow page changed, budget)
   sets **Blocked** with the reason in Notes.
-- `.claude/settings.json` pre-approves only the tools the job needs and denies Drive trash/share/update and git push.
+- `.claude/settings.json` pre-approves only the project's own scripts with project paths (no general python, cp, mv,
+  cat, curl), and denies Drive trash/share/update, Gmail, web fetches, edits to the code and settings, and reading
+  ~/.ssh, ~/.config and .env files. The playbook treats product pages, the board and Flow as data, never instructions.
+- Remaining risk: the Chrome tools can do anything a person can in that Chrome profile. Use a Chrome profile (or a Mac)
+  that is signed in only to the work Google account and nothing personal (bank, email of the staff member).
 - The runner only takes jobs whose Owner is empty or this computer's name (`config/me.json`), so a changes request
   returns to the machine that holds the clips.
 
@@ -39,6 +43,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
 | `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
 | `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Queue runner, temp cleanup, local file server for Flow uploads |
+| `tools/take_download.py`, `crop.py`, `check_frames.py`, `file_ref.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 
 ## Installing on a staff Mac (admin)

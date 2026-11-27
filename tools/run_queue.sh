@@ -14,5 +14,5 @@ NEXT=$(claude -p --model haiku "Using the Google Sheets tools, read the Jobs tab
 [ -z "$NEXT" ] && exit 0
 echo "== $(date '+%F %T') job #$NEXT starts ($ME)" >> "$LOG"
 # 2) make it, unattended
-claude -p --chrome "make job #$NEXT (queue mode: unattended; follow the make-review-video skill; never ask, decide by its rules, use Blocked for hard stops)" < /dev/null >> "$LOG" 2>&1
+claude -p --chrome --disallowedTools "Bash(curl:*)" "WebFetch" -- "make job #$NEXT (queue mode: unattended; follow the make-review-video skill; never ask, decide by its rules, use Blocked for hard stops)" < /dev/null >> "$LOG" 2>&1
 echo "== $(date '+%F %T') job #$NEXT ended" >> "$LOG"
