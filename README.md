@@ -66,6 +66,6 @@ Commands for developers: `npm run studio` (preview), `npm run typecheck`, and th
 - **Remotion**: free only for individuals and companies of up to 3 people; a team of 4-5 needs a Remotion company
   licence (remotion.pro).
 - Music: Google Flow Music output, or TikTok's Commercial Music Library at posting.
-- No on-screen labels by default (`labels: true` in a job.json brings them back). Disclosure happens at posting:
+- No on-screen labels in the videos (the template keeps a `labels` switch, but the playbook never sets it). Disclosure happens at posting:
   TikTok's "AI-generated content" label and the commercial content / Shop disclosure on, plus the caption's AI +
   affiliate line (the playbook always writes it).

@@ -20,7 +20,8 @@ config/me.json (`name`). Python with numpy: `.venv/bin/python`. Everything runs 
   member, a celebrity) as a reference; crop product photos to the product (`.venv/bin/python tools/crop.py <slug> <file> x y w h <out>`).
 - The presenter only says what the listing claims (materials, features, sizes, colours as written). No invented personal
   experience ("I wore it for a week"), no results, no prices unless the job gives them, no health/medical claims.
-- Disclosure: the video has no on-screen labels by default (`labels: true` in job.json if the job asks for them), so the
+- Disclosure: never put on-screen AI or affiliate labels in the video (never set `labels` in job.json; Hai's rule,
+  2026-11-28), so the
   TikTok caption must always contain "Video dùng người dẫn do AI tạo. Có liên kết tiếp thị." and the board Notes must
   remind the poster to switch on TikTok's "AI-generated content" label and the commercial content / Shop disclosure.
 - Never buy credits, never click "Nâng cấp", never accept new terms or grant access, never solve a CAPTCHA, never type
