@@ -10,3 +10,4 @@ public/jobs/*
 !public/jobs/sample-justdun-z12/
 __pycache__/
 *.pyc
+.venv
