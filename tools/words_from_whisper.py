@@ -83,7 +83,10 @@ json.dump([{'w': w['w'], 's': round(w['s'], 3), 'e': round(w['e'], 3), 'p': w['p
 
 # 4. the check
 S = np.array([w['s'] for w in words])
-print(f'{len(words)} words, {S[0]:.2f}-{words[-1]["e"]:.2f} s, {len(words) / (S[-1] - S[0]) * 60:.0f} words/min -> {out}')
+if not words:
+    sys.exit('no words heard in this audio')
+span = max(S[-1] - S[0], 0.1)
+print(f'{len(words)} words, {S[0]:.2f}-{words[-1]["e"]:.2f} s, {len(words) / span * 60:.0f} words/min -> {out}')
 real = [(a, b) for a, b in pauses if b - a >= 0.25]
 off = []
 for a, b in real:
@@ -92,11 +95,14 @@ for a, b in real:
         off.append(S[j] - b)
 inside = sum(1 for a, b in real for s in S[(S > a + 0.05) & (S < b - 0.05)][:1])
 off = np.array(off)
-print(f'{len(real)} real pauses >= 0.25 s. Word start after each, minus the pause end: median {np.median(off):+.3f} s, '
-      f'10-90% {np.percentile(off, 10):+.3f}..{np.percentile(off, 90):+.3f} s, within 0.1 s: {np.mean(np.abs(off) <= 0.1):.0%}')
+if len(off):  # a short clip said in one breath has no real pause to measure against (crashed here before)
+    print(f'{len(real)} real pauses >= 0.25 s. Word start after each, minus the pause end: median {np.median(off):+.3f} s, '
+          f'10-90% {np.percentile(off, 10):+.3f}..{np.percentile(off, 90):+.3f} s, within 0.1 s: {np.mean(np.abs(off) <= 0.1):.0%}')
+else:
+    print(f'{len(real)} real pauses >= 0.25 s, none followed by a word: nothing to measure (said in one breath)')
 print(f'{inside} pauses have a word starting inside them')
 loud = ~quiet
-gaps = [(a, b) for a, b in zip(S, S[1:]) if b - a > 2.5 and loud[int(a * 100) + 50: int(b * 100)].mean() > 0.6]
+gaps = [(a, b) for a, b in zip(S, S[1:]) if b - a > 2.5 and loud[int(a * 100) + 50: int(b * 100)].mean() > 0.6] if len(S) > 1 else []
 print(f'{len(gaps)} stretches of voice over 2.5 s with no word start' + (f': {[(round(a, 1), round(b, 1)) for a, b in gaps[:8]]}' if gaps else ''))
 segs = [s['text'].strip() for s in d['transcription']]
 rep = [(t, c) for t, c in Counter(segs).items() if c >= 3 and len(t) > 8]

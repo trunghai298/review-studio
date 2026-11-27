@@ -47,7 +47,11 @@ Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, 
 2. Vào **flowmusic.app**, đăng nhập cùng tài khoản.
 3. Vào **shopee.vn** (và trang bán hàng khác nhóm dùng) trong **cùng Chrome này**, đăng nhập. Nếu không, Shopee chặn
    Claude xem trang sản phẩm (hiện trang "Login Required").
-4. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
+4. Cho phép Chrome **tự động tải nhiều tệp** từ các trang Claude dùng (nếu không, Chrome chặn từ tệp thứ hai):
+   Chrome → **⋮** → **Cài đặt** → **Quyền riêng tư và bảo mật** → **Cài đặt trang web** → **Quyền bổ sung** →
+   **Tự động tải xuống** → ở mục "Được phép tự động tải nhiều tệp xuống" bấm **Thêm**, lần lượt thêm:
+   `flow.google.com`, `flowmusic.app`, `shopee.vn`.
+5. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
 
 ### Bước 6. Kiểm tra
 Nhấp đúp `2-Kiem-tra.command`.

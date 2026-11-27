@@ -5,6 +5,8 @@
       "Edit(./public/jobs/**)",
       "Bash(.venv/bin/python tools/render.py:*)",
       "Bash(.venv/bin/python tools/clip_words.py:*)",
+      "Bash(.venv/bin/python tools/tidy_job.py:*)",
+      "Bash(.venv/bin/python tools/save_image.py:*)",
       "Bash(python3 tools/serve_refs.py:*)",
       "Bash(.venv/bin/python tools/take_download.py:*)",
       "Bash(.venv/bin/python tools/crop.py:*)",

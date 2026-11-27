@@ -72,10 +72,11 @@ window.__startFrame = async (titlePrefix) => {
   const add = __byText('Thêm vào câu lệnh'); if (!add) return 'no add button';
   add.click(); await __sleep(1000); return 'ok';
 };
-window.__speak = (line, action) => `The young woman looks straight into the camera and says in Vietnamese, in a bright, warm, natural voice with a northern Vietnamese accent, clearly and at a relaxed pace: "${line}" ${action} Casual handheld smartphone feel with very slight camera movement, natural daylight. Only her voice; no background music, no subtitles, no text on screen.`;
-window.__clip = async (frameTitle, line, action) => {
+window.__speak = (line, action, who = 'young woman') => `The ${who} looks straight into the camera and says in Vietnamese, in a bright, warm, natural voice with a northern Vietnamese accent, clearly and at a relaxed pace: "${line}" ${action} Casual handheld smartphone feel with very slight camera movement, natural daylight. Only the presenter's voice; no background music, no subtitles, no text on screen.`;
+// who = how the presenter is described, e.g. 'young woman', 'young man' (match plan.json's presenter).
+window.__clip = async (frameTitle, line, action, who = 'young woman') => {
   const r = await __startFrame(frameTitle); if (r !== 'ok') return 'FRAME FAIL ' + r;
-  __setText(__speak(line, action)); __box().focus(); return 'READY clip - now press End, Return';
+  __setText(__speak(line, action, who)); __box().focus(); return 'READY clip - now press End, Return';
 };
 
 // Still generating? (percent badges on screen) and any error text.

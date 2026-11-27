@@ -43,7 +43,8 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
 | `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
 | `tools/render.py`, `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Render + master + check frames for a slug; queue runner, temp cleanup, local file server for Flow uploads |
-| `tools/take_download.py`, `crop.py`, `check_frames.py`, `file_ref.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project |
+| `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts |
+| `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 
 ## Installing on a staff Mac (admin)

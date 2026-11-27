@@ -50,7 +50,9 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
 1. **Take the job.** Read the row with the Google Sheets tools. Interactive: if Status isn't New, Queued or Changes
    requested, ask. Queue mode: only Queued. Set Status "In production" and Owner = config/me.json name. Slug = short
    product id (e.g. `justdun-z12`); working folder `public/jobs/<slug>/`.
-2. **Get the material.** Download the job folder's `assets/` files (Google Drive tools) into `public/jobs/<slug>/assets/`.
+2. **Get the material.** Download the job folder's `assets/` files (Google Drive tools) into `public/jobs/<slug>/assets/`. Save the listing's
+   product photos there with `.venv/bin/python tools/save_image.py <slug> <image url from the page> photoN.jpg` (no Chrome
+   download needed; skip photos with a real person's face); a file already in Downloads: `tools/take_download.py <slug> "<name>" assets/<file>`.
    Read the product link in Chrome (title, claims, colours/variants, photos). Fill the row's Product name and Colours /
    variants from the page when they are empty or a placeholder in brackets. Shopee shows product pages only to a
    logged-in Chrome: a "Login Required" / verify page means a person must log in to Shopee in this Chrome (hard stop). If Presenter names a portrait in the
@@ -65,14 +67,15 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    the portrait). Settings: Hình ảnh, 9:16, Nano Banana, x2. Frame 1 = presenter + product ref; frames 2-4 = frame 1 +
    product ref (`__ready(refs, prompt)`, then a real End + Return). Pick takes: product shape/colour/details match the
    listing, same face in every frame, no text. Queue mode: pick by those checks; note which.
-5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. `__clip(frameTitle, line, action)` +
+5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. `__clip(frameTitle, line, action, who)` (who = the presenter as in plan.json, e.g. 'young man') +
    End + Return per scene. Download each (row "Tải xuống") and move it in with
    `.venv/bin/python tools/take_download.py <slug> "<part of the file name>" clipN.mp4`. Check:
    `.venv/bin/python tools/clip_words.py <slug> N "<line>"` (writes clipN-words.json).
    Wrong or garbled → regenerate once; still wrong → hard stop.
 6. **job.json** (`public/jobs/<slug>/job.json`, shape in src/ReviewVideo.tsx, example public/jobs/sample-justdun-z12/):
    product title/subtitle/accent, the 4 clips with `words`, `from` to skip a silent start, `to` = last word end + ~0.8 s
-   (total 25-30 s), swatches, end card, `keep` (two-syllable words captions must not split).
+   (total 25-30 s), swatches (`[hex, name]` per colour; for sizes or variants without their own colour use `""` as
+   hex: they show as plain labels), end card, `keep` (two-syllable words captions must not split).
 7. **Music.** If Flow Music (flowmusic.app) is logged in: make a soft instrumental for the "Music mood" ("No vocals,
    about 30 seconds"), ⋯ → Download → MP3, then `tools/take_download.py <slug> "<title>" music.mp3`. If not logged in or the download doesn't
    start: no music (note it; not a hard stop).
@@ -85,7 +88,8 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    job's `output/` (Google Drive tools; the file reference comes from `.venv/bin/python tools/file_ref.py out/<file>`;
    the connector takes ~7 MB max).
    Board: Final video = Drive link, TikTok caption = Drive link, Flow credits used, Notes = decisions made, Status
-   "Ready for review". Close the Flow tab, stop serve_refs.py (`pkill -f serve_refs.py`). The full-quality
+   "Ready for review". Run `.venv/bin/python tools/tidy_job.py <slug>` (removes loose files the job doesn't use), close the Flow tab, stop
+   serve_refs.py (`pkill -f serve_refs.py`). The full-quality
    `out/<slug>.mp4` stays on this computer for posting.
 
 ## Changes requested

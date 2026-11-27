@@ -15,7 +15,7 @@ export type ReviewJob = {
   slug: string;
   product: { title: string; subtitle: string; accent?: string }; // the name card over the opening
   clips: ReviewClip[]; // presenter clips in order; from/to = the part used (s)
-  swatches?: [string, string][]; // [hex, name] shown during the last clip (colour or variant choices)
+  swatches?: [string, string][]; // [hex, name] shown during the last clip; hex "" (e.g. sizes) = plain label
   card?: { from: number; to: number }; // when the product card shows (s, from the start)
   end: { title: string; line: string; seconds?: number }; // end card; "\n" in the title breaks the line
   keep?: string[]; // two-syllable words the captions must not split
@@ -48,6 +48,8 @@ export const ReviewVideo: React.FC<ReviewJob> = (job) => {
   const accent = job.product.accent ?? '#7A1E2B';
   const card = job.card ?? { from: 0.6, to: 5.2 };
   const c = job.clips[i];
+  // sizes or variants without their own colour ("" as hex, or all the same colour) show as plain labels, not circles
+  const plainSwatches = !!job.swatches?.length && job.swatches.every(([hex]) => !hex || hex === job.swatches![0][0]);
   return (
     <AbsoluteFill style={{ backgroundColor: INK }}>
       {job.clips.map((clip, k) => (
@@ -72,8 +74,10 @@ export const ReviewVideo: React.FC<ReviewJob> = (job) => {
       ) : null}
       {/* colour / variant swatches during the last clip */}
       {job.swatches?.length && f >= S[S.length - 1] && f < END ? (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center', gap: 22 }}>
-          {job.swatches.map(([hex, name]) => (
+        <div style={{ position: 'absolute', left: 0, right: 0, top: plainSwatches ? 175 : 300, display: 'flex', justifyContent: 'center', gap: 22 }}>
+          {job.swatches.map(([hex, name]) => plainSwatches ? (
+            <div key={name} style={{ ...pill, fontSize: 40, padding: '12px 28px', background: 'rgba(246,242,234,0.94)', color: '#1A1A1E' }}>{name}</div>
+          ) : (
             <div key={name} style={{ textAlign: 'center' }}>
               <div style={{ width: 96, height: 96, borderRadius: 48, background: hex, border: '5px solid rgba(255,255,255,0.9)', boxShadow: '0 6px 20px rgba(0,0,0,0.4)' }} />
               <div style={{ ...pill, fontSize: 24, padding: '6px 14px', marginTop: 10 }}>{name}</div>
