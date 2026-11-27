@@ -8,3 +8,5 @@ models/
 # job working folders stay local; the sample job is kept so a fresh install can test a render
 public/jobs/*
 !public/jobs/sample-justdun-z12/
+__pycache__/
+*.pyc
