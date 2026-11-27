@@ -103,4 +103,5 @@ Nhấp đúp `3-Lam-video.command`, gõ **số job** (ví dụ `12`), Enter. C�
 ### Nguyên tắc
 - Người dẫn luôn là **người AI hư cấu**. Không dùng ảnh người thật (người mẫu trong shop, đồng nghiệp, người nổi tiếng).
 - Video chỉ nói điều **trang sản phẩm ghi**. Không bịa trải nghiệm, giá, công dụng sức khỏe.
-- Nhãn "Người dẫn do AI tạo" và "Có liên kết tiếp thị" luôn hiện trên video. Không xóa.
+- Video không có nhãn trên hình, nên khi đăng **BẮT BUỘC** bật "Nội dung do AI tạo" và khai báo nội dung thương mại /
+  gắn link Shop của TikTok, và giữ dòng "Video dùng người dẫn do AI tạo. Có liên kết tiếp thị." trong caption.

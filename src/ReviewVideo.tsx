@@ -6,8 +6,9 @@ import { Captions, chunkPhrases, INK, SANS, Word, wordsBetween } from './caption
 // product comes from the job's job.json (public/jobs/<slug>/job.json), passed as props:
 //   npx remotion render src/index.ts ReviewVideo out/<slug>-raw.mp4 --props=public/jobs/<slug>/job.json
 // then tools/master_review.py adds the music and brings it to -14 LUFS.
-// The AI-presenter label and the affiliate disclosure are always on and have no switch: TikTok requires the AI label for
-// realistic AI people, and affiliate posts need the disclosure.
+// On-screen AI-presenter and affiliate labels are off by default (`labels: true` in job.json shows them). Without them the
+// disclosure comes from TikTok at posting: the "AI-generated content" label and the commercial content / Shop link
+// disclosure must be switched on, and the caption keeps its AI + affiliate line.
 
 export type ReviewClip = { file: string; line: string; from?: number; to: number; words: Word[] };
 export type ReviewJob = {
@@ -18,6 +19,7 @@ export type ReviewJob = {
   card?: { from: number; to: number }; // when the product card shows (s, from the start)
   end: { title: string; line: string; seconds?: number }; // end card; "\n" in the title breaks the line
   keep?: string[]; // two-syllable words the captions must not split
+  labels?: boolean; // show the on-screen AI + affiliate labels (default off)
 };
 
 const FPS = 30;
@@ -86,11 +88,12 @@ export const ReviewVideo: React.FC<ReviewJob> = (job) => {
           <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 44, color: '#D8D2C8' }}>{job.end.line}</div>
         </AbsoluteFill>
       ) : null}
-      {/* always on */}
+      {job.labels ? (
       <div style={{ position: 'absolute', left: 40, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12 }}>
         <div style={pill}><span style={{ fontSize: 26 }}>✦</span>{LABEL_AI}</div>
         <div style={{ ...pill, fontSize: 26, background: 'rgba(122,30,43,0.78)' }}>{LABEL_AFFILIATE}</div>
       </div>
+      ) : null}
     </AbsoluteFill>
   );
 };

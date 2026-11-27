@@ -65,5 +65,6 @@ Commands for developers: `npm run studio` (preview), `npm run typecheck`, and th
 - **Remotion**: free only for individuals and companies of up to 3 people; a team of 4-5 needs a Remotion company
   licence (remotion.pro).
 - Music: Google Flow Music output, or TikTok's Commercial Music Library at posting.
-- Every video carries the AI-presenter label and the affiliate disclosure (built in, no switch); turn on TikTok's
-  "AI-generated content" setting when posting.
+- No on-screen labels by default (`labels: true` in a job.json brings them back). Disclosure happens at posting:
+  TikTok's "AI-generated content" label and the commercial content / Shop disclosure on, plus the caption's AI +
+  affiliate line (the playbook always writes it).
