@@ -45,7 +45,9 @@ Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, 
 ### Bước 5. Mở Google Flow một lần
 1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.
 2. Vào **flowmusic.app**, đăng nhập cùng tài khoản.
-3. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
+3. Vào **shopee.vn** (và trang bán hàng khác nhóm dùng) trong **cùng Chrome này**, đăng nhập. Nếu không, Shopee chặn
+   Claude xem trang sản phẩm (hiện trang "Login Required").
+4. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
 
 ### Bước 6. Kiểm tra
 Nhấp đúp `2-Kiem-tra.command`.
