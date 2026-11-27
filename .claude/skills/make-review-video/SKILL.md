@@ -1,0 +1,85 @@
+---
+name: make-review-video
+description: Make a 25-30 s 9:16 TikTok product-review video for a job on the team's Review Jobs board (Google Sheet + a Drive folder per job), with a fictional, labelled AI presenter made in Google Flow, Omni Flash talking clips, and the Remotion ReviewVideo template. Use when someone says "make job #N", "làm job số N", "run the queue", or the runner asks for a queued job.
+---
+
+# Make a review video from the job board
+
+Two ways this runs:
+- **Interactive**: a staff member says "make job #N". Work through it; you may ask a question only where this file says
+  "ask" (interactive only).
+- **Queue mode** (unattended): the runner (tools/run_queue.sh) says "make job #N (queue mode …)". Never ask anything,
+  never wait for an answer. Decide by the rules below, write each decision into the job's Notes, and if a hard stop
+  is hit, set Status = **Blocked** with the reason and stop. Nobody is watching.
+
+Board: config/board.json (spreadsheet id, Jobs tab, Drive folder ids, credit budget). This computer's staff name:
+config/me.json (`name`). Python with numpy: `.venv/bin/python`. Everything runs from the review-studio folder.
+
+## Rules that are never skipped
+- The presenter is a fictional AI person made in Flow. Never use a real person's face (the listing's model, a staff
+  member, a celebrity) as a reference; crop product photos to the product (`sips --cropToHeightWidth` or a Python crop).
+- The presenter only says what the listing claims (materials, features, sizes, colours as written). No invented personal
+  experience ("I wore it for a week"), no results, no prices unless the job gives them, no health/medical claims.
+- The template's "Người dẫn do AI tạo" and "Có liên kết tiếp thị (affiliate)" labels stay on for the whole video.
+- Never buy credits, never click "Nâng cấp", never accept new terms or grant access, never solve a CAPTCHA, never type
+  a password. Never post to TikTok. Never delete anything on Drive.
+- Budget per job: `credit_budget_per_job` Flow credits (pictures 0; each 720p 8 s Omni clip 24). Don't go over.
+
+## Hard stops (queue mode: Status = Blocked + reason in Notes, then stop; interactive: tell the staff member)
+- Flow shows "Không có đủ tín dụng" (not enough credits) or the budget would be exceeded.
+- A Google / Flow / Flow Music login page, a CAPTCHA, or a permission prompt appears.
+- Flow's page no longer matches tools/flow_helpers.js (a helper keeps failing after one reload).
+- The product link can't be read and the assets folder has no usable product photo.
+- A clip is still wrong after one regeneration.
+
+## The board
+Jobs tab columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle · Presenter ·
+Colours / variants · Affiliate link · Music mood · Notes · Final video · TikTok caption · Approved by · Posted date ·
+Flow credits used. Statuses: New → Queued (ready for a runner) → In production → Ready for review →
+(Changes requested →) Approved → Posted; Blocked = needs a person. Drive: one folder per job ("#NNN – <product>")
+with `assets/` and `output/`; the Presenters folder holds approved presenter portraits to reuse.
+
+## Steps
+1. **Take the job.** Read the row with the Google Sheets tools. Interactive: if Status isn't New, Queued or Changes
+   requested, ask. Queue mode: only Queued. Set Status "In production" and Owner = config/me.json name. Slug = short
+   product id (e.g. `justdun-z12`); working folder `public/jobs/<slug>/`.
+2. **Get the material.** Download the job folder's `assets/` files (Google Drive tools) into `public/jobs/<slug>/assets/`.
+   Read the product link in Chrome (title, claims, colours/variants, photos). If Presenter names a portrait in the
+   Presenters folder, download it.
+3. **Script and plan** → `public/jobs/<slug>/plan.json`: the claims used (quoted), presenter description (or the
+   portrait), room, and 4 scenes, each one Vietnamese line of 12-18 words (~5 s) + a start-frame description:
+   1 hook: holds the product up + a question or benefit · 2 wearing/using it: the main claim · 3 close-up: a detail ·
+   4 variants/colours + "Link mình để trong phần mô tả nha!". Follow "Idea / angle"; drop any asked-for claim the
+   listing doesn't make (note it).
+4. **Pictures in Flow.** New Flow project "Job #N – <product>". Paste tools/flow_helpers.js into the tab. Serve the
+   assets (`python3 tools/serve_refs.py public/jobs/<slug>/assets &`) and `__upload` the cropped product photo(s) (and
+   the portrait). Settings: Hình ảnh, 9:16, Nano Banana, x2. Frame 1 = presenter + product ref; frames 2-4 = frame 1 +
+   product ref (`__ready(refs, prompt)`, then a real End + Return). Pick takes: product shape/colour/details match the
+   listing, same face in every frame, no text. Queue mode: pick by those checks; note which.
+5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. `__clip(frameTitle, line, action)` +
+   End + Return per scene. Download each (row "Tải xuống") and move it to `public/jobs/<slug>/clipN.mp4`. Check:
+   `.venv/bin/python tools/clip_words.py public/jobs/<slug>/clipN.mp4 "<line>" > public/jobs/<slug>/clipN-words.json`.
+   Wrong or garbled → regenerate once; still wrong → hard stop.
+6. **job.json** (`public/jobs/<slug>/job.json`, shape in src/ReviewVideo.tsx, example public/jobs/sample-justdun-z12/):
+   product title/subtitle/accent, the 4 clips with `words`, `from` to skip a silent start, `to` = last word end + ~0.8 s
+   (total 25-30 s), swatches, end card, `keep` (two-syllable words captions must not split).
+7. **Music.** If Flow Music (flowmusic.app) is logged in: make a soft instrumental for the "Music mood" ("No vocals,
+   about 30 seconds"), ⋯ → Download → MP3 → `public/jobs/<slug>/music.mp3`. If not logged in or the download doesn't
+   start: no music (note it; not a hard stop).
+8. **Render and master.**
+   `npx remotion render src/index.ts ReviewVideo out/<slug>-raw.mp4 --props=public/jobs/<slug>/job.json`
+   `python3 tools/master_review.py out/<slug>-raw.mp4 out/<slug>.mp4 --music public/jobs/<slug>/music.mp3 --review-copy out/<slug>-review.mp4`
+   (drop `--music` if none). Check frames at 3, 9, 15, 21 s and the end card (`ffmpeg -ss T -i … -frames:v 1`): labels
+   on, captions right, card not over the face. Then `tools/cleanup.sh` (temporary render bundles, ~3 GB each).
+9. **Deliver.** Caption to `out/<slug>-tiktok.md`: hook line, product, "Link trong phần mô tả", "Video dùng người dẫn do
+   AI tạo. Có liên kết tiếp thị.", 4-6 hashtags incl. #affiliate. Upload `out/<slug>-review.mp4` and the caption to the
+   job's `output/` (Google Drive tools, file reference `sha256:<hash>:<absolute path>`; the connector takes ~7 MB max).
+   Board: Final video = Drive link, TikTok caption = Drive link, Flow credits used, Notes = decisions made, Status
+   "Ready for review". Close the Flow tab, stop serve_refs.py (`pkill -f serve_refs.py`). The full-quality
+   `out/<slug>.mp4` stays on this computer for posting.
+
+## Changes requested
+A job comes back as "Changes requested", or as "Queued" while it already has a Final video and a reviewer's note in
+Notes: it is a changes job, made on the computer named in Owner (its clips are in `public/jobs/<slug>/`). Read the
+reviewer's note. Redo only what it asks (a line → that clip; a look → that frame + its clip; text → job.json),
+re-render, upload the new review copy, Status back to "Ready for review".

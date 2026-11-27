@@ -1,0 +1,64 @@
+# Review Studio
+
+30-second 9:16 TikTok product-review videos with a labelled, fictional AI presenter. A job goes on a Google Sheet; a
+Mac with Claude Code, Claude in Chrome and Google Flow makes the video start to finish (presenter pictures and
+talking clips in Flow, captions, music and labels in Remotion) and puts a review copy back on the board.
+
+Staff guide (Vietnamese, step by step): **[HUONG-DAN.md](HUONG-DAN.md)**.
+
+## How it works
+
+```
+Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queue.sh (every 10 min, launchd)
+  + Drive folder per job                                   │  claude -p --model haiku  → which job?
+    (assets/, output/)                                     ▼
+                                              claude -p --chrome "make job #N (queue mode)"
+                                                 = .claude/skills/make-review-video/SKILL.md
+                                                 Flow pictures + Omni clips → clip_words.py (Whisper timing)
+                                                 → job.json → Remotion ReviewVideo → master_review.py
+                                                 → review copy + caption to Drive, Status = Ready for review
+```
+
+- Queue mode never asks questions. Anything that needs a person (credits, login, CAPTCHA, Flow page changed, budget)
+  sets **Blocked** with the reason in Notes.
+- `.claude/settings.json` pre-approves only the tools the job needs and denies Drive trash/share/update and git push.
+- The runner only takes jobs whose Owner is empty or this computer's name (`config/me.json`), so a changes request
+  returns to the machine that holds the clips.
+
+## Files
+
+| Path | What |
+|---|---|
+| `1-Cai-dat.command` … `6-Xem-nhat-ky.command` | Double-click tools for staff: install, check, make one job, queue on/off, log |
+| `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode) |
+| `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
+| `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
+| `config/me.json` | This computer's staff name (made by setup, not in git) |
+| `src/ReviewVideo.tsx`, `src/captions.tsx` | The Remotion template (labels always on) and word-timed captions |
+| `tools/flow_helpers.js` | Helpers pasted into the Google Flow tab (upload refs, prompts, clips, progress) |
+| `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
+| `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
+| `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Queue runner, temp cleanup, local file server for Flow uploads |
+| `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
+
+## Installing on a staff Mac (admin)
+
+1. Get the folder onto the Mac: `git clone git@github.com:<owner>/review-studio.git ~/Documents/review-studio`, or on
+   GitHub **Code → Download ZIP**, unzip into Documents and rename the folder to `review-studio`.
+2. Sit with the staff member through HUONG-DAN.md part A (about 45 minutes): setup script, Claude login, Chrome
+   extension, Drive + Sheets connectors, Flow login, `2-Kiem-tra.command` until all green.
+3. Share the Drive folder "Review Jobs" with their Google account as **Editor**.
+4. Updates later: `git pull` in the folder (or replace the folder, keeping `config/me.json`), then run
+   `1-Cai-dat.command` again.
+
+Commands for developers: `npm run studio` (preview), `npm run typecheck`, and the render line in `src/Root.tsx`.
+
+## Costs and licences
+
+- Per seat: a Claude plan with Claude Code (Max recommended; Chrome automation is token-heavy) and Google AI Ultra
+  (Flow credits; one job ≈ 100 credits: pictures are free, each 720p 8 s Omni clip is 24).
+- **Remotion**: free only for individuals and companies of up to 3 people; a team of 4-5 needs a Remotion company
+  licence (remotion.pro).
+- Music: Google Flow Music output, or TikTok's Commercial Music Library at posting.
+- Every video carries the AI-presenter label and the affiliate disclosure (built in, no switch); turn on TikTok's
+  "AI-generated content" setting when posting.

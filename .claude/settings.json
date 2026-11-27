@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)", "Edit(./**)", "Write(./**)", "Read(~/Downloads/**)",
+      "Bash(ffmpeg:*)", "Bash(ffprobe:*)", "Bash(whisper-cli:*)", "Bash(sips:*)",
+      "Bash(npx remotion:*)", "Bash(npx tsc:*)",
+      "Bash(.venv/bin/python:*)", "Bash(python3 tools/:*)",
+      "Bash(tools/cleanup.sh)", "Bash(pkill -f serve_refs.py)",
+      "Bash(mkdir:*)", "Bash(mv:*)", "Bash(cp:*)", "Bash(ls:*)", "Bash(cat:*)", "Bash(shasum:*)", "Bash(stat:*)", "Bash(date:*)",
+      "Bash(curl -s http://127.0.0.1:8765:*)",
+      "mcp__claude_ai_Google_Sheets",
+      "mcp__claude_ai_Google_Drive__search_files", "mcp__claude_ai_Google_Drive__get_file_metadata",
+      "mcp__claude_ai_Google_Drive__download_file_content", "mcp__claude_ai_Google_Drive__read_file_content",
+      "mcp__claude_ai_Google_Drive__create_file",
+      "mcp__claude-in-chrome"
+    ],
+    "deny": [
+      "mcp__claude_ai_Google_Drive__trash_file", "mcp__claude_ai_Google_Drive__share_file", "mcp__claude_ai_Google_Drive__update_file",
+      "Bash(sudo:*)", "Bash(rm -rf /:*)", "Bash(git push:*)", "Bash(git reset:*)",
+      "Read(./.env)", "Read(~/.ssh/**)"
+    ]
+  }
+}

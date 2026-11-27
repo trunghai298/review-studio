@@ -1,0 +1,22 @@
+{
+  "name": "review-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TikTok product-review videos with a labelled AI presenter: Google Flow pictures and Omni Flash clips, finished in Remotion, driven by Claude Code from a Google Sheet job board.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/index.ts ReviewVideo"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.530",
+    "@remotion/google-fonts": "4.0.530",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.530"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.8.2"
+  }
+}

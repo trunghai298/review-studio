@@ -1,0 +1,44 @@
+"""Word timings for one presenter clip, spelled like the script (for the review template's captions).
+
+  .venv/bin/python tools/clip_words.py <clip.mp4> "<the line she says>"      (from the review-studio folder)
+Prints the clip's words as JSON (paste into job.json clips[n].words) and how they compare with the script.
+Whisper times the words (DTW); the text then comes from the script wherever the two line up word for word, so names
+and numbers read as written ("JUSTDUN", "Năm") even when Whisper hears "Just Done" or "5". Needs whisper-cli, ffmpeg,
+the Whisper model in models/ (setup downloads it) and the project venv (.venv/bin/python, has numpy).
+"""
+import difflib, json, re, subprocess, sys, tempfile
+from pathlib import Path
+
+clip, line = sys.argv[1], sys.argv[2]
+model = sys.argv[3] if len(sys.argv) > 3 else str(Path(__file__).resolve().parent.parent / 'models' / 'ggml-large-v3-q5_0.bin')
+norm = lambda w: re.sub(r'[^\w]', '', w.lower())
+with tempfile.TemporaryDirectory() as td:
+    wav, base = f'{td}/a.wav', f'{td}/a'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', clip, '-ar', '16000', '-ac', '1', wav], check=True)
+    subprocess.run(['whisper-cli', '-m', model, '-f', wav, '-l', 'vi', '--dtw', 'large.v3', '-nfa', '-ojf', '-of', base],
+                   check=True, capture_output=True)
+    out = f'{td}/words.json'
+    subprocess.run([sys.executable, '-I', str(Path(__file__).resolve().parent / 'words_from_whisper.py'), f'{base}.json', clip, out], check=True, capture_output=True)
+    words = json.loads(Path(out).read_text())
+script = [(m.group(1), m.group(2)) for m in re.finditer(r'(\S+?)([.,?!:;…]*)(?:\s+|$)', line.strip())]
+a, b = [norm(w['w']) for w in words], [norm(w) for w, _ in script]
+fixed, notes, out = 0, [], []
+for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+    heard, said = words[i1:i2], script[j1:j2]
+    if op == 'replace' and heard and said:  # e.g. "Just Done" -> "JUSTDUN": spread the heard span over the script words
+        t0, t1 = heard[0]['s'], heard[-1]['e']
+        for k, (sw, sp) in enumerate(said):
+            out.append({'w': sw, 's': round(t0 + (t1 - t0) * k / len(said), 3), 'e': round(t0 + (t1 - t0) * (k + 1) / len(said), 3), 'p': sp})
+        fixed += 1
+        if len(heard) != len(said):
+            notes.append(f"heard '{' '.join(x['w'] for x in heard)}' timed as '{' '.join(w for w, _ in said)}'")
+    elif op == 'equal':
+        for w, (sw, sp) in zip(heard, said):
+            fixed += w['p'] != sp
+            out.append({**w, 'w': sw, 'p': sp})
+    else:  # Whisper heard extra words, or missed some: keep what she actually said, and say so
+        out += heard
+        notes.append(f"{op}: heard '{' '.join(x['w'] for x in heard) or '-'}', script '{' '.join(w for w, _ in said) or '-'}'")
+words = out
+print(json.dumps(words, ensure_ascii=False))
+print(f'{len(words)} words, {words[0]["s"]:.2f}-{words[-1]["e"]:.2f} s; {fixed} spelled from the script' + ''.join(f'\n  check {n}' for n in notes), file=sys.stderr)

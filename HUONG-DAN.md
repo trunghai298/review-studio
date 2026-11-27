@@ -1,0 +1,104 @@
+# Hướng dẫn Review Studio (cho nhân viên)
+
+Review Studio tự làm video review sản phẩm 30 giây cho TikTok. Bạn chỉ cần điền công việc lên **bảng Google Sheet**,
+máy tính sẽ tự làm phần còn lại: tạo người dẫn AI, quay, ghép phụ đề, nhạc, rồi để video lên Google Drive cho bạn xem.
+
+> Không cần biết lập trình. Mọi việc là **nhấp đúp** vào các file có số 1, 2, 3... trong thư mục này.
+
+---
+
+## PHẦN A. CÀI ĐẶT (làm 1 lần, khoảng 45 phút, quản lý sẽ ngồi cùng bạn)
+
+### Trước khi bắt đầu, cần có
+- Một máy **Mac** (MacBook / iMac / Mac mini), còn trống ít nhất **15 GB**.
+- **Tài khoản Claude** (gói Max) do quản lý cấp: email + cách đăng nhập.
+- **Tài khoản Google** có gói **Google AI Ultra** do quản lý cấp.
+- Thư mục **review-studio** này, đặt trong thư mục **Tài liệu (Documents)**.
+
+### Bước 1. Chạy cài đặt tự động
+1. Mở thư mục **review-studio**.
+2. **Nhấp chuột phải** vào `1-Cai-dat.command` → chọn **Mở (Open)** → bấm **Mở** lần nữa.
+   (Lần đầu máy Mac hỏi "có chắc muốn mở không" vì file không đến từ App Store. Đây là bình thường.)
+3. Một cửa sổ chữ đen/trắng (Terminal) hiện ra và tự chạy. Nếu nó hỏi **Password**: gõ mật khẩu máy Mac rồi Enter.
+   Khi gõ, chữ **không hiện ra**. Vẫn bình thường, cứ gõ xong rồi Enter.
+4. Khi nó hỏi **tên của bạn**: gõ tên (ví dụ `Lan`) rồi Enter.
+5. Chờ đến khi thấy chữ **XONG**. Lần đầu mất 10-20 phút (tải khoảng 2 GB).
+
+### Bước 2. Đăng nhập Claude (ngay trong cửa sổ cài đặt)
+Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, rồi:
+1. Chọn đăng nhập bằng **tài khoản Claude** (Claude account with subscription).
+2. Trình duyệt mở ra: đăng nhập, bấm **Authorize / Cho phép**, quay lại cửa sổ.
+3. Khi được hỏi **có tin tưởng thư mục này không** (trust this folder): chọn **Yes**. (Bắt buộc, nếu không máy sẽ
+   không tự chạy được.)
+4. Khi thấy ô gõ chữ của Claude: gõ `/exit` rồi Enter.
+
+### Bước 3. Cài tiện ích Claude trong Chrome
+1. Mở **Google Chrome**, đăng nhập Chrome bằng **tài khoản Google công ty** (gói Ultra).
+2. Vào **claude.ai/chrome**, bấm **Add to Chrome / Thêm vào Chrome**.
+3. Bấm biểu tượng mảnh ghép 🧩 góc trên phải → ghim **Claude**. Bấm vào nó và đăng nhập cùng tài khoản Claude ở Bước 2.
+
+### Bước 4. Kết nối Google Drive và Google Sheets cho Claude
+1. Trong Chrome vào **claude.ai** → bấm tên bạn (góc dưới trái) → **Settings / Cài đặt** → **Connectors**.
+2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google công ty** → **Allow / Cho phép**.
+3. Làm tương tự với **Google Sheets**.
+
+### Bước 5. Mở Google Flow một lần
+1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.
+2. Vào **flowmusic.app**, đăng nhập cùng tài khoản.
+3. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
+
+### Bước 6. Kiểm tra
+Nhấp đúp `2-Kiem-tra.command`.
+- Dòng **xanh ✓** = ổn. Dòng **đỏ ✗** = chưa xong, ngay bên dưới có ghi phải làm bước nào.
+- Khi tất cả xanh, nó hỏi có làm thử video mẫu không: bấm `y`. Khoảng 2 phút sau video mẫu tự mở ra.
+
+**Xong phần cài đặt!**
+
+---
+
+## PHẦN B. LÀM VIDEO HẰNG NGÀY
+
+### Cách 1: Để máy tự làm (khuyên dùng)
+1. Nhấp đúp `4-Bat-chay-tu-dong.command` (**chỉ làm 1 lần**). Từ giờ cứ 10 phút máy tự xem bảng.
+2. Trên bảng **Review Jobs board**, thêm 1 dòng cho sản phẩm (xem tab **How to** trên bảng), rồi chọn
+   **Status = Queued**.
+3. Đi làm việc khác. Khoảng 20-30 phút sau Status thành **Ready for review**, video nằm trong thư mục `output` của job.
+
+### Cách 2: Tự bấm làm 1 job
+Nhấp đúp `3-Lam-video.command`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
+
+### Trong lúc máy đang làm
+- **Đừng bấm vào cửa sổ Chrome** Claude đang dùng, đừng tắt máy, đừng gập máy.
+- Muốn lướt web riêng: dùng **một hồ sơ Chrome khác** (góc trên phải Chrome → biểu tượng người → Thêm).
+
+### Khi video xong
+1. Mở thư mục `output` của job trên Drive, xem video.
+2. Ổn → Status = **Approved**. Cần sửa → Status = **Changes requested**, ghi cần sửa gì vào **Notes**, rồi đặt
+   lại **Queued**. Máy sửa đúng chỗ đó thôi.
+3. **Đăng TikTok** bằng bản chất lượng cao trên máy bạn: thư mục `review-studio/out/` (file **không có** chữ
+   `-review`). Khi đăng: **BẬT "Nội dung do AI tạo"**, gắn **link affiliate**, dán caption trong output.
+   Rồi Status = **Posted** và điền ngày đăng.
+
+---
+
+## PHẦN C. KHI CÓ VẤN ĐỀ
+
+| Bạn thấy | Làm gì |
+|---|---|
+| Status = **Blocked** | Đọc lý do ở cột **Notes**. Xử lý (bảng dưới), rồi đặt lại **Queued**. |
+| Notes ghi "hết tín dụng" / "not enough credits" | Báo quản lý. **Không tự mua tín dụng.** |
+| Notes ghi "đăng nhập" / "login" | Mở Chrome, vào flow.google.com, đăng nhập lại. |
+| Notes ghi "CAPTCHA" | Mở Chrome, làm CAPTCHA bằng tay, rồi đặt lại Queued. |
+| Đặt Queued mà 30 phút không thấy gì | Nhấp đúp `6-Xem-nhat-ky.command`, chụp màn hình gửi quản lý. Kiểm tra máy có ngủ không. |
+| Muốn tắt chạy tự động | Nhấp đúp `5-Tat-chay-tu-dong.command`. |
+| Bất kỳ dòng đỏ nào khi chạy file | Nhấp đúp `2-Kiem-tra.command`, làm theo dòng đỏ. Vẫn không được: chụp màn hình gửi quản lý. |
+
+### Cài đặt máy Mac nên làm (để máy tự chạy ban đêm)
+- **Cài đặt hệ thống → Màn hình khóa**: "Tắt màn hình khi không hoạt động" để bao lâu cũng được, nhưng
+  **Cài đặt hệ thống → Năng lượng / Pin → Tùy chọn**: bật **"Ngăn tự động ngủ khi màn hình tắt"** (khi cắm sạc).
+- Luôn **cắm sạc** khi để máy tự làm.
+
+### Nguyên tắc
+- Người dẫn luôn là **người AI hư cấu**. Không dùng ảnh người thật (người mẫu trong shop, đồng nghiệp, người nổi tiếng).
+- Video chỉ nói điều **trang sản phẩm ghi**. Không bịa trải nghiệm, giá, công dụng sức khỏe.
+- Nhãn "Người dẫn do AI tạo" và "Có liên kết tiếp thị" luôn hiện trên video. Không xóa.
