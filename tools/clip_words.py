@@ -10,7 +10,7 @@ import difflib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _paths import ROOT, slug
+from _paths import ROOT, exe, slug
 if len(sys.argv) != 4 or not sys.argv[2].isdigit():
     sys.exit('usage: clip_words.py <slug> <clip number> "<the line she says>"')
 job, n, line = ROOT / 'public/jobs' / slug(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -19,8 +19,8 @@ model = str(ROOT / 'models' / 'ggml-large-v3-q5_0.bin')
 norm = lambda w: re.sub(r'[^\w]', '', w.lower())
 with tempfile.TemporaryDirectory() as td:
     wav, base = f'{td}/a.wav', f'{td}/a'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', clip, '-ar', '16000', '-ac', '1', wav], check=True)
-    subprocess.run(['whisper-cli', '-m', model, '-f', wav, '-l', 'vi', '--dtw', 'large.v3', '-nfa', '-ojf', '-of', base],
+    subprocess.run([exe('ffmpeg'), '-v', 'error', '-y', '-i', clip, '-ar', '16000', '-ac', '1', wav], check=True)
+    subprocess.run([exe('whisper-cli'), '-m', model, '-f', wav, '-l', 'vi', '--dtw', 'large.v3', '-nfa', '-ojf', '-of', base],
                    check=True, capture_output=True)
     out = f'{td}/words.json'
     subprocess.run([sys.executable, '-I', str(Path(__file__).resolve().parent / 'words_from_whisper.py'), f'{base}.json', clip, out], check=True, capture_output=True)

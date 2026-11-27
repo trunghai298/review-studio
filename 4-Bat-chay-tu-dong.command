@@ -8,7 +8,8 @@ cat > "$P" <<PL
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>com.reviewstudio.runner</string>
-  <key>ProgramArguments</key><array><string>/bin/zsh</string><string>$PWD/tools/run_queue.sh</string></array>
+  <key>ProgramArguments</key><array><string>$PWD/.venv/bin/python</string><string>$PWD/tools/run_queue.py</string></array>
+  <key>WorkingDirectory</key><string>$PWD</string>
   <key>StartInterval</key><integer>600</integer>
   <key>StandardOutPath</key><string>$PWD/logs/launchd.log</string>
   <key>StandardErrorPath</key><string>$PWD/logs/launchd.log</string>

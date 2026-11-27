@@ -4,22 +4,27 @@ Review Studio tự làm video review sản phẩm 30 giây cho TikTok. Bạn ch�
 máy tính sẽ tự làm phần còn lại: tạo người dẫn AI, quay, ghép phụ đề, nhạc, rồi để video lên Google Drive cho bạn xem.
 
 > Không cần biết lập trình. Mọi việc là **nhấp đúp** vào các file có số 1, 2, 3... trong thư mục này.
+> **Máy Mac** dùng các file đuôi `.command`. **Máy Windows** dùng các file đuôi `.bat` cùng số (ví dụ `1-Cai-dat.bat`).
+> (Nếu Windows không hiện đuôi file: các file `.bat` có biểu tượng bánh răng.)
 
 ---
 
 ## PHẦN A. CÀI ĐẶT (làm 1 lần, khoảng 45 phút, quản lý sẽ ngồi cùng bạn)
 
 ### Trước khi bắt đầu, cần có
-- Một máy **Mac** (MacBook / iMac / Mac mini), còn trống ít nhất **15 GB**.
+- Một máy **Mac** hoặc **Windows 10/11**, còn trống ít nhất **15 GB**.
 - **Tài khoản Claude** (gói Max) do quản lý cấp: email + cách đăng nhập.
 - **Tài khoản Google** có gói **Google AI Ultra** do quản lý cấp.
 - Thư mục **review-studio** này, đặt trong thư mục **Tài liệu (Documents)**.
 
 ### Bước 1. Chạy cài đặt tự động
 1. Mở thư mục **review-studio**.
-2. **Nhấp chuột phải** vào `1-Cai-dat.command` → chọn **Mở (Open)** → bấm **Mở** lần nữa.
+2. **Máy Mac:** **nhấp chuột phải** vào `1-Cai-dat.command` → chọn **Mở (Open)** → bấm **Mở** lần nữa.
    (Lần đầu máy Mac hỏi "có chắc muốn mở không" vì file không đến từ App Store. Đây là bình thường.)
-3. Một cửa sổ chữ đen/trắng (Terminal) hiện ra và tự chạy. Nếu nó hỏi **Password**: gõ mật khẩu máy Mac rồi Enter.
+   **Máy Windows:** nhấp đúp `1-Cai-dat.bat`. Nếu hiện "Windows đã bảo vệ máy tính của bạn": bấm **Thông tin thêm**
+   (More info) → **Vẫn chạy** (Run anyway). Khi Windows hỏi "Bạn có muốn cho phép ứng dụng này thay đổi thiết bị?":
+   bấm **Có** (Yes). Câu hỏi này có thể hiện vài lần, mỗi lần cài một công cụ.
+3. Một cửa sổ chữ hiện ra và tự chạy. Trên Mac, nếu nó hỏi **Password**: gõ mật khẩu máy Mac rồi Enter.
    Khi gõ, chữ **không hiện ra**. Vẫn bình thường, cứ gõ xong rồi Enter.
 4. Khi nó hỏi **tên của bạn**: gõ tên (ví dụ `Lan`) rồi Enter.
 5. Chờ đến khi thấy chữ **XONG**. Lần đầu mất 10-20 phút (tải khoảng 2 GB).
@@ -54,7 +59,7 @@ Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, 
 5. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
 
 ### Bước 6. Kiểm tra
-Nhấp đúp `2-Kiem-tra.command`.
+Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
 - Dòng **xanh ✓** = ổn. Dòng **đỏ ✗** = chưa xong, ngay bên dưới có ghi phải làm bước nào.
 - Khi tất cả xanh, nó hỏi có làm thử video mẫu không: bấm `y`. Khoảng 2 phút sau video mẫu tự mở ra.
 
@@ -65,13 +70,13 @@ Nhấp đúp `2-Kiem-tra.command`.
 ## PHẦN B. LÀM VIDEO HẰNG NGÀY
 
 ### Cách 1: Để máy tự làm (khuyên dùng)
-1. Nhấp đúp `4-Bat-chay-tu-dong.command` (**chỉ làm 1 lần**). Từ giờ cứ 10 phút máy tự xem bảng.
+1. Nhấp đúp `4-Bat-chay-tu-dong` (**chỉ làm 1 lần**). Từ giờ cứ 10 phút máy tự xem bảng.
 2. Trên bảng **Review Jobs board**, thêm 1 dòng cho sản phẩm (xem tab **How to** trên bảng), rồi chọn
    **Status = Queued**.
 3. Đi làm việc khác. Khoảng 20-30 phút sau Status thành **Ready for review**, video nằm trong thư mục `output` của job.
 
 ### Cách 2: Tự bấm làm 1 job
-Nhấp đúp `3-Lam-video.command`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
+Nhấp đúp `3-Lam-video`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
 
 ### Trong lúc máy đang làm
 - **Đừng bấm vào cửa sổ Chrome** Claude đang dùng, đừng tắt máy, đừng gập máy.
@@ -95,13 +100,17 @@ Nhấp đúp `3-Lam-video.command`, gõ **số job** (ví dụ `12`), Enter. C�
 | Notes ghi "hết tín dụng" / "not enough credits" | Báo quản lý. **Không tự mua tín dụng.** |
 | Notes ghi "đăng nhập" / "login" | Mở Chrome, vào flow.google.com, đăng nhập lại. |
 | Notes ghi "CAPTCHA" | Mở Chrome, làm CAPTCHA bằng tay, rồi đặt lại Queued. |
-| Đặt Queued mà 30 phút không thấy gì | Nhấp đúp `6-Xem-nhat-ky.command`, chụp màn hình gửi quản lý. Kiểm tra máy có ngủ không. |
-| Muốn tắt chạy tự động | Nhấp đúp `5-Tat-chay-tu-dong.command`. |
-| Bất kỳ dòng đỏ nào khi chạy file | Nhấp đúp `2-Kiem-tra.command`, làm theo dòng đỏ. Vẫn không được: chụp màn hình gửi quản lý. |
+| Đặt Queued mà 30 phút không thấy gì | Nhấp đúp `6-Xem-nhat-ky`, chụp màn hình gửi quản lý. Kiểm tra máy có ngủ không. |
+| Muốn tắt chạy tự động | Nhấp đúp `5-Tat-chay-tu-dong`. |
+| Bất kỳ dòng đỏ nào khi chạy file | Nhấp đúp `2-Kiem-tra`, làm theo dòng đỏ. Vẫn không được: chụp màn hình gửi quản lý. |
 
-### Cài đặt máy Mac nên làm (để máy tự chạy ban đêm)
+### Cài đặt máy nên làm (để máy tự chạy ban đêm)
+**Máy Mac:**
 - **Cài đặt hệ thống → Màn hình khóa**: "Tắt màn hình khi không hoạt động" để bao lâu cũng được, nhưng
   **Cài đặt hệ thống → Năng lượng / Pin → Tùy chọn**: bật **"Ngăn tự động ngủ khi màn hình tắt"** (khi cắm sạc).
+
+**Máy Windows:** **Cài đặt → Hệ thống → Nguồn và pin (Power)** → mục **Màn hình và chế độ ngủ**: "Khi cắm sạc, đưa máy
+vào chế độ ngủ sau" chọn **Không bao giờ (Never)**. Màn hình tắt thì vẫn được.
 - Luôn **cắm sạc** khi để máy tự làm.
 
 ### Nguyên tắc

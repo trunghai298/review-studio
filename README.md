@@ -9,7 +9,7 @@ Staff guide (Vietnamese, step by step): **[HUONG-DAN.md](HUONG-DAN.md)**.
 ## How it works
 
 ```
-Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queue.sh (every 10 min, launchd)
+Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queue.py (every 10 min: launchd on Mac, Task Scheduler on Windows)
   + Drive folder per job                                   │  claude -p --model haiku  → which job?
     (assets/, output/)                                     ▼
                                               claude -p --chrome "make job #N (queue mode)"
@@ -33,7 +33,8 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 
 | Path | What |
 |---|---|
-| `1-Cai-dat.command` … `6-Xem-nhat-ky.command` | Double-click tools for staff: install, check, make one job, queue on/off, log |
+| `1-Cai-dat` … `6-Xem-nhat-ky` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job, queue on/off, log |
+| `tools/win/*.ps1` | What the Windows `.bat` files run (winget installs, Task Scheduler for the queue) |
 | `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode) |
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
 | `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
@@ -42,20 +43,30 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/flow_helpers.js` | Helpers pasted into the Google Flow tab (upload refs, prompts, clips, progress) |
 | `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
 | `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
-| `tools/render.py`, `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Render + master + check frames for a slug; queue runner, temp cleanup, local file server for Flow uploads |
+| `tools/render.py`, `tools/run_queue.py`, `tools/cleanup.py`, `tools/serve_refs.py` | Render + master + check frames for a slug; the queue runner; temp cleanup; local file server for Flow uploads (`--stop` stops it) |
 | `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts |
 | `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 
-## Installing on a staff Mac (admin)
+## Installing on a staff computer (admin)
 
-1. Get the folder onto the Mac: `git clone git@github.com:<owner>/review-studio.git ~/Documents/review-studio`, or on
-   GitHub **Code → Download ZIP**, unzip into Documents and rename the folder to `review-studio`.
-2. Sit with the staff member through HUONG-DAN.md part A (about 45 minutes): setup script, Claude login, Chrome
-   extension, Drive + Sheets connectors, Flow login, `2-Kiem-tra.command` until all green.
+Works on **macOS** and **Windows 10/11**. The scripts are the same steps on both; only the double-click files differ.
+
+1. Get the folder onto the computer: `git clone git@github.com:<owner>/review-studio.git` into Documents, or on GitHub
+   **Code → Download ZIP**, unzip into Documents and rename the folder to `review-studio`.
+2. Sit with the staff member through HUONG-DAN.md part A (about 45 minutes):
+   - Mac: `1-Cai-dat.command` (Homebrew), right-click → Open the first time.
+   - Windows: `1-Cai-dat.bat` (winget: Git, Node.js LTS, Python 3.12, ffmpeg, Chrome; whisper.cpp from its GitHub
+     release into `bin/`; Claude Code's Windows installer). If SmartScreen warns, **More info → Run anyway**. Needs
+     winget ("App Installer" from the Microsoft Store) on older Windows 10.
+   - Then the Claude login (trust the folder), Chrome extension, Drive + Sheets connectors, Flow / Flow Music /
+     Shopee logins, and `2-Kiem-tra` until all green.
 3. Share the Drive folder "Review Jobs" with their Google account as **Editor**.
-4. Updates later: `git pull` in the folder (or replace the folder, keeping `config/me.json`), then run
-   `1-Cai-dat.command` again.
+4. Updates later: `git pull` in the folder (or replace the folder, keeping `config/me.json`), then run `1-Cai-dat`
+   again.
+
+The queue runs every 10 minutes while the person is signed in: launchd on Mac, a Task Scheduler task
+"ReviewStudioRunner" on Windows (no window pops up). The computer must stay awake on power.
 
 Commands for developers: `npm run studio` (preview), `npm run typecheck`, and the render line in `src/Root.tsx`.
 

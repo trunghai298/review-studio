@@ -47,7 +47,7 @@ if [ ! -f config/me.json ]; then
 fi
 ok "Tên: $(python3 -c "import json;print(json.load(open('config/me.json'))['name'])")"
 
-chmod +x *.command tools/*.sh
+chmod +x *.command
 b "XONG phần tự động. Bây giờ ĐĂNG NHẬP CLAUDE (Bước 2 trong HƯỚNG DẪN):"
 print "  1. Claude sẽ mở ngay trong cửa sổ này. Chọn đăng nhập bằng tài khoản Claude (Claude account with subscription)."
 print "  2. Trình duyệt mở ra: đăng nhập, bấm Authorize / Cho phép, rồi quay lại cửa sổ này."

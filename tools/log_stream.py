@@ -23,11 +23,12 @@ def short(name, inp):
     return name
 
 
-for line in sys.stdin:
+def handle(line):
+    """One line of stream-json in, readable lines out (through say/print)."""
     try:
         d = json.loads(line)
     except ValueError:
-        say(line.rstrip()[:200]); continue
+        say(line.rstrip()[:200]); return
     t = d.get('type')
     if t == 'assistant':
         for c in d['message'].get('content', []):
@@ -45,3 +46,8 @@ for line in sys.stdin:
             say(f'  REFUSED (not allowed): {p.get("tool_name")} {json.dumps(p.get("tool_input", {}), ensure_ascii=False)[:160]}')
         say(f'done in {d.get("duration_ms", 0) / 60000:.1f} min, ${d.get("total_cost_usd", 0):.2f} API-rate equivalent')
         print(d.get('result', ''), flush=True)
+
+
+if __name__ == '__main__':
+    for line in sys.stdin:
+        handle(line)

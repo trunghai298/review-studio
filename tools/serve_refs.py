@@ -1,13 +1,23 @@
 """Serve one job's assets folder on 127.0.0.1:8765 so the Google Flow tab can fetch reference pictures to upload.
 
-  python3 tools/serve_refs.py <slug> &        (stop it when done: pkill -f serve_refs.py)
+  .venv/bin/python tools/serve_refs.py <slug> &       start (Windows: .venv/Scripts/python ...)
+  .venv/bin/python tools/serve_refs.py --stop         stop it (works on Mac and Windows)
 """
-import functools, http.server, os, sys
+import functools, http.server, os, signal, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from _paths import ROOT, slug
 
+PID = ROOT / 'logs' / 'serve_refs.pid'
+if sys.argv[1:] == ['--stop']:
+    try:
+        os.kill(int(PID.read_text()), signal.SIGTERM); print('stopped')
+    except (OSError, ValueError):
+        print('not running')
+    PID.unlink(missing_ok=True); sys.exit()
+
 folder = ROOT / 'public/jobs' / slug(sys.argv[1]) / 'assets'
+PID.parent.mkdir(exist_ok=True); PID.write_text(str(os.getpid()))
 
 
 class H(http.server.SimpleHTTPRequestHandler):

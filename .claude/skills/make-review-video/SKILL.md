@@ -8,12 +8,14 @@ description: Make a 25-30 s 9:16 TikTok product-review video for a job on the te
 Two ways this runs:
 - **Interactive**: a staff member says "make job #N". Work through it; you may ask a question only where this file says
   "ask" (interactive only).
-- **Queue mode** (unattended): the runner (tools/run_queue.sh) says "make job #N (queue mode …)". Never ask anything,
+- **Queue mode** (unattended): the runner (tools/run_queue.py) says "make job #N (queue mode …)". Never ask anything,
   never wait for an answer. Decide by the rules below, write each decision into the job's Notes, and if a hard stop
   is hit, set Status = **Blocked** with the reason and stop. Nobody is watching.
 
 Board: config/board.json (spreadsheet id, Jobs tab, Drive folder ids, credit budget). This computer's staff name:
-config/me.json (`name`). Python with numpy: `.venv/bin/python`. Everything runs from the review-studio folder.
+config/me.json (`name`). Everything runs from the review-studio folder. Python: `.venv/bin/python` on a Mac,
+`.venv/Scripts/python` on Windows (commands below are written the Mac way; on Windows use the Windows path, forward
+slashes, exactly as written otherwise, so they match .claude/settings.json).
 
 ## Rules that are never skipped
 - The presenter is a fictional AI person made in Flow. Never use a real person's face (the listing's model, a staff
@@ -64,7 +66,7 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    4 variants/colours + "Link mình để trong phần mô tả nha!". Follow "Idea / angle"; drop any asked-for claim the
    listing doesn't make (note it).
 4. **Pictures in Flow.** New Flow project "Job #N – <product>". Paste tools/flow_helpers.js into the tab. Serve the
-   assets (`python3 tools/serve_refs.py <slug> &`) and `__upload` the cropped product photo(s) (and
+   assets (`.venv/bin/python tools/serve_refs.py <slug> &`) and `__upload` the cropped product photo(s) (and
    the portrait). Settings: Hình ảnh, 9:16, Nano Banana, x2. Frame 1 = presenter + product ref; frames 2-4 = frame 1 +
    product ref (`__ready(refs, prompt)`, then a real End + Return). Pick takes: product shape/colour/details match the
    listing, same face in every frame, no text. Queue mode: pick by those checks; note which.
@@ -90,7 +92,7 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    the connector takes ~7 MB max).
    Board: Final video = Drive link, TikTok caption = Drive link, Flow credits used, Notes = decisions made, Status
    "Ready for review". Run `.venv/bin/python tools/tidy_job.py <slug>` (removes loose files the job doesn't use), close the Flow tab, stop
-   serve_refs.py (`pkill -f serve_refs.py`). The full-quality
+   the file server (`.venv/bin/python tools/serve_refs.py --stop`). The full-quality
    `out/<slug>.mp4` stays on this computer for posting.
 
 ## Changes requested
