@@ -27,9 +27,7 @@ if [ $FAIL = 0 ]; then
   print -P "\n%F{green}%BTẤT CẢ ĐỀU SẴN SÀNG.%b%f"
   read -q "?Thử làm 1 video mẫu (khoảng 2 phút, không tốn tín dụng)? [y/n] " && {
     print "\n(đang làm video mẫu...)"
-    npx remotion render src/index.ts ReviewVideo out/sample-raw.mp4 --props=public/jobs/sample-justdun-z12/job.json --log=error \
-      && python3 tools/master_review.py out/sample-raw.mp4 out/sample.mp4 --music public/jobs/sample-justdun-z12/music.mp3 \
-      && tools/cleanup.sh >/dev/null && ok "Video mẫu: out/sample.mp4" && open out/sample.mp4; }
+    .venv/bin/python tools/render.py sample-justdun-z12 >/dev/null && ok "Video mẫu: out/sample-justdun-z12.mp4" && open out/sample-justdun-z12.mp4; }
 else
   print -P "\n%F{red}%BCòn việc cần làm ở các dòng đỏ phía trên.%b%f"
 fi

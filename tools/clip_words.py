@@ -1,6 +1,6 @@
 """Word timings for one presenter clip, spelled like the script (for the review template's captions).
 
-  .venv/bin/python tools/clip_words.py <clip.mp4> "<the line she says>"      (from the review-studio folder)
+  .venv/bin/python tools/clip_words.py <slug> <N> "<the line she says>"   (reads public/jobs/<slug>/clipN.mp4, writes clipN-words.json)
 Prints the clip's words as JSON (paste into job.json clips[n].words) and how they compare with the script.
 Whisper times the words (DTW); the text then comes from the script wherever the two line up word for word, so names
 and numbers read as written ("JUSTDUN", "Năm") even when Whisper hears "Just Done" or "5". Needs whisper-cli, ffmpeg,
@@ -9,8 +9,13 @@ the Whisper model in models/ (setup downloads it) and the project venv (.venv/bi
 import difflib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
-clip, line = sys.argv[1], sys.argv[2]
-model = sys.argv[3] if len(sys.argv) > 3 else str(Path(__file__).resolve().parent.parent / 'models' / 'ggml-large-v3-q5_0.bin')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _paths import ROOT, slug
+if len(sys.argv) != 4 or not sys.argv[2].isdigit():
+    sys.exit('usage: clip_words.py <slug> <clip number> "<the line she says>"')
+job, n, line = ROOT / 'public/jobs' / slug(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+clip = str(job / f'clip{n}.mp4')
+model = str(ROOT / 'models' / 'ggml-large-v3-q5_0.bin')
 norm = lambda w: re.sub(r'[^\w]', '', w.lower())
 with tempfile.TemporaryDirectory() as td:
     wav, base = f'{td}/a.wav', f'{td}/a'
@@ -40,5 +45,6 @@ for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).ge
         out += heard
         notes.append(f"{op}: heard '{' '.join(x['w'] for x in heard) or '-'}', script '{' '.join(w for w, _ in said) or '-'}'")
 words = out
+(job / f'clip{n}-words.json').write_text(json.dumps(words, ensure_ascii=False))
 print(json.dumps(words, ensure_ascii=False))
 print(f'{len(words)} words, {words[0]["s"]:.2f}-{words[-1]["e"]:.2f} s; {fixed} spelled from the script' + ''.join(f'\n  check {n}' for n in notes), file=sys.stderr)

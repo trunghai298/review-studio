@@ -10,8 +10,13 @@ import json, subprocess, sys, tempfile
 
 args = sys.argv[1:]
 raw, out = args[0], args[1]
+sys.path.insert(0, __import__('os').path.dirname(__file__))
+from _paths import inside
+raw, out = str(inside(raw, 'out')), str(inside(out, 'out'))
 opt = lambda k, d: args[args.index(k) + 1] if k in args else d
 music, start, under, review = opt('--music', None), float(opt('--start', 8)), float(opt('--under', 20)), opt('--review-copy', None)
+music = str(inside(music, 'public/jobs')) if music else None
+review = str(inside(review, 'out')) if review else None
 run = lambda *c: subprocess.run(list(c), check=True, capture_output=True, text=True)
 dur = float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', raw).stdout)
 

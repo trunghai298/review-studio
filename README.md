@@ -42,7 +42,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/flow_helpers.js` | Helpers pasted into the Google Flow tab (upload refs, prompts, clips, progress) |
 | `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
 | `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
-| `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Queue runner, temp cleanup, local file server for Flow uploads |
+| `tools/render.py`, `tools/run_queue.sh`, `tools/cleanup.sh`, `tools/serve_refs.py` | Render + master + check frames for a slug; queue runner, temp cleanup, local file server for Flow uploads |
 | `tools/take_download.py`, `crop.py`, `check_frames.py`, `file_ref.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 

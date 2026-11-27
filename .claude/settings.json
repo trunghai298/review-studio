@@ -4,16 +4,12 @@
       "Read(./**)",
       "Edit(./public/jobs/**)",
       "Write(./public/jobs/**)",
-      "Write(./out/**)",
-      "Bash(npx remotion render src/index.ts ReviewVideo out/:*)",
-      "Bash(.venv/bin/python tools/clip_words.py public/jobs/:*)",
+      "Bash(.venv/bin/python tools/render.py:*)",
+      "Bash(.venv/bin/python tools/clip_words.py:*)",
+      "Bash(python3 tools/serve_refs.py:*)",
       "Bash(.venv/bin/python tools/take_download.py:*)",
       "Bash(.venv/bin/python tools/crop.py:*)",
-      "Bash(.venv/bin/python tools/check_frames.py:*)",
       "Bash(.venv/bin/python tools/file_ref.py:*)",
-      "Bash(python3 tools/master_review.py out/:*)",
-      "Bash(python3 tools/serve_refs.py public/jobs/:*)",
-      "Bash(tools/cleanup.sh)",
       "Bash(pkill -f serve_refs.py)",
       "mcp__claude_ai_Google_Sheets__get_spreadsheet",
       "mcp__claude_ai_Google_Sheets__get_values",
@@ -49,7 +45,12 @@
       "Bash(sudo:*)",
       "Bash(git push:*)",
       "Bash(ssh:*)",
-      "Bash(scp:*)"
+      "Bash(scp:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(python3 -c:*)",
+      "Bash(.venv/bin/python -c:*)"
     ]
   }
 }

@@ -57,14 +57,14 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    4 variants/colours + "Link mình để trong phần mô tả nha!". Follow "Idea / angle"; drop any asked-for claim the
    listing doesn't make (note it).
 4. **Pictures in Flow.** New Flow project "Job #N – <product>". Paste tools/flow_helpers.js into the tab. Serve the
-   assets (`python3 tools/serve_refs.py public/jobs/<slug>/assets &`) and `__upload` the cropped product photo(s) (and
+   assets (`python3 tools/serve_refs.py <slug> &`) and `__upload` the cropped product photo(s) (and
    the portrait). Settings: Hình ảnh, 9:16, Nano Banana, x2. Frame 1 = presenter + product ref; frames 2-4 = frame 1 +
    product ref (`__ready(refs, prompt)`, then a real End + Return). Pick takes: product shape/colour/details match the
    listing, same face in every frame, no text. Queue mode: pick by those checks; note which.
 5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. `__clip(frameTitle, line, action)` +
    End + Return per scene. Download each (row "Tải xuống") and move it in with
    `.venv/bin/python tools/take_download.py <slug> "<part of the file name>" clipN.mp4`. Check:
-   `.venv/bin/python tools/clip_words.py public/jobs/<slug>/clipN.mp4 "<line>" > public/jobs/<slug>/clipN-words.json`.
+   `.venv/bin/python tools/clip_words.py <slug> N "<line>"` (writes clipN-words.json).
    Wrong or garbled → regenerate once; still wrong → hard stop.
 6. **job.json** (`public/jobs/<slug>/job.json`, shape in src/ReviewVideo.tsx, example public/jobs/sample-justdun-z12/):
    product title/subtitle/accent, the 4 clips with `words`, `from` to skip a silent start, `to` = last word end + ~0.8 s
@@ -72,11 +72,10 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
 7. **Music.** If Flow Music (flowmusic.app) is logged in: make a soft instrumental for the "Music mood" ("No vocals,
    about 30 seconds"), ⋯ → Download → MP3, then `tools/take_download.py <slug> "<title>" music.mp3`. If not logged in or the download doesn't
    start: no music (note it; not a hard stop).
-8. **Render and master.**
-   `npx remotion render src/index.ts ReviewVideo out/<slug>-raw.mp4 --props=public/jobs/<slug>/job.json`
-   `python3 tools/master_review.py out/<slug>-raw.mp4 out/<slug>.mp4 --music public/jobs/<slug>/music.mp3 --review-copy out/<slug>-review.mp4`
-   (drop `--music` if none). Check frames (`.venv/bin/python tools/check_frames.py <slug>`, then Read the pictures): labels
-   on, captions right, card not over the face. Then `tools/cleanup.sh` (temporary render bundles, ~3 GB each).
+8. **Render and master.** `.venv/bin/python tools/render.py <slug>`: renders, adds music.mp3 if there is one (~20 dB under
+   the voice), masters to -14 LUFS, writes `out/<slug>.mp4`, the Drive copy `out/<slug>-review.mp4` and check frames in
+   `out/<slug>-frames/`, and cleans up temporary files. Read the frames: labels on, captions right, card not over the
+   face, swatches in the last clip.
 9. **Deliver.** Caption to `out/<slug>-tiktok.md`: hook line, product, "Link trong phần mô tả", "Video dùng người dẫn do
    AI tạo. Có liên kết tiếp thị.", 4-6 hashtags incl. #affiliate. Upload `out/<slug>-review.mp4` and the caption to the
    job's `output/` (Google Drive tools; the file reference comes from `.venv/bin/python tools/file_ref.py out/<file>`;
