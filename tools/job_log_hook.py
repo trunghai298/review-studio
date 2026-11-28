@@ -41,6 +41,20 @@ def final_text(d):
     return '\n\n'.join(texts)
 
 
+def open_log():
+    """Send say/print to today's runner log, never to stdout: a UserPromptSubmit hook's stdout would reach Claude."""
+    if sys.stdout is sys.__stdout__:
+        (ROOT / 'logs').mkdir(exist_ok=True)
+        sys.stdout = open(ROOT / 'logs' / f'runner-{time.strftime("%Y-%m-%d")}.log', 'a', encoding='utf-8')
+
+
+def end_open_run(state):
+    """Close a run that never got its Stop (Esc, window closed, Ctrl+C), so the page stops showing it as running."""
+    open_log()
+    log_stream.say('  stopped before Claude finished (interrupted or window closed)')
+    log_stream.say(f'== job #{state["job"]} ended')
+
+
 def main():
     if os.environ.get('REVIEW_STUDIO_RUNNER'):
         return
@@ -49,20 +63,22 @@ def main():
     state = json.loads(state_file.read_text(encoding='utf-8')) if state_file.exists() else None
 
     if event == 'SessionEnd':
+        if state and state['running']:
+            end_open_run(state)  # window closed or Ctrl+C mid-run: no Stop came
         state_file.unlink(missing_ok=True)
         return
     if event == 'UserPromptSubmit':
         m = JOB.match(d.get('prompt', ''))
         if m:
+            if state and state['running']:
+                end_open_run(state)  # Esc, then a new job typed in the same window
             state = {'job': m.group(1), 'running': False}
         if not state:
             return  # not a job session
     elif not (state and state['running']):
         return
 
-    # Everything below goes to the log, never to stdout: a UserPromptSubmit hook's stdout would reach Claude.
-    (ROOT / 'logs').mkdir(exist_ok=True)
-    sys.stdout = open(ROOT / 'logs' / f'runner-{time.strftime("%Y-%m-%d")}.log', 'a', encoding='utf-8')
+    open_log()
     if event == 'UserPromptSubmit':
         if state['running']:
             return  # a prompt sent while Claude is still working continues the same run
