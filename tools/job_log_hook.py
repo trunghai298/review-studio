@@ -58,7 +58,8 @@ def end_open_run(state):
 def main():
     if os.environ.get('REVIEW_STUDIO_RUNNER'):
         return
-    d = json.load(sys.stdin)
+    # Claude Code sends UTF-8; on Windows sys.stdin would decode a pipe with the ANSI code page and fail on Vietnamese
+    d = json.loads(sys.stdin.buffer.read().decode('utf-8'))
     event, state_file = d.get('hook_event_name'), state_path(d.get('session_id', ''))
     state = json.loads(state_file.read_text(encoding='utf-8')) if state_file.exists() else None
 
