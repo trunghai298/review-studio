@@ -71,8 +71,9 @@ Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
 
 ### Cách 1: Để máy tự làm (khuyên dùng)
 1. Nhấp đúp `4-Bat-chay-tu-dong` (**chỉ làm 1 lần**). Từ giờ cứ 10 phút máy tự xem bảng.
-2. Trên bảng **Review Jobs board**, thêm 1 dòng cho sản phẩm (xem tab **How to** trên bảng), rồi chọn
-   **Status = Queued**.
+2. Trên bảng **Review Jobs board**, thêm 1 dòng cho sản phẩm (xem tab **How to** trên bảng). Cột **Style**: để trống
+   = người dẫn AI nói về sản phẩm; chọn `unboxing` = video cắt nhanh, chỉ có tay mở hộp, không lời, có tiêu đề và dòng
+   "Comment để nhận link". Rồi chọn **Status = Queued**.
 3. Đi làm việc khác. Khoảng 20-30 phút sau Status thành **Ready for review**, video nằm trong thư mục `output` của job.
 
 ### Cách 2: Tự bấm làm 1 job

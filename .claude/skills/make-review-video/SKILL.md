@@ -54,7 +54,8 @@ slashes, exactly as written otherwise, so they match .claude/settings.json).
 ## The board
 Jobs tab columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle · Presenter ·
 Colours / variants · Affiliate link · Music mood · Notes · Final video · TikTok caption · Approved by · Posted date ·
-Flow credits used. Statuses: New → Queued (ready for a runner) → In production → Ready for review →
+Flow credits used · Style (`review` = talking presenter, the default when empty; `unboxing` = fast cuts, no voice).
+Statuses: New → Queued (ready for a runner) → In production → Ready for review →
 (Changes requested →) Approved → Posted; Blocked = needs a person. Drive: one folder per job ("#NNN – <product>")
 with `assets/` and `output/`; the Presenters folder holds approved presenter portraits to reuse.
 
@@ -105,6 +106,28 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    "Ready for review". Run `.venv/bin/python tools/tidy_job.py <slug>` (removes loose files the job doesn't use), close the Flow tab, stop
    the file server (`.venv/bin/python tools/serve_refs.py --stop`). The full-quality
    `out/<slug>.mp4` stays on this computer for posting.
+
+## Style: unboxing (the board's Style = unboxing): fast cuts, no voice, hands only
+Same rules, board, budget and steps 1-2 and 9; these steps change:
+3. **Plan** (`plan.json`): `headline` (Vietnamese, at most ~8 words + 1-2 emoji, a hook built only on listing claims,
+   e.g. "Áo khoác này mặc lên form đẹp quá 😳"), `cta` ('Comment "MUA" để nhận link 👇', or the job's own word), and 4-5
+   Flow clips, each 8 s with NO speech: (a) hands-only POV opening the package or unfolding the product on a table,
+   (b) hands showing a detail the listing claims (button, zip, collar, texture), (c) the product held up or worn, framed
+   below the face or from behind (no talking face), (d) a styled hero shot of the product (nice light, simple set),
+   optional (e) a quick reaction (a fictional AI person, surprised, no speech). Never a real person's face.
+4. **Pictures:** start frames as usual, hands-only wherever possible.
+5. **Clips:** prompts end with "No speech, no talking, no text on screen, only quiet room sound." (sound is muted
+   anyway). Queue all in one `browser_batch`, `__downloadClips`, `take_download.py --newest clip1.mp4 … clipN.mp4`. No
+   `clip_words.py` (nothing is said). Then `.venv/bin/python tools/clip_sheet.py <slug>` and Read only
+   `out/<slug>-clips.jpg` to choose the shots.
+6. **job.json:** `{"slug", "style": "unboxing", "shots": [{"file": "clip1.mp4", "from": 1.0, "to": 2.1}, …], "headline",
+   "cta": {"text", "seconds": 4}}` (shape in src/UnboxingVideo.tsx, sample public/jobs/sample-justdun-z12/
+   job-unboxing.json). 10-16 shots of 0.7-1.6 s, 14-20 s in all; open on the most striking shot, end on the hero shot;
+   cut on movement, never repeat the same moment twice.
+7. **Music is required** (the video has no voice): Flow Music, upbeat, no vocals, ~20 s. No music → hard stop.
+8. `render.py <slug>` picks the unboxing template from job.json and masters the music to -14 LUFS.
+9. Caption: the headline, the comment line (e.g. 'Comment "MUA" để mình gửi link nha'), the AI + affiliate line,
+   hashtags. Note on the board that comments asking for the link must be answered (by hand or an auto-reply tool).
 
 ## Changes requested
 A job comes back as "Changes requested", or as "Queued" while it already has a Final video and a reviewer's note in

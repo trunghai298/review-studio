@@ -39,6 +39,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
 | `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
 | `config/me.json` | This computer's staff name (made by setup, not in git) |
+| `src/UnboxingVideo.tsx` | Fast-cut unboxing template (style `unboxing`): no voice, ~1 s shots, headline + "comment to get the link" line, music only |
 | `src/ReviewVideo.tsx`, `src/captions.tsx` | The Remotion template (labels always on) and word-timed captions |
 | `tools/flow_helpers.js` | Helpers pasted into the Google Flow tab (upload refs, prompts, clips, progress) |
 | `tools/clip_words.py`, `tools/words_from_whisper.py` | Word timings for a clip (whisper.cpp + script alignment) |
@@ -46,6 +47,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/render.py`, `tools/run_queue.py`, `tools/cleanup.py`, `tools/serve_refs.py` | Render + master + check frames for a slug; the queue runner; temp cleanup; local file server for Flow uploads (`--stop` stops it) |
 | `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts |
 | `tools/progress_server.py`, `tools/progress.html` | Live progress page on 127.0.0.1:8766 (`7-Xem-tien-do`): current job, stage, clips, check sheet, log, today's jobs; reads the runner log only, nothing leaves the computer |
+| `tools/clip_sheet.py` | One picture of every clip (a frame every 0.5 s) for choosing the unboxing shots |
 | `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 

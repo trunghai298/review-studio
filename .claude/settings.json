@@ -3,6 +3,9 @@
     "allow": [
       "Read(./**)",
       "Edit(./public/jobs/**)",
+      "Bash(.venv\\Scripts\\python tools/clip_sheet.py:*)",
+      "Bash(.venv/Scripts/python tools/clip_sheet.py:*)",
+      "Bash(.venv/bin/python tools/clip_sheet.py:*)",
       "Bash(.venv/bin/python tools/render.py:*)",
       "Bash(.venv/Scripts/python tools/render.py:*)",
       "Bash(.venv\\Scripts\\python tools/render.py:*)",

@@ -28,14 +28,24 @@ def lufs(path):
 
 with tempfile.TemporaryDirectory() as td:
     audio = f'{td}/mix.wav'
-    if music:
+    has_voice = bool(run('ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', raw).stdout.strip())
+    if has_voice:  # Remotion writes a silent track when every clip is muted: that is not a voice
+        vd = subprocess.run(['ffmpeg', '-nostats', '-i', raw, '-af', 'volumedetect', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        peak = [l for l in vd.splitlines() if 'max_volume' in l]
+        has_voice = bool(peak) and float(peak[-1].split('max_volume:')[1].split()[0]) > -60
+    if music and not has_voice:  # unboxing style: no voice track, the music is the soundtrack
+        run('ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(dur), '-i', music, '-af',
+            f'afade=t=in:st=0:d=0.3,afade=t=out:st={dur - 1.2:.2f}:d=1.2', '-ar', '48000', '-ac', '2', audio)
+    elif music:
         run('ffmpeg', '-v', 'error', '-y', '-ss', str(start), '-t', str(dur), '-i', music, '-af',
             f'afade=t=in:st=0:d=0.8,afade=t=out:st={dur - 1.5:.2f}:d=1.5', '-ar', '48000', '-ac', '2', f'{td}/m.wav')
         gain = -14 - under - lufs(f'{td}/m.wav')
         run('ffmpeg', '-v', 'error', '-y', '-i', raw, '-i', f'{td}/m.wav', '-filter_complex',
             f'[1:a]volume={gain:.2f}dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[x]', '-map', '[x]', '-ar', '48000', audio)
-    else:
+    elif has_voice:
         run('ffmpeg', '-v', 'error', '-y', '-i', raw, '-vn', '-ar', '48000', audio)
+    else:
+        sys.exit('this video has no sound and no music.mp3: add music for the unboxing style')
     err = subprocess.run(['ffmpeg', '-nostats', '-i', audio, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
                          capture_output=True, text=True).stderr
     d = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
@@ -46,5 +56,5 @@ with tempfile.TemporaryDirectory() as td:
 if review:
     run('ffmpeg', '-v', 'error', '-y', '-i', out, '-c:v', 'libx264', '-preset', 'slow', '-b:v', '1650k', '-maxrate', '2000k', '-bufsize', '4000k',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', review)
-print(f'{out}: {dur:.1f} s, {lufs(out):.1f} LUFS' + (f', music {under:.0f} dB under the voice from {start:.0f} s' if music else '')
+print(f'{out}: {dur:.1f} s, {lufs(out):.1f} LUFS' + ((f', music {under:.0f} dB under the voice from {start:.0f} s' if has_voice else ', music only (no voice)') if music else '')
       + (f'; review copy {review}' if review else ''))
