@@ -97,6 +97,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send(200, path.read_bytes(), ctype)
 
     def do_GET(self):
+        # Only answer requests addressed to this computer by name; blocks other websites reaching the page through
+        # DNS rebinding (their requests carry their own host name).
+        if self.headers.get('Host', '') not in (f'127.0.0.1:{PORT}', f'localhost:{PORT}'):
+            return self.send(403, b'forbidden', 'text/plain')
         u = self.path.split('?')[0]
         if u == '/':
             return self.file(ROOT / 'tools' / 'progress.html', 'text/html; charset=utf-8')

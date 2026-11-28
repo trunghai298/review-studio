@@ -21,6 +21,13 @@ PID.parent.mkdir(exist_ok=True); PID.write_text(str(os.getpid()))
 
 
 class H(http.server.SimpleHTTPRequestHandler):
+    def parse_request(self):
+        # Only requests addressed to 127.0.0.1:8765 / localhost:8765 (blocks DNS rebinding by other websites).
+        ok = super().parse_request()
+        if ok and self.headers.get('Host', '') not in ('127.0.0.1:8765', 'localhost:8765'):
+            self.send_error(403); return False
+        return ok
+
     def end_headers(self):
         self.send_header('Access-Control-Allow-Origin', 'https://flow.google.com')
         self.send_header('Access-Control-Allow-Private-Network', 'true')
