@@ -27,7 +27,8 @@ class JobLogHookTest(unittest.TestCase):
 
     def ev(self, event, session='s1', env=None, **fields):
         r = subprocess.run([sys.executable, str(self.root / 'tools' / 'job_log_hook.py')],
-                           input=json.dumps({'hook_event_name': event, 'session_id': session, **fields}),
+                           # raw UTF-8, not \u escapes, like Claude Code sends it
+                           input=json.dumps({'hook_event_name': event, 'session_id': session, **fields}, ensure_ascii=False),
                            capture_output=True, text=True, encoding='utf-8', env={**os.environ, **(env or {})})
         self.assertEqual((r.returncode, r.stdout, r.stderr), (0, '', ''), f'{event} must exit 0 and print nothing')
 
@@ -42,8 +43,8 @@ class JobLogHookTest(unittest.TestCase):
         import progress_server
         return progress_server.parse()['jobs']
 
-    def tool(self, session='s1', name='Bash', **inp):
-        self.ev('PostToolUse', session, tool_name=name, tool_input=inp or {'command': 'ls'})
+    def tool(self, session='s1', name='Bash', env=None, **inp):
+        self.ev('PostToolUse', session, env=env, tool_name=name, tool_input=inp or {'command': 'ls'})
 
     def test_question_then_blocked(self):
         transcript = self.root / 'transcript.jsonl'
@@ -94,6 +95,16 @@ class JobLogHookTest(unittest.TestCase):
         self.ev('UserPromptSubmit', prompt='keep going')
         self.ev('Stop', last_assistant_message='Hai, job #12 is set to **Blocked**.')
         self.assertEqual([(j['job'], j['result']) for j in self.jobs()], [(12, 'blocked')])
+
+    def test_vietnamese_events_on_windows_code_page(self):
+        # Windows Python reads a piped stdin with the ANSI code page (cp1252/cp1258), but Claude Code sends UTF-8
+        windows = {'PYTHONIOENCODING': 'cp1252'}
+        self.ev('UserPromptSubmit', env=windows, prompt='make job #12')
+        self.tool(command='echo "Áo khoác Đông ấm"', env=windows)
+        self.ev('Stop', env=windows, last_assistant_message='Hai ơi, job #12 đã đặt **Blocked**: thiếu ảnh sản phẩm.')
+        self.assertEqual([(j['job'], j['result']) for j in self.jobs()], [(12, 'blocked')])
+        self.assertIn('Áo khoác Đông ấm', self.log())
+        self.assertIn('thiếu ảnh sản phẩm', self.log())
 
     def test_session_end_after_finished_run_adds_nothing(self):
         self.ev('UserPromptSubmit', prompt='make job #12')
