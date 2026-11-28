@@ -52,7 +52,8 @@ try:
                           f'make job #{job} (queue mode: unattended; follow the make-review-video skill; never ask, '
                           'decide by its rules, use Blocked for hard stops)'],
                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log, text=True, encoding='utf-8',
-                         errors='replace', **NO_WINDOW)
+                         errors='replace', env={**os.environ, 'REVIEW_STUDIO_RUNNER': '1'},  # job_log_hook.py skips it
+                         **NO_WINDOW)
     for line in p.stdout:
         log_stream.handle(line)
     p.wait()

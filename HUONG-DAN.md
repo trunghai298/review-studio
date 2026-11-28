@@ -87,6 +87,8 @@ Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clea
 ### Xem máy đang làm tới đâu
 Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:
 job nào đang chạy, tới bước nào, các đoạn video vừa làm xong, nhật ký từng bước, và các job trong ngày. Trang tự cập nhật.
+Trang hiện cả job máy tự làm lẫn job bạn mở bằng `3-Lam-video`. Khi Claude dừng lại để hỏi bạn, trang ghi **Đã dừng**;
+bạn trả lời xong thì trang hiện thêm một lượt mới của cùng job đó.
 Đóng cửa sổ chữ đi kèm để tắt trang (máy vẫn làm việc bình thường).
 
 ### Trong lúc máy đang làm

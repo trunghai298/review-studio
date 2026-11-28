@@ -79,5 +79,12 @@
       "Bash(cmd:*)",
       "Read(~/AppData/**)"
     ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
+    "PostToolUse": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
+    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }]
   }
 }
