@@ -18,8 +18,8 @@ Refresh-Path
 B "Bắt đầu cài đặt Review Studio (khoảng 10-20 phút, cần mạng internet)"
 if (-not (Has winget)) { Bad "Máy chưa có winget" "Mở Microsoft Store, cài 'App Installer', rồi chạy lại 1-Cai-dat.bat"; Read-Host "Bấm Enter để đóng"; exit 1 }
 
-B "Cài các công cụ: Git, Node.js, Python, ffmpeg, Google Chrome"
-foreach ($id in 'Git.Git', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12', 'Gyan.FFmpeg', 'Google.Chrome') {
+B "Cài các công cụ: Git, Node.js, Python, ffmpeg, Google Chrome, Visual C++ (cần cho Whisper)"
+foreach ($id in 'Git.Git', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12', 'Gyan.FFmpeg', 'Google.Chrome', 'Microsoft.VCRedist.2015+.x64') {
   Write-Host "  - $id"
   winget install --id $id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
 }
@@ -29,7 +29,8 @@ foreach ($c in 'git', 'node', 'npm', 'ffmpeg', 'py') { if (Has $c) { Ok $c } els
 if (-not (Whisper)) {
   B "Tải Whisper (nhận giọng nói)"
   $zip = Join-Path $env:TEMP 'whisper-bin-x64.zip'
-  curl.exe -L --progress-bar -o $zip 'https://github.com/ggml-org/whisper.cpp/releases/latest/download/whisper-bin-x64.zip'
+  # pinned: whisper.cpp's "latest" release (v1.9.6) has no Windows files; the numbered builds do
+  curl.exe -L --progress-bar -o $zip 'https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip'
   Expand-Archive -Path $zip -DestinationPath (Join-Path $Root 'bin\whisper') -Force
   Remove-Item $zip -ErrorAction SilentlyContinue
 }
