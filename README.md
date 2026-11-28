@@ -48,6 +48,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts |
 | `tools/progress_server.py`, `tools/progress.html` | Live progress page on 127.0.0.1:8766 (`7-Xem-tien-do`): current job, stage, clips, check sheet, log, today's jobs; reads the runner log only, nothing leaves the computer |
 | `tools/job_log_hook.py` | Project hook (`.claude/settings.json`): writes a "make job #N" session started by hand (`3-Lam-video`) into the runner log, so the progress page follows it too; skips the queue runner, which logs its own runs |
+| `tests/test_job_log_hook.py` | Tests for the hook, run on a temporary copy of `tools/`: `.venv/bin/python -m unittest discover tests` |
 | `tools/clip_sheet.py` | One picture of every clip (a frame every 0.5 s) for choosing the unboxing shots |
 | `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
