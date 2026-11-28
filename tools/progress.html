@@ -132,7 +132,10 @@ tr.pick { cursor: pointer; } tr.pick:hover td { background: var(--accent-soft); 
     const jobs = state.jobs;
     $('idle').hidden = jobs.length > 0; $('current').hidden = jobs.length === 0; $('today').hidden = jobs.length === 0;
     if (!jobs.length) return;
-    const j = jobs.find((x) => x.job === picked && x.start === pickedStart) || jobs[jobs.length - 1];
+    // a new job starting replaces a row picked earlier, so the page follows the job that is running now
+    const newest = jobs[jobs.length - 1].job + '|' + jobs[jobs.length - 1].start;
+    if (newest !== shownNewest) { if (shownNewest !== null) { picked = null; pickedStart = null; } shownNewest = newest; }
+    const j =jobs.find((x) => x.job === picked && x.start === pickedStart) || jobs[jobs.length - 1];
     const [label, cls] = RESULT[j.result] || RESULT.ended;
     $('job').textContent = `Job #${j.job}`;
     $('status').textContent = label; $('status').className = 'chip ' + cls;
@@ -170,7 +173,7 @@ tr.pick { cursor: pointer; } tr.pick:hover td { background: var(--accent-soft); 
       return `<tr class="pick${sel}" data-job="${esc(x.job)}" data-start="${esc(x.start)}"><td class="n">#${esc(x.job)}</td><td><span class="chip ${c}">${esc(l)}</span></td><td>${esc(x.owner || '–')}</td><td>${esc(x.model || '–')}</td><td class="n">${esc(x.start || '–')}</td><td class="n">${x.minutes != null ? esc(x.minutes.toFixed(1)) : '–'}</td><td class="n">${x.cost != null ? '$' + esc(x.cost.toFixed(2)) : '–'}</td></tr>`;
     }).join('');
   }
-  let pickedStart = null;
+  let pickedStart = null, shownNewest = null;
   $('rows').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (!tr) return; picked = +tr.dataset.job; pickedStart = tr.dataset.start; render(); });
 
   async function poll() {
