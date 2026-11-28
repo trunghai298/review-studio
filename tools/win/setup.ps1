@@ -19,9 +19,22 @@ B "Bắt đầu cài đặt Review Studio (khoảng 10-20 phút, cần mạng in
 if (-not (Has winget)) { Bad "Máy chưa có winget" "Mở Microsoft Store, cài 'App Installer', rồi chạy lại 1-Cai-dat.bat"; Read-Host "Bấm Enter để đóng"; exit 1 }
 
 B "Cài các công cụ: Git, Node.js, Python, ffmpeg, Google Chrome, Visual C++ (cần cho Whisper)"
-foreach ($id in 'Git.Git', 'OpenJS.NodeJS.LTS', 'Python.Python.3.12', 'Gyan.FFmpeg', 'Google.Chrome', 'Microsoft.VCRedist.2015+.x64') {
-  Write-Host "  - $id"
-  winget install --id $id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
+function Has-Py312 { if (-not (Has py)) { return $false }; py -3.12 -c "pass" 2>$null; return ($LASTEXITCODE -eq 0) }
+function Has-VCRedist { $k = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64' -ErrorAction SilentlyContinue; return [bool]($k -and $k.Installed -eq 1) }
+# Only install what is missing: a tool already on the computer (e.g. Chrome) is left exactly as it is.
+$tools = @(
+  @{ id = 'Git.Git';                      name = 'Git';         ok = { Has git } },
+  @{ id = 'OpenJS.NodeJS.LTS';            name = 'Node.js';     ok = { Has node } },
+  @{ id = 'Python.Python.3.12';           name = 'Python 3.12'; ok = { Has-Py312 } },
+  @{ id = 'Gyan.FFmpeg';                  name = 'ffmpeg';      ok = { Has ffmpeg } },
+  @{ id = 'Google.Chrome';                name = 'Chrome';      ok = { [bool](Chrome) } },
+  @{ id = 'Microsoft.VCRedist.2015+.x64'; name = 'Visual C++';  ok = { Has-VCRedist } }
+)
+foreach ($t in $tools) {
+  if (& $t.ok) { Write-Host "  - $($t.name): đã có, bỏ qua" -ForegroundColor DarkGray; continue }
+  Write-Host "  - $($t.name): đang cài..."
+  winget install --id $t.id -e --silent --accept-source-agreements --accept-package-agreements | Out-Null
+  Refresh-Path
 }
 Refresh-Path
 foreach ($c in 'git', 'node', 'npm', 'ffmpeg', 'py') { if (Has $c) { Ok $c } else { Bad "$c chưa cài được" "Khởi động lại máy rồi chạy lại 1-Cai-dat.bat" } }
