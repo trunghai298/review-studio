@@ -33,7 +33,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 
 | Path | What |
 |---|---|
-| `1-Cai-dat` … `6-Xem-nhat-ky` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job, queue on/off, log |
+| `1-Cai-dat` … `7-Xem-tien-do` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job, queue on/off, log, live progress page |
 | `tools/win/*.ps1` | What the Windows `.bat` files run (winget installs, Task Scheduler for the queue) |
 | `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode) |
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
@@ -45,6 +45,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/master_review.py` | Music under the voice, -14 LUFS master, small review copy for Drive |
 | `tools/render.py`, `tools/run_queue.py`, `tools/cleanup.py`, `tools/serve_refs.py` | Render + master + check frames for a slug; the queue runner; temp cleanup; local file server for Flow uploads (`--stop` stops it) |
 | `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts |
+| `tools/progress_server.py`, `tools/progress.html` | Live progress page on 127.0.0.1:8766 (`7-Xem-tien-do`): current job, stage, clips, check sheet, log, today's jobs; reads the runner log only, nothing leaves the computer |
 | `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |
 | `public/jobs/sample-justdun-z12/` | Sample job (job #1) so a fresh install can test a render with no credits |
 

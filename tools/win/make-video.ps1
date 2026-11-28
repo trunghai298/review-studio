@@ -18,4 +18,5 @@ Refresh-Path
 $job = (Read-Host "Số job trên bảng (ví dụ 12)") -replace '\D', ''
 if (-not $job) { Write-Host "Chưa nhập số job."; Read-Host "Bấm Enter để đóng"; exit 1 }
 Write-Host "Claude bắt đầu làm job #$job. Khi xong, bảng công việc sẽ ghi 'Ready for review'." -ForegroundColor Cyan
-claude --chrome "make job #$job"
+$model = (Get-Content 'config\board.json' -Raw -Encoding UTF8 | ConvertFrom-Json).model; if (-not $model) { $model = 'sonnet' }
+claude --chrome --model $model "make job #$job"

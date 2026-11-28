@@ -35,6 +35,15 @@ slashes, exactly as written otherwise, so they match .claude/settings.json).
   work around a refused command; if a step can't be done with them, it's a hard stop.
 - Budget per job: `credit_budget_per_job` Flow credits (pictures 0; each 720p 8 s Omni clip 24). Don't go over.
 
+## Spend few tokens (every step re-reads the whole conversation, so fewer and smaller steps cost less)
+- Read pages as text (`get_page_text`, `find`, `read_page` with `filter: "interactive"`) and act with the Flow helpers.
+  Take a screenshot only to judge pictures (choosing frame takes) or when a helper fails; never to check that a click
+  worked when a helper's return value already says so.
+- Put actions you can predict into one `browser_batch` (e.g. paste a helper + call it + End + Return).
+- Use the batch commands: all clips queued in one batch, `__downloadClips`, `take_download.py --newest`,
+  `clip_words.py <slug> all`, and Read only `out/<slug>-frames/sheet.jpg` (not the five frames).
+- Don't re-read files you wrote; don't print whole JSON files when one field is needed.
+
 ## Hard stops (queue mode: Status = Blocked + reason in Notes, then stop; interactive: tell the staff member)
 - Flow shows "Không có đủ tín dụng" (not enough credits) or the budget would be exceeded.
 - A Google / Flow / Flow Music login page, a CAPTCHA, or a permission prompt appears.
@@ -70,11 +79,13 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    the portrait). Settings: Hình ảnh, 9:16, Nano Banana, x2. Frame 1 = presenter + product ref; frames 2-4 = frame 1 +
    product ref (`__ready(refs, prompt)`, then a real End + Return). Pick takes: product shape/colour/details match the
    listing, same face in every frame, no text. Queue mode: pick by those checks; note which.
-5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. `__clip(frameTitle, line, action, who)` (who = the presenter as in plan.json, e.g. 'young man') +
-   End + Return per scene. Download each (row "Tải xuống") and move it in with
-   `.venv/bin/python tools/take_download.py <slug> "<part of the file name>" clipN.mp4`. Check:
-   `.venv/bin/python tools/clip_words.py <slug> N "<line>"` (writes clipN-words.json).
-   Wrong or garbled → regenerate once; still wrong → hard stop.
+5. **Clips.** Settings: Video, "Khung hình", 9:16, Omni 1.2 Flash, 720p, 8 s, x1. Queue all four in ONE
+   `browser_batch`: for each scene `__clip(frameTitle, line, action, who)` (who = the presenter as in plan.json, e.g.
+   'young man') then a real End + Return; check `__progress()` every minute or two (no screenshots while waiting).
+   When all four are done: `__downloadClips([<a distinctive part of each line, clip 1 first>])`, then
+   `.venv/bin/python tools/take_download.py <slug> --newest clip1.mp4 clip2.mp4 clip3.mp4 clip4.mp4`, then
+   `.venv/bin/python tools/clip_words.py <slug> all` (checks every clip against plan.json, writes clipN-words.json).
+   A clip that says something else or is garbled → regenerate that one once; still wrong → hard stop.
 6. **job.json** (`public/jobs/<slug>/job.json`, shape in src/ReviewVideo.tsx, example public/jobs/sample-justdun-z12/):
    product title/subtitle/accent, the 4 clips with `words`, `from` to skip a silent start, `to` = last word end + ~0.8 s
    (total 25-30 s), swatches (`[hex, name]` per colour; for sizes or variants without their own colour use `""` as
@@ -84,7 +95,7 @@ with `assets/` and `output/`; the Presenters folder holds approved presenter por
    start: no music (note it; not a hard stop).
 8. **Render and master.** `.venv/bin/python tools/render.py <slug>`: renders, adds music.mp3 if there is one (~20 dB under
    the voice), masters to -14 LUFS, writes `out/<slug>.mp4`, the Drive copy `out/<slug>-review.mp4` and check frames in
-   `out/<slug>-frames/`, and cleans up temporary files. Read the frames: captions right, card not over the
+   `out/<slug>-frames/` (with one `sheet.jpg`), and cleans up temporary files. Read only the sheet: captions right, card not over the
    face, swatches in the last clip.
 9. **Deliver.** Caption to `out/<slug>-tiktok.md`: hook line, product, "Link trong phần mô tả", "Video dùng người dẫn do
    AI tạo. Có liên kết tiếp thị.", 4-6 hashtags incl. #affiliate. Upload `out/<slug>-review.mp4` and the caption to the

@@ -78,6 +78,11 @@ Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
 ### Cách 2: Tự bấm làm 1 job
 Nhấp đúp `3-Lam-video`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
 
+### Xem máy đang làm tới đâu
+Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:
+job nào đang chạy, tới bước nào, các đoạn video vừa làm xong, nhật ký từng bước, và các job trong ngày. Trang tự cập nhật.
+Đóng cửa sổ chữ đi kèm để tắt trang (máy vẫn làm việc bình thường).
+
 ### Trong lúc máy đang làm
 - **Đừng bấm vào cửa sổ Chrome** Claude đang dùng, đừng tắt máy, đừng gập máy.
 - Muốn lướt web riêng: dùng **một hồ sơ Chrome khác** (góc trên phải Chrome → biểu tượng người → Thêm).

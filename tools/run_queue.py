@@ -27,7 +27,8 @@ try:
     if not claude:
         sys.exit('claude not found')
     me = json.load(open(ROOT / 'config/me.json', encoding='utf-8'))['name']
-    sheet = json.load(open(ROOT / 'config/board.json', encoding='utf-8'))['spreadsheet_id']
+    board = json.load(open(ROOT / 'config/board.json', encoding='utf-8'))
+    sheet, model = board['spreadsheet_id'], board.get('model', 'sonnet')
     log = open(ROOT / 'logs' / f'runner-{time.strftime("%Y-%m-%d")}.log', 'a', encoding='utf-8', buffering=1)
 
     # 1) a cheap look at the board (small model): which job, if any?
@@ -45,8 +46,8 @@ try:
     # 2) make it, unattended, writing the log as it goes
     import log_stream
     sys.stdout = log
-    log_stream.say(f'== job #{job} starts ({me})')
-    p = subprocess.Popen([claude, '-p', '--chrome', '--output-format', 'stream-json', '--verbose',
+    log_stream.say(f'== job #{job} starts ({me}, model {model})')
+    p = subprocess.Popen([claude, '-p', '--chrome', '--model', model, '--output-format', 'stream-json', '--verbose',
                           '--disallowedTools', 'Bash(curl:*)', 'WebFetch', '--',
                           f'make job #{job} (queue mode: unattended; follow the make-review-video skill; never ask, '
                           'decide by its rules, use Blocked for hard stops)'],

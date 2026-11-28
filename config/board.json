@@ -4,5 +4,6 @@
   "drive_folder_id": "1eIDKPrvO1CnZrR4gY9ksg2s8XKsACAjk",
   "presenters_folder_id": "1J0y52lHgoXtS7JRR9AC0jejzTS0ZFB3c",
   "credit_budget_per_job": 120,
-  "note": "The team's Review Jobs board (Google Sheet + Drive folder, owner haint180298@gmail.com). Change these only if the board moves."
+  "model": "sonnet",
+  "note": "The team's Review Jobs board (Google Sheet + Drive folder, owner haint180298@gmail.com). Change these only if the board moves. model = the Claude model that makes each job: sonnet (cheaper, default) or opus (strongest)."
 }

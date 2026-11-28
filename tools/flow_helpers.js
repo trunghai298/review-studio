@@ -79,6 +79,22 @@ window.__clip = async (frameTitle, line, action, who = 'young woman') => {
   __setText(__speak(line, action, who)); __box().focus(); return 'READY clip - now press End, Return';
 };
 
+// Download the newest take of each clip, in order, from the project page (one call instead of four). lines = a
+// distinctive part of each clip's spoken line, clip 1 first. Rows are <flow-batch-info>, newest at the top; each has
+// its own "Tải xuống" button. Then: tools/take_download.py <slug> --newest clip1.mp4 clip2.mp4 clip3.mp4 clip4.mp4
+window.__downloadClips = async (lines) => {
+  const rows = [...document.querySelectorAll('flow-batch-info')].filter((r) => r.getBoundingClientRect().width > 0 && /Omni|giây/.test(r.innerText));
+  const out = [];
+  for (const [i, line] of lines.entries()) {
+    const r = rows.find((x) => x.innerText.includes(line));
+    const b = r && [...r.querySelectorAll('button')].find((x) => x.getAttribute('aria-label') === 'Tải xuống');
+    if (!b) { out.push(`clip${i + 1}: NOT FOUND`); continue; }
+    b.click(); out.push(`clip${i + 1}: downloading`);
+    await __sleep(6000); // one at a time, so they finish in order
+  }
+  return out.join('; ');
+};
+
 // Still generating? (percent badges on screen) and any error text.
 window.__progress = () => [
   [...document.querySelectorAll('*')].filter((e) => e.children.length === 0 && /^\d+%$/.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0).map((e) => e.textContent.trim()),
