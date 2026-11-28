@@ -50,6 +50,9 @@ slashes, exactly as written otherwise, so they match .claude/settings.json).
 - Flow's page no longer matches tools/flow_helpers.js (a helper keeps failing after one reload).
 - The product link can't be read and the assets folder has no usable product photo.
 - A clip is still wrong after one regeneration.
+- The product, its listing or its photos carry ANOTHER brand's name, logo or label (e.g. a Zara tag, an Oakley logo)
+  and the seller isn't that brand's official store (Shopee Mall / the brand's own shop). Promoting it may be promoting
+  a fake: write what you saw and stop. A person decides (confirmed seller / go ahead without the brand / cancel).
 
 ## The board
 Jobs tab columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle · Presenter ·

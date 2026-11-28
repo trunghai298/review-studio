@@ -14,7 +14,8 @@ máy tính sẽ tự làm phần còn lại: tạo người dẫn AI, quay, ghé
 ### Trước khi bắt đầu, cần có
 - Một máy **Mac** hoặc **Windows 10/11**, còn trống ít nhất **15 GB**.
 - **Tài khoản Claude** (gói Max) do quản lý cấp: email + cách đăng nhập.
-- **Tài khoản Google** có gói **Google AI Ultra** do quản lý cấp.
+- **Tài khoản Google riêng của bạn**, được quản lý **thêm vào nhóm gia đình Google One** của gói Google AI Ultra công ty
+  (mở email mời và bấm **Tham gia**). Cả nhóm dùng chung tín dụng Flow; mỗi người có giới hạn ngày riêng.
 - Thư mục **review-studio** này, đặt trong thư mục **Tài liệu (Documents)**.
 
 ### Bước 1. Chạy cài đặt tự động
@@ -46,6 +47,8 @@ Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, 
 1. Trong Chrome vào **claude.ai** → bấm tên bạn (góc dưới trái) → **Settings / Cài đặt** → **Connectors**.
 2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google công ty** → **Allow / Cho phép**.
 3. Làm tương tự với **Google Sheets**.
+4. **Chỉ kết nối hai cái này.** Đừng bật thêm connector khác (Gmail, Canva, Notion...) và đừng cài thêm plugin hay
+   skill cho Claude: mỗi thứ thêm vào làm mỗi video tốn thêm lượt dùng Claude.
 
 ### Bước 5. Mở Google Flow một lần
 1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.
@@ -78,6 +81,8 @@ Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
 
 ### Cách 2: Tự bấm làm 1 job
 Nhấp đúp `3-Lam-video`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
+Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clear` rồi Enter trước, để Claude không mang theo cả job cũ
+(đỡ tốn lượt dùng).
 
 ### Xem máy đang làm tới đâu
 Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:

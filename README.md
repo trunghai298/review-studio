@@ -75,8 +75,12 @@ Commands for developers: `npm run studio` (preview), `npm run typecheck`, and th
 
 ## Costs and licences
 
-- Per seat: a Claude plan with Claude Code (Max recommended; Chrome automation is token-heavy) and Google AI Ultra
-  (Flow credits; one job ≈ 100 credits: pictures are free, each 720p 8 s Omni clip is 24).
+- Claude: one account per person (Claude's terms don't allow sharing a personal Max account); Max or a Claude Team
+  seat. Staff connect only Google Drive + Google Sheets and install no extra plugins or skills (each one adds to every
+  job's usage).
+- Google: one Google AI Ultra plan can be shared with up to 5 others through its Google One family group; each staff
+  member keeps their own Google account and the team shares the plan's Flow credits (25,000 a month on the ~200 USD
+  tier; one job ≈ 100 credits: pictures are free, each 720p 8 s Omni clip is 24). Only the plan manager can buy more.
 - **Remotion**: free only for individuals and companies of up to 3 people; a team of 4-5 needs a Remotion company
   licence (remotion.pro).
 - Music: Google Flow Music output, or TikTok's Commercial Music Library at posting.
