@@ -129,14 +129,15 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
 
 <section class="part" id="cai-dat">
   <h2>Phần A. Cài đặt</h2>
-  <p class="part-meta">Làm 1 lần, khoảng 45 phút. Quản lý sẽ ngồi cùng bạn.</p>
+  <p class="part-meta">Làm 1 lần, khoảng 1 giờ</p>
 
   <h3>Trước khi bắt đầu, cần có</h3>
   <ul>
     <li>Một máy <b>Windows 10/11</b> (hoặc máy Mac), còn trống ít nhất <b>15 GB</b>.</li>
-    <li><b>Tài khoản Claude</b> (gói Max) do quản lý cấp: email và cách đăng nhập.</li>
-    <li><b>Tài khoản Google riêng của bạn</b>, được quản lý <b>thêm vào nhóm gia đình Google One</b> của gói Google AI
-      Ultra (mở email mời và bấm <b>Tham gia</b>). Cả nhóm dùng chung tín dụng Flow; mỗi người có giới hạn ngày riêng.</li>
+    <li><b>Tài khoản Claude của riêng bạn</b>, có gói trả phí (khuyên dùng gói <b>Max</b>). Mỗi người một tài khoản,
+      không dùng chung tài khoản cá nhân.</li>
+    <li><b>Tài khoản Google của bạn</b> có gói <b>Google AI Ultra</b>, để có tín dụng Flow làm video (mỗi video khoảng
+      100 tín dụng). Dùng <b>cùng một tài khoản Google</b> cho Chrome, Flow, Google Drive và bảng công việc.</li>
     <li>Thư mục <code>review-studio</code> đã giải nén, đặt trong <b>Tài liệu (Documents)</b>.</li>
   </ul>
 
@@ -171,7 +172,8 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
 
   <h3>Bước 3. Cài tiện ích Claude trong Chrome</h3>
   <ol>
-    <li>Mở <b>Google Chrome</b>, đăng nhập Chrome bằng <b>tài khoản Google công ty</b> (gói Ultra).</li>
+    <li>Mở <b>Google Chrome</b>, đăng nhập Chrome bằng <b>tài khoản Google của bạn</b> (tài khoản có gói Google AI
+      Ultra).</li>
     <li>Vào <b>claude.ai/chrome</b>, bấm <b>Add to Chrome / Thêm vào Chrome</b>.</li>
     <li>Bấm biểu tượng mảnh ghép 🧩 ở góc trên bên phải → ghim <b>Claude</b>. Bấm vào nó và đăng nhập cùng tài khoản
       Claude ở Bước 2.</li>
@@ -181,24 +183,59 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
   <ol>
     <li>Trong Chrome vào <b>claude.ai</b> → bấm tên bạn (góc dưới bên trái) → <b>Settings / Cài đặt</b> →
       <b>Connectors</b>.</li>
-    <li>Tìm <b>Google Drive</b> → <b>Connect</b> → chọn <b>tài khoản Google công ty</b> → <b>Allow / Cho phép</b>.</li>
+    <li>Tìm <b>Google Drive</b> → <b>Connect</b> → chọn <b>tài khoản Google của bạn</b> → <b>Allow / Cho phép</b>.</li>
     <li>Làm tương tự với <b>Google Sheets</b>.</li>
   </ol>
   <div class="note warn"><p><b>Chỉ kết nối hai cái này.</b> Đừng bật thêm connector khác (Gmail, Canva, Notion...) và
     đừng cài thêm plugin hay skill cho Claude: mỗi thứ thêm vào làm mỗi video tốn thêm lượt dùng Claude.</p></div>
 
-  <h3>Bước 5. Mở Google Flow và các trang bán hàng một lần</h3>
+  <h3>Bước 5. Mở Google Flow và tạo bảng Review Jobs của bạn</h3>
   <ol>
-    <li>Trong Chrome vào <b>flow.google.com</b>, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.</li>
+    <li>Trong Chrome vào <b>flow.google.com</b>, đăng nhập tài khoản Google của bạn, đồng ý điều khoản nếu được hỏi.</li>
     <li>Vào <b>flowmusic.app</b>, đăng nhập cùng tài khoản.</li>
-    <li>Vào <b>shopee.vn</b> (và các trang bán hàng khác nhóm dùng) trong <b>cùng Chrome này</b>, đăng nhập. Nếu không,
+    <li>Vào <b>shopee.vn</b> (và các trang bán hàng khác bạn dùng) trong <b>cùng Chrome này</b>, đăng nhập. Nếu không,
       Shopee chặn Claude xem trang sản phẩm (hiện trang "Login Required").</li>
     <li>Cho phép Chrome <b>tự động tải nhiều tệp</b> (nếu không, Chrome chặn từ tệp thứ hai):
       Chrome → <b>⋮</b> → <b>Cài đặt</b> → <b>Quyền riêng tư và bảo mật</b> → <b>Cài đặt trang web</b> →
       <b>Quyền bổ sung</b> → <b>Tự động tải xuống</b> → ở mục <i>"Được phép tự động tải nhiều tệp xuống"</i> bấm
       <b>Thêm</b>, lần lượt thêm: <code>flow.google.com</code>, <code>flowmusic.app</code>, <code>shopee.vn</code>.</li>
-    <li>Mở email: quản lý đã <b>chia sẻ thư mục "Review Jobs"</b> cho bạn. Bấm mở nó một lần.</li>
+    <li>Tạo bảng công việc và thư mục Drive của bạn: xem mục <a href="#bang-cua-ban">5b</a> ngay dưới.</li>
   </ol>
+
+  <h3 id="bang-cua-ban">5b. Tạo bảng Review Jobs của riêng bạn</h3>
+  <p>Máy đọc công việc từ một bảng Google Sheet của bạn, và lấy, để file trong Google Drive của bạn. Làm một lần, bằng
+    tài khoản Google ở trên:</p>
+  <ol>
+    <li><b>Bảng Google Sheet.</b>
+      <ul>
+        <li>Nhanh nhất: nếu người cài đặt gửi cho bạn link <b>bảng mẫu</b>, mở link → <b>Tệp → Tạo bản sao</b>.</li>
+        <li>Hoặc tự tạo: vào <b>drive.google.com</b> → <b>Mới</b> → <b>Google Trang tính</b>. Đổi tên tab thành
+          <code>Jobs</code>, rồi gõ dòng tiêu đề ở dòng 1, mỗi ô một cột, đúng thứ tự:
+          <code>Job #</code> · <code>Status</code> · <code>Owner</code> · <code>Product name</code> ·
+          <code>Product link</code> · <code>Job folder</code> · <code>Idea / angle</code> · <code>Presenter</code> ·
+          <code>Colours / variants</code> · <code>Affiliate link</code> · <code>Music mood</code> · <code>Notes</code> ·
+          <code>Final video</code> · <code>TikTok caption</code> · <code>Approved by</code> · <code>Posted date</code> ·
+          <code>Flow credits used</code> · <code>Style</code>.</li>
+        <li>Đặt tên bảng <b>có chữ "Review Jobs"</b> (ví dụ <code>Review Jobs board</code>). Bước 6 kiểm tra đúng chữ
+          này.</li>
+      </ul></li>
+    <li><b>Thư mục Drive.</b> Tạo thư mục <code>Review Jobs</code> (chứa thư mục của từng job), và bên trong nó tạo thư
+      mục <code>Presenters</code> (ảnh người dẫn đã duyệt, để dùng lại).</li>
+    <li><b>Ghi mã bảng và thư mục vào máy.</b> Mở thư mục <code>review-studio</code> → <code>config</code> → nhấp chuột
+      phải <code>board.json</code> → <b>Mở bằng</b> → <b>Notepad</b>
+      <span class="mac">mở bằng TextEdit.</span>
+      Thay 3 giá trị bên trong dấu ngoặc kép (giữ nguyên dấu ngoặc kép):
+      <ul>
+        <li><code>"spreadsheet_id"</code>: mã bảng, nằm trong địa chỉ bảng:
+          docs.google.com/spreadsheets/d/<b>MÃ</b>/edit</li>
+        <li><code>"drive_folder_id"</code>: mã thư mục <code>Review Jobs</code>, nằm trong địa chỉ thư mục:
+          drive.google.com/drive/folders/<b>MÃ</b></li>
+        <li><code>"presenters_folder_id"</code>: mã thư mục <code>Presenters</code>, lấy giống như trên.</li>
+      </ul>
+      Lưu (<kbd>Ctrl</kbd>+<kbd>S</kbd>) rồi đóng. Không sửa các dòng khác.</li>
+  </ol>
+  <div class="note warn"><p>Ba mã này phải đúng, nếu không máy không đọc được bảng của bạn. Bước 6 sẽ báo
+    <b>"chưa đọc được bảng công việc"</b> nếu có mã sai.</p></div>
 
   <h3>Bước 6. Kiểm tra</h3>
   <p>Nhấp đúp <code>2-Kiem-tra.bat</code>.</p>
