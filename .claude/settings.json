@@ -81,10 +81,10 @@
     ]
   },
   "hooks": {
-    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
-    "PostToolUse": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
-    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
-    "Stop": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }],
-    "SessionEnd": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "p=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\"; \"$p\" \"$CLAUDE_PROJECT_DIR/tools/job_log_hook.py\"" }] }]
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
+    "PostToolUse": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
+    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }]
   }
 }
