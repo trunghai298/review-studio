@@ -4,7 +4,8 @@
 Mac with Claude Code, Claude in Chrome and Google Flow makes the video start to finish (presenter pictures and
 talking clips in Flow, captions, music and labels in Remotion) and puts a review copy back on the board.
 
-Staff guide (Vietnamese, step by step): **[HUONG-DAN.md](HUONG-DAN.md)**.
+Staff guide (Vietnamese, step by step): **[HUONG-DAN.md](HUONG-DAN.md)**, also as a page that opens offline in any
+browser, Windows first, with unzipping steps: **[HUONG-DAN.html](HUONG-DAN.html)**. Keep the two in step when either changes.
 
 ## How it works
 
