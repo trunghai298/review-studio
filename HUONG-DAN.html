@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Review Studio</title>
+<style>
+/* Self-contained so it opens offline from the unzipped folder: no web fonts, no scripts. */
+:root {
+  --bg: #F2F3F6; --surface: #FFFFFF; --ink: #16181F; --muted: #5B6072; --line: #D9DCE5;
+  --accent: #3A3FD4; --accent-soft: #E6E7FB; --ok: #1F7A45; --ok-soft: #DDF3E5;
+  --warn: #8A5A00; --warn-soft: #FFF1CC; --stop: #A12A2A; --stop-soft: #FBE1E1;
+  --code-bg: #ECEEF3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0F1116; --surface: #181B23; --ink: #E8EAF0; --muted: #9BA1B3; --line: #2A2F3C;
+  --accent: #8C90FF; --accent-soft: #23264A; --ok: #6FD39A; --ok-soft: #173826;
+  --warn: #F2C15B; --warn-soft: #3A2E10; --stop: #FF9A93; --stop-soft: #3F1D1D;
+  --code-bg: #232733;
+  color-scheme: dark } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 80px; }
+header { margin-bottom: 24px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lead { color: var(--muted); margin: 0; font-size: 17px; }
+h2 { font-size: 23px; margin: 0 0 4px; scroll-margin-top: 16px; }
+h3 { font-size: 18px; margin: 26px 0 8px; scroll-margin-top: 16px; }
+section.part { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 24px 28px; margin: 20px 0; }
+.part-meta { color: var(--muted); margin: 0 0 6px; font-size: 14px; }
+p { margin: 10px 0; }
+ol, ul { padding-left: 24px; margin: 8px 0; }
+li { margin: 5px 0; }
+li > ul, li > ol { margin: 4px 0; }
+code, kbd { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: 0.92em; background: var(--code-bg);
+  padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+kbd { border: 1px solid var(--line); border-bottom-width: 2px; }
+a { color: var(--accent); }
+.mac { display: block; margin-top: 4px; color: var(--muted); font-size: 14.5px; }
+.mac::before { content: "Máy Mac: "; font-weight: 700; }
+.note { border-radius: 8px; padding: 12px 16px; margin: 14px 0; border-left: 4px solid; }
+.note > :first-child { margin-top: 0; } .note > :last-child { margin-bottom: 0; }
+.tip { background: var(--accent-soft); border-color: var(--accent); }
+.warn { background: var(--warn-soft); border-color: var(--warn); }
+.stop { background: var(--stop-soft); border-color: var(--stop); }
+.done { background: var(--ok-soft); border-color: var(--ok); font-weight: 600; }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0 6px; padding: 0; list-style: none; counter-reset: f; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0; counter-increment: f; }
+.flow li::before { content: counter(f); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+.flow b { display: inline; }
+.flow span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+@media (max-width: 640px) { .flow { grid-template-columns: 1fr; } section.part { padding: 18px 16px 22px; } }
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 22px; margin: 20px 0; }
+nav.toc h2 { font-size: 16px; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+nav.toc ol { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.tablewrap { overflow-x: auto; }
+.status { display: inline-block; padding: 0 8px; border-radius: 5px; font-weight: 700; font-size: 14px; background: var(--code-bg); white-space: nowrap; }
+.s-queued { background: var(--accent-soft); color: var(--accent); }
+.s-ready { background: var(--warn-soft); color: var(--warn); }
+.s-blocked { background: var(--stop-soft); color: var(--stop); }
+.s-ok { background: var(--ok-soft); color: var(--ok); }
+footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 32px; }
+@media print {
+  body { background: #fff; color: #000; font-size: 12pt; }
+  section.part, nav.toc { border: 0; padding: 0; break-inside: auto; }
+  nav.toc { display: none; }
+  .note { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Hướng dẫn Review Studio</h1>
+  <p class="lead">Review Studio tự làm video review sản phẩm khoảng 30 giây cho TikTok. Bạn chỉ cần điền công việc lên
+    <b>bảng Google Sheet</b>. Máy tính tự làm phần còn lại: tạo người dẫn AI, quay, ghép phụ đề và nhạc, rồi để video lên
+    Google Drive cho bạn xem.</p>
+  <ol class="flow" aria-label="Cách làm một video">
+    <li><b>Điền bảng</b><span>Thêm 1 dòng cho sản phẩm, đặt Status = Queued.</span></li>
+    <li><b>Máy tự làm</b><span>Khoảng 20-30 phút. Xem tiến độ bằng file số 7.</span></li>
+    <li><b>Xem và đăng</b><span>Duyệt video trên Drive, rồi đăng TikTok.</span></li>
+  </ol>
+</header>
+
+<div class="note tip">
+  <p><b>Không cần biết lập trình.</b> Mọi việc là <b>nhấp đúp</b> vào các file có số 1, 2, 3... trong thư mục
+    <code>review-studio</code>.</p>
+  <p><b>Máy Windows</b> dùng các file đuôi <code>.bat</code> (ví dụ <code>1-Cai-dat.bat</code>). Nếu Windows không hiện
+    đuôi file: các file <code>.bat</code> có biểu tượng bánh răng.
+    <span class="mac">dùng các file đuôi <code>.command</code> cùng số.</span></p>
+</div>
+
+<nav class="toc" aria-label="Mục lục">
+  <h2>Mục lục</h2>
+  <ol>
+    <li><a href="#giai-nen">Giải nén thư mục</a></li>
+    <li><a href="#cai-dat">Phần A. Cài đặt (làm 1 lần)</a></li>
+    <li><a href="#hang-ngay">Phần B. Làm video hằng ngày</a></li>
+    <li><a href="#su-co">Phần C. Khi có vấn đề</a></li>
+    <li><a href="#nguyen-tac">Nguyên tắc khi đăng video</a></li>
+    <li><a href="#cac-file">Các file trong thư mục</a></li>
+  </ol>
+</nav>
+
+<section class="part" id="giai-nen">
+  <h2>Giải nén thư mục</h2>
+  <p class="part-meta">Làm 1 lần, khoảng 2 phút</p>
+  <ol>
+    <li>Tìm file <code>.zip</code> vừa tải về (thường trong thư mục <b>Tải xuống / Downloads</b>).</li>
+    <li><b>Nhấp chuột phải</b> vào file zip → <b>Giải nén tất cả... (Extract All)</b> → <b>Giải nén (Extract)</b>.
+      <span class="mac">nhấp đúp file zip là máy tự giải nén.</span></li>
+    <li>Chuyển thư mục vừa giải nén vào thư mục <b>Tài liệu (Documents)</b>.</li>
+    <li>Nếu thư mục có tên khác (ví dụ <code>review-studio-main</code>), đổi tên thành <code>review-studio</code>.</li>
+  </ol>
+  <div class="note warn">
+    <p><b>Đừng chạy các file ngay bên trong file zip.</b> Phải giải nén trước, nếu không các file sẽ không chạy được.</p>
+  </div>
+</section>
+
+<section class="part" id="cai-dat">
+  <h2>Phần A. Cài đặt</h2>
+  <p class="part-meta">Làm 1 lần, khoảng 45 phút. Quản lý sẽ ngồi cùng bạn.</p>
+
+  <h3>Trước khi bắt đầu, cần có</h3>
+  <ul>
+    <li>Một máy <b>Windows 10/11</b> (hoặc máy Mac), còn trống ít nhất <b>15 GB</b>.</li>
+    <li><b>Tài khoản Claude</b> (gói Max) do quản lý cấp: email và cách đăng nhập.</li>
+    <li><b>Tài khoản Google riêng của bạn</b>, được quản lý <b>thêm vào nhóm gia đình Google One</b> của gói Google AI
+      Ultra (mở email mời và bấm <b>Tham gia</b>). Cả nhóm dùng chung tín dụng Flow; mỗi người có giới hạn ngày riêng.</li>
+    <li>Thư mục <code>review-studio</code> đã giải nén, đặt trong <b>Tài liệu (Documents)</b>.</li>
+  </ul>
+
+  <h3>Bước 1. Chạy cài đặt tự động</h3>
+  <ol>
+    <li>Mở thư mục <code>review-studio</code>.</li>
+    <li>Nhấp đúp <code>1-Cai-dat.bat</code>.
+      <ul>
+        <li>Nếu hiện <b>"Windows đã bảo vệ máy tính của bạn"</b>: bấm <b>Thông tin thêm (More info)</b> → <b>Vẫn chạy
+          (Run anyway)</b>.</li>
+        <li>Khi Windows hỏi <b>"Bạn có muốn cho phép ứng dụng này thay đổi thiết bị?"</b>: bấm <b>Có (Yes)</b>. Câu hỏi
+          này có thể hiện vài lần, mỗi lần cài một công cụ.</li>
+      </ul>
+      <span class="mac"><b>nhấp chuột phải</b> vào <code>1-Cai-dat.command</code> → <b>Mở (Open)</b> → bấm <b>Mở</b>
+        lần nữa. Nếu hỏi <b>Password</b>: gõ mật khẩu máy rồi Enter (chữ không hiện ra khi gõ, vẫn bình thường).</span></li>
+    <li>Một cửa sổ chữ hiện ra và tự chạy. Đừng đóng nó.</li>
+    <li>Khi nó hỏi <b>tên của bạn</b>: gõ tên (ví dụ <code>Lan</code>) rồi Enter. Tên này được ghi vào cột
+      <b>Owner</b> trên bảng.</li>
+    <li>Chờ đến khi thấy chữ <b>XONG</b>. Lần đầu mất 10-20 phút (tải khoảng 2 GB).</li>
+  </ol>
+
+  <h3>Bước 2. Đăng nhập Claude (ngay trong cửa sổ cài đặt)</h3>
+  <p>Khi cài xong, cửa sổ ghi <b>ĐĂNG NHẬP CLAUDE</b>. Bấm <kbd>Enter</kbd>, rồi:</p>
+  <ol>
+    <li>Chọn đăng nhập bằng <b>tài khoản Claude</b> (<i>Claude account with subscription</i>).</li>
+    <li>Trình duyệt mở ra: đăng nhập, bấm <b>Authorize / Cho phép</b>, rồi quay lại cửa sổ.</li>
+    <li>Khi được hỏi <b>có tin tưởng thư mục này không</b> (<i>trust this folder</i>): chọn <b>Yes</b>.</li>
+    <li>Khi thấy ô gõ chữ của Claude: gõ <code>/exit</code> rồi Enter.</li>
+  </ol>
+  <div class="note warn"><p>Chọn <b>Yes</b> ở câu hỏi <i>trust this folder</i> là bắt buộc. Nếu không, máy sẽ không tự
+    làm video được.</p></div>
+
+  <h3>Bước 3. Cài tiện ích Claude trong Chrome</h3>
+  <ol>
+    <li>Mở <b>Google Chrome</b>, đăng nhập Chrome bằng <b>tài khoản Google công ty</b> (gói Ultra).</li>
+    <li>Vào <b>claude.ai/chrome</b>, bấm <b>Add to Chrome / Thêm vào Chrome</b>.</li>
+    <li>Bấm biểu tượng mảnh ghép 🧩 ở góc trên bên phải → ghim <b>Claude</b>. Bấm vào nó và đăng nhập cùng tài khoản
+      Claude ở Bước 2.</li>
+  </ol>
+
+  <h3>Bước 4. Kết nối Google Drive và Google Sheets cho Claude</h3>
+  <ol>
+    <li>Trong Chrome vào <b>claude.ai</b> → bấm tên bạn (góc dưới bên trái) → <b>Settings / Cài đặt</b> →
+      <b>Connectors</b>.</li>
+    <li>Tìm <b>Google Drive</b> → <b>Connect</b> → chọn <b>tài khoản Google công ty</b> → <b>Allow / Cho phép</b>.</li>
+    <li>Làm tương tự với <b>Google Sheets</b>.</li>
+  </ol>
+  <div class="note warn"><p><b>Chỉ kết nối hai cái này.</b> Đừng bật thêm connector khác (Gmail, Canva, Notion...) và
+    đừng cài thêm plugin hay skill cho Claude: mỗi thứ thêm vào làm mỗi video tốn thêm lượt dùng Claude.</p></div>
+
+  <h3>Bước 5. Mở Google Flow và các trang bán hàng một lần</h3>
+  <ol>
+    <li>Trong Chrome vào <b>flow.google.com</b>, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.</li>
+    <li>Vào <b>flowmusic.app</b>, đăng nhập cùng tài khoản.</li>
+    <li>Vào <b>shopee.vn</b> (và các trang bán hàng khác nhóm dùng) trong <b>cùng Chrome này</b>, đăng nhập. Nếu không,
+      Shopee chặn Claude xem trang sản phẩm (hiện trang "Login Required").</li>
+    <li>Cho phép Chrome <b>tự động tải nhiều tệp</b> (nếu không, Chrome chặn từ tệp thứ hai):
+      Chrome → <b>⋮</b> → <b>Cài đặt</b> → <b>Quyền riêng tư và bảo mật</b> → <b>Cài đặt trang web</b> →
+      <b>Quyền bổ sung</b> → <b>Tự động tải xuống</b> → ở mục <i>"Được phép tự động tải nhiều tệp xuống"</i> bấm
+      <b>Thêm</b>, lần lượt thêm: <code>flow.google.com</code>, <code>flowmusic.app</code>, <code>shopee.vn</code>.</li>
+    <li>Mở email: quản lý đã <b>chia sẻ thư mục "Review Jobs"</b> cho bạn. Bấm mở nó một lần.</li>
+  </ol>
+
+  <h3>Bước 6. Kiểm tra</h3>
+  <p>Nhấp đúp <code>2-Kiem-tra.bat</code>.</p>
+  <ul>
+    <li>Dòng <b style="color:var(--ok)">xanh ✓</b> = ổn. Dòng <b style="color:var(--stop)">đỏ ✗</b> = chưa xong, ngay
+      bên dưới có ghi phải làm bước nào.</li>
+    <li>Khi tất cả đều xanh, nó hỏi có làm thử video mẫu không: gõ <code>y</code> rồi Enter. Khoảng 2 phút sau video mẫu
+      tự mở ra. Video mẫu <b>không tốn tín dụng</b>.</li>
+  </ul>
+  <div class="note done"><p>Xong phần cài đặt!</p></div>
+</section>
+
+<section class="part" id="hang-ngay">
+  <h2>Phần B. Làm video hằng ngày</h2>
+
+  <h3>Cách 1: Để máy tự làm (khuyên dùng)</h3>
+  <ol>
+    <li>Nhấp đúp <code>4-Bat-chay-tu-dong.bat</code> (<b>chỉ làm 1 lần</b>). Từ giờ cứ 10 phút máy tự xem bảng.</li>
+    <li>Trên bảng <b>Review Jobs board</b>, thêm 1 dòng cho sản phẩm (xem tab <b>How to</b> trên bảng).
+      <ul>
+        <li>Cột <b>Style</b> để trống: người dẫn AI nói về sản phẩm.</li>
+        <li>Cột <b>Style</b> chọn <code>unboxing</code>: video cắt nhanh, chỉ có tay mở hộp, không lời, có tiêu đề và
+          dòng "Comment để nhận link".</li>
+      </ul></li>
+    <li>Chọn <b>Status</b> = <span class="status s-queued">Queued</span>.</li>
+    <li>Đi làm việc khác. Khoảng 20-30 phút sau Status thành <span class="status s-ready">Ready for review</span>, video
+      nằm trong thư mục <code>output</code> của job trên Drive.</li>
+  </ol>
+
+  <h3>Cách 2: Tự bấm làm 1 job</h3>
+  <ol>
+    <li>Nhấp đúp <code>3-Lam-video.bat</code>.</li>
+    <li>Gõ <b>số job</b> trên bảng (ví dụ <code>12</code>), rồi Enter. Cửa sổ cho bạn xem Claude đang làm gì.</li>
+    <li>Nếu Claude hỏi bạn điều gì, trả lời ngay trong cửa sổ đó.</li>
+  </ol>
+  <div class="note tip"><p>Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ <code>/clear</code> rồi Enter trước,
+    để Claude không mang theo cả job cũ (đỡ tốn lượt dùng).</p></div>
+
+  <h3>Xem máy đang làm tới đâu</h3>
+  <p>Nhấp đúp <code>7-Xem-tien-do.bat</code>. Trình duyệt mở trang <b>Tiến độ Review Studio</b>. Trang tự cập nhật và cho
+    bạn thấy:</p>
+  <ul>
+    <li>job nào đang chạy, tới bước nào (Đọc trang → Kịch bản → Khung hình → Đoạn nói → Dựng video → Giao bài);</li>
+    <li>các đoạn video vừa làm xong và khung kiểm tra;</li>
+    <li>nhật ký từng bước;</li>
+    <li>bảng các job trong ngày. Bấm vào một dòng để xem lại job đó.</li>
+  </ul>
+  <p>Trang hiện cả job máy tự làm lẫn job bạn mở bằng <code>3-Lam-video</code>. Khi có job mới, trang tự chuyển sang job
+    mới. Khi Claude dừng lại để hỏi bạn, hoặc bạn đóng cửa sổ giữa chừng, trang ghi <b>Đã dừng</b>. Bạn trả lời xong thì
+    trang hiện thêm một lượt mới của cùng job đó.</p>
+  <p>Đóng cửa sổ chữ đi kèm để tắt trang. Máy vẫn làm việc bình thường.</p>
+
+  <h3>Trong lúc máy đang làm</h3>
+  <ul>
+    <li><b>Đừng bấm vào cửa sổ Chrome</b> mà Claude đang dùng. Đừng tắt máy, đừng gập máy.</li>
+    <li>Muốn lướt web riêng: dùng <b>một hồ sơ Chrome khác</b> (góc trên bên phải Chrome → biểu tượng người →
+      <b>Thêm</b>).</li>
+  </ul>
+
+  <h3>Khi video xong</h3>
+  <ol>
+    <li>Mở thư mục <code>output</code> của job trên Drive, xem video.</li>
+    <li>Video ổn → Status = <span class="status s-ok">Approved</span>.<br>
+      Cần sửa → Status = <span class="status">Changes requested</span>, ghi cần sửa gì vào cột <b>Notes</b>, rồi đặt lại
+      <span class="status s-queued">Queued</span>. Máy chỉ sửa đúng chỗ đó.</li>
+    <li><b>Đăng TikTok</b> bằng bản chất lượng cao trên máy của bạn: thư mục <code>review-studio\out\</code>, chọn file
+      <b>không có</b> chữ <code>-review</code>. Khi đăng:
+      <ul>
+        <li><b>BẬT "Nội dung do AI tạo"</b>;</li>
+        <li>gắn <b>link affiliate</b>;</li>
+        <li>dán caption có sẵn trong thư mục <code>output</code>.</li>
+      </ul></li>
+    <li>Đặt Status = <span class="status s-ok">Posted</span> và điền ngày đăng.</li>
+  </ol>
+</section>
+
+<section class="part" id="su-co">
+  <h2>Phần C. Khi có vấn đề</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Bạn thấy</th><th>Làm gì</th></tr></thead>
+    <tbody>
+      <tr><td>Status = <span class="status s-blocked">Blocked</span></td>
+        <td>Đọc lý do ở cột <b>Notes</b>. Xử lý theo các dòng dưới đây, rồi đặt lại <b>Queued</b>.</td></tr>
+      <tr><td>Notes ghi "hết tín dụng" / "not enough credits"</td>
+        <td>Báo quản lý. <b>Không tự mua tín dụng.</b></td></tr>
+      <tr><td>Notes ghi "đăng nhập" / "login"</td>
+        <td>Mở Chrome, vào flow.google.com, đăng nhập lại.</td></tr>
+      <tr><td>Notes ghi "CAPTCHA"</td>
+        <td>Mở Chrome, làm CAPTCHA bằng tay, rồi đặt lại Queued.</td></tr>
+      <tr><td>Đặt Queued mà 30 phút không thấy gì</td>
+        <td>Mở <code>7-Xem-tien-do</code> xem máy có đang làm không. Nhấp đúp <code>6-Xem-nhat-ky</code>, chụp màn hình gửi
+          quản lý. Kiểm tra máy có đang ngủ không.</td></tr>
+      <tr><td>Trang tiến độ ghi "mất kết nối"</td>
+        <td>Nhấp đúp lại <code>7-Xem-tien-do</code>.</td></tr>
+      <tr><td>Muốn tắt chạy tự động</td>
+        <td>Nhấp đúp <code>5-Tat-chay-tu-dong</code>.</td></tr>
+      <tr><td>Bất kỳ dòng đỏ nào khi chạy file</td>
+        <td>Nhấp đúp <code>2-Kiem-tra</code>, làm theo dòng đỏ. Vẫn không được: chụp màn hình gửi quản lý.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Cài đặt máy để máy tự chạy cả ban đêm</h3>
+  <ul>
+    <li><b>Windows:</b> <b>Cài đặt (Settings)</b> → <b>Hệ thống (System)</b> → <b>Nguồn và pin (Power)</b> → mục
+      <b>Màn hình và chế độ ngủ</b>: "Khi cắm sạc, đưa máy vào chế độ ngủ sau" chọn <b>Không bao giờ (Never)</b>. Màn
+      hình tắt thì vẫn được.
+      <span class="mac"><b>Cài đặt hệ thống → Năng lượng / Pin → Tùy chọn</b>: bật <b>"Ngăn tự động ngủ khi màn hình
+        tắt"</b> (khi cắm sạc).</span></li>
+    <li>Luôn <b>cắm sạc</b> khi để máy tự làm.</li>
+  </ul>
+</section>
+
+<section class="part" id="nguyen-tac">
+  <h2>Nguyên tắc khi đăng video</h2>
+  <ul>
+    <li>Người dẫn luôn là <b>người AI hư cấu</b>. Không dùng ảnh người thật (người mẫu trong shop, đồng nghiệp, người
+      nổi tiếng).</li>
+    <li>Video chỉ nói điều <b>trang sản phẩm ghi</b>. Không bịa trải nghiệm, giá, hay công dụng sức khỏe.</li>
+  </ul>
+  <div class="note stop">
+    <p>Video không có nhãn trên hình, nên khi đăng <b>BẮT BUỘC</b>:</p>
+    <ul>
+      <li>bật <b>"Nội dung do AI tạo"</b>;</li>
+      <li>khai báo nội dung thương mại / gắn link Shop của TikTok;</li>
+      <li>giữ dòng <i>"Video dùng người dẫn do AI tạo. Có liên kết tiếp thị."</i> trong caption.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="part" id="cac-file">
+  <h2>Các file trong thư mục</h2>
+  <p class="part-meta">Windows dùng file <code>.bat</code>, máy Mac dùng file <code>.command</code> cùng số.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>File</th><th>Dùng khi</th></tr></thead>
+    <tbody>
+      <tr><td><code>1-Cai-dat</code></td><td>Cài đặt lần đầu (Phần A, Bước 1-2). Chạy lại nếu <code>2-Kiem-tra</code> báo thiếu công cụ.</td></tr>
+      <tr><td><code>2-Kiem-tra</code></td><td>Kiểm tra máy đã sẵn sàng chưa, và làm thử video mẫu.</td></tr>
+      <tr><td><code>3-Lam-video</code></td><td>Tự bấm làm 1 job, xem Claude làm trong cửa sổ.</td></tr>
+      <tr><td><code>4-Bat-chay-tu-dong</code></td><td>Bật chế độ máy tự làm các job <b>Queued</b> mỗi 10 phút (bật 1 lần).</td></tr>
+      <tr><td><code>5-Tat-chay-tu-dong</code></td><td>Tắt chế độ tự làm.</td></tr>
+      <tr><td><code>6-Xem-nhat-ky</code></td><td>Xem nhật ký của máy khi có lỗi, để chụp gửi quản lý.</td></tr>
+      <tr><td><code>7-Xem-tien-do</code></td><td>Mở trang tiến độ: máy đang làm job nào, tới bước nào.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Thư mục <code>out</code> chứa video chất lượng cao để đăng TikTok. Các thư mục và file khác là phần mềm của máy:
+    đừng sửa hay xóa.</p>
+</section>
+
+<footer>Review Studio · Hướng dẫn cho người dùng · Mở file này bằng trình duyệt bất kỳ, không cần mạng.</footer>
+</div>
+</body>
+</html>
