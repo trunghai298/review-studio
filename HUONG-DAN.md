@@ -9,13 +9,14 @@ máy tính sẽ tự làm phần còn lại: tạo người dẫn AI, quay, ghé
 
 ---
 
-## PHẦN A. CÀI ĐẶT (làm 1 lần, khoảng 45 phút, quản lý sẽ ngồi cùng bạn)
+## PHẦN A. CÀI ĐẶT (làm 1 lần, khoảng 1 giờ)
 
 ### Trước khi bắt đầu, cần có
 - Một máy **Mac** hoặc **Windows 10/11**, còn trống ít nhất **15 GB**.
-- **Tài khoản Claude** (gói Max) do quản lý cấp: email + cách đăng nhập.
-- **Tài khoản Google riêng của bạn**, được quản lý **thêm vào nhóm gia đình Google One** của gói Google AI Ultra công ty
-  (mở email mời và bấm **Tham gia**). Cả nhóm dùng chung tín dụng Flow; mỗi người có giới hạn ngày riêng.
+- **Tài khoản Claude của riêng bạn**, có gói trả phí (khuyên dùng gói **Max**). Mỗi người một tài khoản, không dùng
+  chung tài khoản cá nhân.
+- **Tài khoản Google của bạn** có gói **Google AI Ultra**, để có tín dụng Flow làm video (mỗi video khoảng 100 tín
+  dụng). Dùng **cùng một tài khoản Google** cho Chrome, Flow, Google Drive và bảng công việc.
 - Thư mục **review-studio** này, đặt trong thư mục **Tài liệu (Documents)**.
 
 ### Bước 1. Chạy cài đặt tự động
@@ -39,27 +40,47 @@ Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, 
 4. Khi thấy ô gõ chữ của Claude: gõ `/exit` rồi Enter.
 
 ### Bước 3. Cài tiện ích Claude trong Chrome
-1. Mở **Google Chrome**, đăng nhập Chrome bằng **tài khoản Google công ty** (gói Ultra).
+1. Mở **Google Chrome**, đăng nhập Chrome bằng **tài khoản Google của bạn** (tài khoản có gói Google AI Ultra).
 2. Vào **claude.ai/chrome**, bấm **Add to Chrome / Thêm vào Chrome**.
 3. Bấm biểu tượng mảnh ghép 🧩 góc trên phải → ghim **Claude**. Bấm vào nó và đăng nhập cùng tài khoản Claude ở Bước 2.
 
 ### Bước 4. Kết nối Google Drive và Google Sheets cho Claude
 1. Trong Chrome vào **claude.ai** → bấm tên bạn (góc dưới trái) → **Settings / Cài đặt** → **Connectors**.
-2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google công ty** → **Allow / Cho phép**.
+2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google của bạn** → **Allow / Cho phép**.
 3. Làm tương tự với **Google Sheets**.
 4. **Chỉ kết nối hai cái này.** Đừng bật thêm connector khác (Gmail, Canva, Notion...) và đừng cài thêm plugin hay
    skill cho Claude: mỗi thứ thêm vào làm mỗi video tốn thêm lượt dùng Claude.
 
-### Bước 5. Mở Google Flow một lần
-1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google công ty, đồng ý điều khoản nếu được hỏi.
+### Bước 5. Mở Google Flow và tạo bảng Review Jobs của bạn
+1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google của bạn, đồng ý điều khoản nếu được hỏi.
 2. Vào **flowmusic.app**, đăng nhập cùng tài khoản.
-3. Vào **shopee.vn** (và trang bán hàng khác nhóm dùng) trong **cùng Chrome này**, đăng nhập. Nếu không, Shopee chặn
-   Claude xem trang sản phẩm (hiện trang "Login Required").
+3. Vào **shopee.vn** (và các trang bán hàng khác bạn dùng) trong **cùng Chrome này**, đăng nhập. Nếu không, Shopee
+   chặn Claude xem trang sản phẩm (hiện trang "Login Required").
 4. Cho phép Chrome **tự động tải nhiều tệp** từ các trang Claude dùng (nếu không, Chrome chặn từ tệp thứ hai):
    Chrome → **⋮** → **Cài đặt** → **Quyền riêng tư và bảo mật** → **Cài đặt trang web** → **Quyền bổ sung** →
    **Tự động tải xuống** → ở mục "Được phép tự động tải nhiều tệp xuống" bấm **Thêm**, lần lượt thêm:
    `flow.google.com`, `flowmusic.app`, `shopee.vn`.
-5. Mở email: quản lý đã **chia sẻ thư mục "Review Jobs"** cho bạn. Bấm mở nó một lần.
+5. Tạo bảng công việc và thư mục Drive của bạn: xem mục **5b** ngay dưới.
+
+#### 5b. Tạo bảng Review Jobs của riêng bạn
+Máy đọc công việc từ một bảng Google Sheet của bạn, và lấy, để file trong Google Drive của bạn. Làm một lần, bằng
+tài khoản Google ở trên:
+1. **Bảng Google Sheet.**
+   - Nhanh nhất: nếu người cài đặt gửi cho bạn link **bảng mẫu**, mở link → **Tệp → Tạo bản sao**.
+   - Hoặc tự tạo: vào **drive.google.com** → **Mới** → **Google Trang tính**. Đổi tên tab thành `Jobs`, rồi gõ dòng
+     tiêu đề ở dòng 1, mỗi ô một cột, đúng thứ tự: `Job #` · `Status` · `Owner` · `Product name` · `Product link` ·
+     `Job folder` · `Idea / angle` · `Presenter` · `Colours / variants` · `Affiliate link` · `Music mood` · `Notes` ·
+     `Final video` · `TikTok caption` · `Approved by` · `Posted date` · `Flow credits used` · `Style`.
+   - Đặt tên bảng **có chữ "Review Jobs"** (ví dụ `Review Jobs board`). Bước 6 kiểm tra đúng chữ này.
+2. **Thư mục Drive.** Tạo thư mục `Review Jobs` (chứa thư mục của từng job), và bên trong nó tạo thư mục
+   `Presenters` (ảnh người dẫn đã duyệt, để dùng lại).
+3. **Ghi mã bảng và thư mục vào máy.** Mở thư mục **review-studio** → **config** → nhấp chuột phải `board.json` →
+   **Mở bằng** → **Notepad** (máy Mac: TextEdit). Thay 3 giá trị bên trong dấu ngoặc kép (giữ nguyên dấu ngoặc kép):
+   - `"spreadsheet_id"`: mã bảng, nằm trong địa chỉ bảng: docs.google.com/spreadsheets/d/**MÃ**/edit
+   - `"drive_folder_id"`: mã thư mục `Review Jobs`, nằm trong địa chỉ thư mục: drive.google.com/drive/folders/**MÃ**
+   - `"presenters_folder_id"`: mã thư mục `Presenters`, lấy giống như trên.
+
+   Lưu (**Ctrl+S**, máy Mac **⌘S**) rồi đóng. Không sửa các dòng khác.
 
 ### Bước 6. Kiểm tra
 Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
