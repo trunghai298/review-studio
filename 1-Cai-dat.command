@@ -56,5 +56,5 @@ print "  4. Khi thấy ô gõ chữ của Claude: gõ /exit rồi Enter."
 read -k1 "?Bấm phím bất kỳ để mở Claude."
 claude
 b "Tiếp theo: làm Bước 3, 4, 5 trong HƯỚNG DẪN (đang mở), rồi nhấp đúp 2-Kiem-tra.command"
-open -e HUONG-DAN.md
+open HUONG-DAN.html
 read -k1 "?Bấm phím bất kỳ để đóng cửa sổ này."
