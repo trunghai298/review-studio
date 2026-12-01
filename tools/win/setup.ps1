@@ -89,5 +89,5 @@ Write-Host "  4. Khi thấy ô gõ chữ của Claude: gõ /exit rồi Enter."
 Read-Host "Bấm Enter để mở Claude"
 claude
 B "Tiếp theo: làm Bước 3, 4, 5 trong HƯỚNG DẪN (đang mở), rồi nhấp đúp 2-Kiem-tra.bat"
-Start-Process notepad.exe (Join-Path $Root 'HUONG-DAN.md')
+Start-Process (Join-Path $Root 'HUONG-DAN.html')
 Read-Host "Bấm Enter để đóng cửa sổ này"
