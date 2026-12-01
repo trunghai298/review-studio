@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(__file__))
 from _paths import ROOT, slug
 
-HOSTS = ('susercontent.com', 'shopee.vn', 'slatic.net', 'lazcdn.com', 'tiktokcdn.com', 'ibyteimg.com', 'tiki.vn')
+HOSTS = ('susercontent.com', 'shopee.vn', 'slatic.net', 'lazcdn.com', 'tiktokcdn.com', 'ibyteimg.com', 'tiki.vn', 'cdn.shopify.com')
 s, url, name = slug(sys.argv[1]), sys.argv[2], Path(sys.argv[3]).name
 ok = lambda u: urlparse(u).scheme == 'https' and any(urlparse(u).hostname == h or urlparse(u).hostname.endswith('.' + h) for h in HOSTS)
 if not ok(url):
