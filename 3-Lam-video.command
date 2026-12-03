@@ -10,8 +10,8 @@ JOB=$(print -r -- "$JOB" | tr -dc '0-9')
 [ -z "$JOB" ] && { print "Chưa nhập số job."; read -k1; exit 1; }
 MODEL=$(python3 -c "import json;print(json.load(open('config/board.json')).get('model','sonnet'))")
 if [ "$MODE" = "2" ]; then
-  print -P "%F{cyan}Claude hoàn tất job #$JOB từ clip của Muse (kiểm tra lời, dựng video, tải lên Drive). Khi xong, bảng ghi 'Ready for review'.%f"
-  claude --model "$MODEL" "finish job #$JOB"
+  print -P "%F{cyan}Claude lấy clip Muse đã tải lên Drive, kiểm tra lời, dựng video và tải lên Drive. Cứ để Chrome mở. Khi xong, bảng ghi 'Ready for review'.%f"
+  claude --chrome --model "$MODEL" "finish job #$JOB"
 else
   print -P "%F{cyan}Claude bắt đầu làm job #$JOB. Bạn có thể xem trong cửa sổ này. Khi xong, bảng công việc sẽ ghi 'Ready for review'.%f"
   claude --chrome --model "$MODEL" "make job #$JOB"

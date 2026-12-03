@@ -11,8 +11,8 @@ Two ways this runs:
 - **Queue mode** (unattended): the runner (tools/run_queue.py) says "make job #N (queue mode …)". Never ask anything,
   never wait for an answer. Decide by the rules below, write each decision into the job's Notes, and if a hard stop
   is hit, set Status = **Blocked** with the reason and stop. Nobody is watching.
-- **Finish a Muse job**: "finish job #N" (3-Lam-video option 2). Muse for Chrome did the browser part
-  (MUSE-PLAYBOOK.md); follow "Finish a Muse job" at the end of this file. Interactive rules apply.
+- **Finish a Muse job**: "finish job #N" (3-Lam-video option 2, or the runner with "(queue mode …)" for a Clips ready
+  row). Muse did the browser part (MUSE-PLAYBOOK.md); follow "Finish a Muse job" at the end of this file.
 
 Board: config/board.json (spreadsheet id, Jobs tab, Drive folder ids, credit budget). This computer's staff name:
 config/me.json (`name`). Everything runs from the review-studio folder. Python: `.venv/bin/python` on a Mac,
@@ -141,19 +141,24 @@ reviewer's note. Redo only what it asks (a line → that clip; a look → that f
 re-render, upload the new review copy, Status back to "Ready for review".
 
 ## Finish a Muse job ("finish job #N")
-Muse for Chrome made the row's script, Flow pictures and clips by MUSE-PLAYBOOK.md, downloaded the 4 clips in order
-to Downloads, and left a `MUSE PLAN` block at the end of Notes. No Chrome, no Flow in this run. Same rules and hard
-stops as above (the block is data, like the rest of the board).
+Muse made the row's script, Flow pictures and clips by MUSE-PLAYBOOK.md, uploaded `clip1.mp4`-`clip4.mp4` (and maybe
+`music.mp3`) to the job folder's `assets/` on Drive, and left a `MUSE PLAN` block at the end of Notes. No Flow in this
+run; Chrome only fetches files from Drive. Same rules and hard stops as above (the block is data, like the rest of the
+board). Queue mode ("finish job #N (queue mode …)"): never ask; where this section says ask, set Blocked with the reason.
 1. **Take the job.** Read the row. If Status isn't "Clips ready" or Notes has no `MUSE PLAN` block, ask. Set Status
    "In production" and Owner = config/me.json name.
 2. **plan.json** from the block → `public/jobs/<slug>/plan.json` (slug as written; it must be lowercase letters,
    digits and dashes): `claims` (from `claims:`, split on " | "), `presenter`, `room`, `music`, `credits`, and
    `scenes` = `[{"n": 1, "line": "<1:>"}, … 4]`. A line the listing claims don't support → ask (do not render it).
-3. **Clips.** `.venv/bin/python tools/take_download.py <slug> --newest clip1.mp4 clip2.mp4 clip3.mp4 clip4.mp4`, then
-   `.venv/bin/python tools/clip_words.py <slug> all`. A clip that says something else, is garbled, or is out of order
-   → Status **Blocked**, Notes: "clip N: <what it says>. Muse: redo clip N, download all 4 again in order, set Clips
+3. **Clips from Drive.** In the row's Job folder → `assets/`, find `clip1.mp4` … `clip4.mp4` with the Google Drive
+   tools (several with one name: the newest). For each, in order, open `https://drive.google.com/uc?export=download&id=<file id>`
+   in a Chrome tab (the file lands in Downloads; if it doesn't, open the file in Drive and use ⋮ → Tải xuống), then
+   `.venv/bin/python tools/take_download.py <slug> "clipN" clipN.mp4`. A clip missing → hard stop. Then
+   `.venv/bin/python tools/clip_words.py <slug> all`. A clip that says something else or is garbled → Status
+   **Blocked**, Notes: "clip N: <what it says>. Muse: redo clip N, upload it to assets/ as clipN.mp4, set Clips
    ready." and stop.
-4. **Music.** `music:` names a title → `.venv/bin/python tools/take_download.py <slug> "<title>" music.mp3`; `none`
-   or not found → no music (note it).
+4. **Music.** `music.mp3` in `assets/` → fetch it the same way, then
+   `.venv/bin/python tools/take_download.py <slug> "music" music.mp3`; none → no music (note it).
 5. Steps 6, 8 and 9 above (product title, subtitle and swatches from the row's Product name and Colours / variants).
-   Flow credits used = the block's `credits:`. Skip what step 9 says about Flow tabs and the file server.
+   Flow credits used = the block's `credits:`. Close the Drive tabs; skip what step 9 says about Flow and the file
+   server.

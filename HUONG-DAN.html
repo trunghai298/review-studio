@@ -276,17 +276,21 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
     để Claude không mang theo cả job cũ (đỡ tốn lượt dùng).</p></div>
 
   <h3>Cách 3: Muse làm clip, Claude hoàn tất (đỡ tốn lượt dùng Claude)</h3>
+  <p>Một lần: tài khoản Google gắn với Muse phải đăng nhập Google Flow và được chia sẻ bảng Review Jobs cùng thư mục Drive
+    "Review Jobs" với quyền <b>Người chỉnh sửa</b>.</p>
   <ol>
-    <li>Mở <b>Muse for Chrome</b> trên chính máy này (Chrome đã đăng nhập Google Flow).</li>
-    <li>Mở file <code>MUSE-PLAYBOOK.md</code>, chép toàn bộ phần từ "START OF PLAYBOOK" trở xuống, dán vào Muse, rồi thêm
-      một dòng: <code>Job #12 on &lt;link bảng Review Jobs&gt;</code>. Muse làm ảnh, 4 clip và nhạc trong Flow, tải về thư mục
-      Downloads, ghi kế hoạch vào cột <b>Notes</b> và đặt <b>Status = Clips ready</b>.</li>
-    <li>Đừng tải file video nào khác về máy cho tới khi làm xong bước 4 (máy lấy 4 video mới nhất trong Downloads).</li>
-    <li>Nhấp đúp <code>3-Lam-video.bat</code>, chọn <b>2</b>, gõ số job. Claude kiểm tra lời từng clip, dựng video, tải lên
-      Drive và đặt <b>Ready for review</b>.</li>
+    <li>Thêm job lên bảng như Cách 1 (có link thư mục job ở cột <b>Job folder</b>) nhưng chọn <b>Status = Muse queued</b>
+      (không chọn Queued: Queued là để máy tự làm cả job).</li>
+    <li>Trong Muse: dán toàn bộ phần từ "START OF PLAYBOOK" trở xuống của file <code>MUSE-PLAYBOOK.md</code> (hoặc lưu nó một lần
+      thành skill của Muse), rồi thêm một dòng: <code>Job #12 on &lt;link bảng Review Jobs&gt;</code>. Muse làm ảnh, 4 clip và nhạc
+      trong Flow, tải lên thư mục <code>assets</code> của job trên Drive, ghi kế hoạch vào cột <b>Notes</b> và đặt
+      <b>Status = Clips ready</b>.</li>
+    <li>Máy đang bật chạy tự động (<code>4-Bat-chay-tu-dong</code>) tự nhận job <b>Clips ready</b> trong khoảng 10 phút. Hoặc tự
+      bấm: nhấp đúp <code>3-Lam-video.bat</code>, chọn <b>2</b>, gõ số job. Claude lấy clip từ Drive, kiểm tra lời từng clip,
+      dựng video, tải lên Drive và đặt <b>Ready for review</b>.</li>
   </ol>
-  <div class="note"><p>Clip nào nói sai: Status thành <b>Blocked</b>, Notes ghi clip nào. Nhờ Muse làm lại đúng clip đó, tải
-    lại cả 4 clip theo thứ tự, đặt lại <b>Clips ready</b>, rồi làm lại bước 4.</p></div>
+  <div class="note"><p>Clip nào nói sai: Status thành <b>Blocked</b>, Notes ghi clip nào. Nhờ Muse làm lại đúng clip đó và tải
+    lên Drive với cùng tên (ví dụ <code>clip2.mp4</code>), đặt lại <b>Clips ready</b>.</p></div>
 
   <h3>Xem máy đang làm tới đâu</h3>
   <p>Nhấp đúp <code>7-Xem-tien-do.bat</code>. Trình duyệt mở trang <b>Tiến độ Review Studio</b>. Trang tự cập nhật và cho

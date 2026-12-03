@@ -106,14 +106,19 @@ Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clea
 (đỡ tốn lượt dùng).
 
 ### Cách 3: Muse làm clip, Claude hoàn tất (đỡ tốn lượt dùng Claude)
-1. Mở **Muse for Chrome** trên chính máy này (Chrome đã đăng nhập Google Flow).
-2. Mở file `MUSE-PLAYBOOK.md`, chép toàn bộ phần từ "START OF PLAYBOOK" trở xuống, dán vào Muse, rồi thêm một dòng:
-   `Job #12 on <link bảng Review Jobs>`. Muse làm ảnh, 4 clip và nhạc trong Flow, tải về thư mục Downloads, ghi kế hoạch
-   vào cột **Notes** và đặt **Status = Clips ready**.
-3. Đừng tải file video nào khác về máy cho tới khi làm xong bước 4 (máy lấy 4 video mới nhất trong Downloads).
-4. Nhấp đúp `3-Lam-video`, chọn **2**, gõ số job. Claude kiểm tra lời từng clip, dựng video, tải lên Drive và đặt
-   **Ready for review**. Clip nào nói sai: Status thành **Blocked**, Notes ghi clip nào; nhờ Muse làm lại đúng clip đó,
-   tải lại cả 4 clip theo thứ tự, đặt lại **Clips ready**, rồi chạy lại bước 4.
+Một lần: tài khoản Google gắn với Muse phải đăng nhập Google Flow và được chia sẻ bảng Review Jobs cùng thư mục Drive
+"Review Jobs" với quyền **Người chỉnh sửa**.
+1. Thêm job lên bảng như Cách 1 (có link thư mục job ở cột **Job folder**) nhưng chọn **Status = Muse queued** (không
+   chọn Queued: Queued là để máy tự làm cả job).
+2. Trong Muse: dán toàn bộ phần từ "START OF PLAYBOOK" trở xuống của file `MUSE-PLAYBOOK.md` (hoặc lưu nó một lần thành
+   skill của Muse), rồi thêm một dòng: `Job #12 on <link bảng Review Jobs>`. Muse làm ảnh, 4 clip và nhạc trong Flow, tải
+   lên thư mục `assets` của job trên Drive, ghi kế hoạch vào cột **Notes** và đặt **Status = Clips ready**.
+3. Máy đang bật chạy tự động (`4-Bat-chay-tu-dong`) tự nhận job **Clips ready** trong khoảng 10 phút. Hoặc tự bấm: nhấp
+   đúp `3-Lam-video`, chọn **2**, gõ số job. Claude lấy clip từ Drive, kiểm tra lời từng clip, dựng video, tải lên Drive
+   và đặt **Ready for review**.
+
+Clip nào nói sai: Status thành **Blocked**, Notes ghi clip nào. Nhờ Muse làm lại đúng clip đó và tải lên Drive với cùng
+tên (ví dụ `clip2.mp4`), đặt lại **Clips ready**.
 
 ### Xem máy đang làm tới đâu
 Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:
