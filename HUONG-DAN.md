@@ -105,20 +105,18 @@ Nhấp đúp `3-Lam-video`, chọn **1** (Enter), gõ **số job** (ví dụ `12
 Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clear` rồi Enter trước, để Claude không mang theo cả job cũ
 (đỡ tốn lượt dùng).
 
-### Cách 3: Muse làm clip, Claude hoàn tất (đỡ tốn lượt dùng Claude)
-Một lần: tài khoản Google gắn với Muse phải đăng nhập Google Flow và được chia sẻ bảng Review Jobs cùng thư mục Drive
-"Review Jobs" với quyền **Người chỉnh sửa**.
-1. Thêm job lên bảng như Cách 1 (có link thư mục job ở cột **Job folder**) nhưng chọn **Status = Muse queued** (không
-   chọn Queued: Queued là để máy tự làm cả job).
-2. Trong Muse: dán toàn bộ phần từ "START OF PLAYBOOK" trở xuống của file `MUSE-PLAYBOOK.md` (hoặc lưu nó một lần thành
-   skill của Muse), rồi thêm một dòng: `Job #12 on <link bảng Review Jobs>`. Muse làm ảnh, 4 clip và nhạc trong Flow, tải
-   lên thư mục `assets` của job trên Drive, ghi kế hoạch vào cột **Notes** và đặt **Status = Clips ready**.
-3. Máy đang bật chạy tự động (`4-Bat-chay-tu-dong`) tự nhận job **Clips ready** trong khoảng 10 phút. Hoặc tự bấm: nhấp
-   đúp `3-Lam-video`, chọn **2**, gõ số job. Claude lấy clip từ Drive, kiểm tra lời từng clip, dựng video, tải lên Drive
-   và đặt **Ready for review**.
+### Cách 3: Chỉ dùng Muse (không cần máy cài Claude)
+Một lần: dán file `MUSE-PLAYBOOK.md` (phần từ "START OF PLAYBOOK") vào Muse và nhờ Muse lưu thành skill **review-video**.
+Tài khoản Google mà Muse dùng cho Flow (Chrome có **Veo 3.1 - Lite [Lower Priority]** 0 credit) phải được chia sẻ bảng
+Review Jobs và thư mục Drive "Review Jobs" với quyền **Người chỉnh sửa**.
+1. Thêm job lên bảng (có link thư mục job ở cột **Job folder**) và chọn **Status = Muse queued**.
+2. Trong Muse gõ `làm job #12`.
+3. Muse gửi **một thẻ kế hoạch** (4 câu thoại, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.
+4. Muse tự làm 4 clip, ghép video, tải lên thư mục `output` của job và đặt **Ready for review**. Xem video trên bảng rồi
+   chọn **Approved** (hoặc **Changes requested** và ghi cần sửa gì vào Notes).
 
-Clip nào nói sai: Status thành **Blocked**, Notes ghi clip nào. Nhờ Muse làm lại đúng clip đó và tải lên Drive với cùng
-tên (ví dụ `clip2.mp4`), đặt lại **Clips ready**.
+Video làm bằng Muse không có phụ đề chạy theo lời và thẻ sản phẩm như Cách 1-2: khi đăng, bật phụ đề tự động của TikTok
+và chọn nhạc trong Commercial Music Library.
 
 ### Xem máy đang làm tới đâu
 Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:
