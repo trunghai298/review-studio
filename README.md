@@ -23,7 +23,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 - Muse only (no computer with Claude): rows set to **Muse queued** are made start to finish by Muse, which follows
   [MUSE-PLAYBOOK.md](MUSE-PLAYBOOK.md) saved as its "review-video" skill: product page, script, Flow pictures, clips
   with Veo 3.1 - Lite [Lower Priority] (0 credits), joined video and caption to the job's Drive `output/`, board set to
-  **Ready for review**. The person confirms one plan card per job before the clips. Muse reads this file from `main` (raw GitHub
+  **Ready for review**. Muse checks its own plan before the clips (no wait); the person only reviews the video on the board. Muse reads this file from `main` (raw GitHub
   link) at the start of every job and updates its skill, so a merged change to the playbook reaches it without pasting. Muse reads and writes the board and Drive only
   through its own Google Sheets / Drive connectors (its linked Google account, an Editor of both), never through a
   Chrome on staff computers. The `finish job #N` path (runner + `3-Lam-video` option 2, Status
@@ -45,7 +45,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `1-Cai-dat` … `7-Xem-tien-do` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job (or finish a Muse job), queue on/off, log, live progress page |
 | `tools/win/*.ps1` | What the Windows `.bat` files run (winget installs, Task Scheduler for the queue) |
 | `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode, and "finish job #N" after Muse) |
-| `MUSE-PLAYBOOK.md` | A whole job made by Muse alone (saved as its "review-video" skill); one plan card to confirm, video to the job's Drive `output/`, Status = Ready for review |
+| `MUSE-PLAYBOOK.md` | A whole job made by Muse alone (saved as its "review-video" skill); self-checked plan (no confirm step), video to the job's Drive `output/`, Status = Ready for review |
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
 | `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
 | `config/me.json` | This computer's staff name (made by setup, not in git) |
