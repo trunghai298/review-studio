@@ -111,7 +111,7 @@ Tài khoản Google mà Muse dùng cho Flow (Chrome có **Veo 3.1 - Lite [Lower 
 Review Jobs và thư mục Drive "Review Jobs" với quyền **Người chỉnh sửa**.
 1. Thêm job lên bảng (có link thư mục job ở cột **Job folder**) và chọn **Status = Muse queued**.
 2. Trong Muse gõ `làm job #12`.
-3. Muse gửi **một thẻ kế hoạch** (4 câu thoại, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.
+3. Muse gửi **một thẻ kế hoạch** (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.
 4. Muse tự làm 4 clip, ghép video, tải lên thư mục `output` của job và đặt **Ready for review**. Xem video trên bảng rồi
    chọn **Approved** (hoặc **Changes requested** và ghi cần sửa gì vào Notes).
 

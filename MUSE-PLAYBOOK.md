@@ -43,7 +43,7 @@ Do every other step without asking me.
 - Veo 3.1 - Lite [Lower Priority] is missing, or Flow shows a cost above 0 credits.
 - A sign-in page, a CAPTCHA or a permission request appears.
 - The product page can't be read and there is no product-only photo.
-- A clip is still wrong after two regenerations.
+- A clip is still wrong after two regenerations and one try with a simpler action.
 - The row has no Job folder link, or you can't add files to it.
 - The product, listing or photos carry ANOTHER brand's name or logo and the seller isn't that brand's official store
   (the brand's own site or Shopee Mall). Write what you saw.
@@ -57,9 +57,23 @@ a presenter talks; `unboxing` = hands only, no talking.
 
 ### Steps
 1. **Take the job.** Status = **In production**, Owner = **Muse**.
-2. **Product.** Read the Product link: title, claims as written, colours or sizes. Save 3-4 product-only photos (front,
-   back, lid or main detail, logo) and upload them to the Job folder's `assets/`. Fill Product name and Colours /
-   variants when they are empty or a placeholder in brackets.
+2. **Product lock set (bộ khóa sản phẩm).** Read the Product link: title, claims as written, colours or sizes. Build
+   the lock set from the listing's own photos only (never invent a view), for the job's colour / variant:
+   - **Lock photos**, product-only, sharpest size the page offers: front, back, side, top (lid / opening), bottom, the
+     logo close-up, every moving or detachable part (lid open and closed, straw, handle, button, zip, strap), and one
+     photo with a hand or in use if the listing has one without a face, for scale. Upload them to the Job folder's
+     `assets/lock/` named `01-front.jpg`, `02-back.jpg`, … .
+   - **Lock card** (`assets/lock/lock-card.txt`, and in Notes), from the listing text and photos:
+     - size: height / width / capacity, and how big it is in an adult's hand (e.g. "40oz ≈ 1.2 L, ~27 cm tall: held
+       with the whole hand or by the handle, not with fingertips");
+     - shape, materials and finish (matte, glossy, brushed steel, fabric), and the exact colours of each part;
+     - logo / printed text: what it says, where, which way it reads (vertical, horizontal), its size;
+     - every moving part and how it really moves: what is pressed or pulled, which way it turns or flips, where the
+       hinge is, what you see when it is open (e.g. "lid hinge at the back, flips up 90° with the thumb; straw stays
+       inside"). If the listing has a how-to video or GIF, watch it and write the motion from it;
+     - what the product does NOT have (no button on the body, no second handle…), so Flow doesn't add it.
+   Fill Product name and Colours / variants when they are empty or a placeholder in brackets. Not enough photos to show
+   the product from at least front, back and the moving parts → say so on the plan card.
 3. **Plan.** Follow Idea / angle; drop any asked-for claim the listing doesn't make (say so in Notes).
    - `review`: 4 scenes, each one Vietnamese line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
@@ -67,25 +81,49 @@ a presenter talks; `unboxing` = hands only, no talking.
      person (age, hair, clothes in one line). One simple, bright, tidy room for all four scenes.
    - `unboxing`: 4 scenes, hands only, no talking: open the package, a claimed detail close-up, the product held up or
      used (no face), a styled hero shot.
-   Make the start pictures in Flow (Images, 9:16, Nano Banana, x2; frame 1 = presenter or hands with the product photos
-   as references, frames 2-4 = frame 1 + product photos). Pick takes where the product's shape, colour, logo and
-   details match the photos, the face is the same in every frame, and there is no text.
+   **Interaction (tương tác người - sản phẩm)**: one simple, real action per scene, taken from the lock card (how it is
+   held, opened, worn or used), at the product's real size in the hands, done slowly. Write it as body mechanics: which
+   hand, where the fingers are, what touches what, the direction and the end position (e.g. "right hand holds the
+   body from below, left thumb lifts the lid at the front until it stands upright at the back hinge, then holds it").
+   Prefer actions Flow can do cleanly: lift, turn slowly to show a side, tilt, open one hinge, point, drink, put down.
+   Avoid fast or fiddly ones (unscrewing, threading, pouring into a small opening, many small parts) unless the
+   listing's main claim needs it.
+   Make the start pictures in Flow (Images, 9:16, Nano Banana, x2; frame 1 = presenter or hands holding the product
+   with the lock photos as references, frames 2-4 = frame 1 + lock photos), each at the start of its scene's action.
+   Pick takes where the product matches the lock set (shape, size in the hand, colour, logo, details, nothing added),
+   the grip is natural (five fingers, holding it where a person really would), the face is the same in every frame,
+   and there is no text.
 4. **Plan card (the only question).** Set up clip 1 in Flow (below) up to, not including, Generate. Then send me ONE
-   message with: the 4 lines (or scene descriptions), the 4 chosen pictures, a screenshot of the model button and of
+   message with: the lock photos and lock card (so I can check the product is right), the 4 lines (or scene
+   descriptions) with each scene's action, the 4 chosen pictures, a screenshot of the model button and of
    "Generating will use 0 credits", and two buttons: **Duyệt** and **Sửa**. Wait. **Sửa** + my note → change and send
    a new card. **Duyệt** → do steps 5-9 without asking again.
-5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, Ingredients (the product photos + that scene's
-   picture), 9:16, 8 s, x1, 720p. Check "0 credits" before each Generate. Prompt for `review`:
+5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, Ingredients (that scene's picture + the 3 lock
+   photos that show what the scene shows, e.g. the lid photos for an opening scene), 9:16, 8 s, x1, 720p. Check
+   "0 credits" before each Generate. Prompt for `review`:
 
    `The <presenter> looks straight into the camera and says in Vietnamese, in a bright, warm, natural voice with a
-   northern Vietnamese accent, clearly and at a relaxed pace: "<line N>" <one short action>. Casual handheld smartphone
-   feel with very slight camera movement, natural daylight. Only the presenter's voice; no background music, no
-   subtitles, no text on screen.`
+   northern Vietnamese accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
+   mechanics>. The <product> is a rigid object exactly as in the reference photos: <size, colours, logo text and
+   position, from the lock card>; it does not change shape, size or colour, and has no <what it does NOT have>.
+   <Moving part> moves only as it really does: <the lock card's motion>. Natural, slow, physically correct hand
+   movement, fingers stay on the product, nothing passes through anything. Casual handheld smartphone feel with very
+   slight camera movement, natural daylight. Only the presenter's voice; no background music, no subtitles, no text on
+   screen.`
 
-   For `unboxing`: describe the hands' action, then "No speech, no text on screen, only quiet room sound."
-   Queue all four, then check each finished clip: the line is said in full, in order, nothing extra; same face; the
-   product matches the photos (shape, colour, lid, logo); hands look natural; no text. Regenerate a wrong clip (up to
-   twice).
+   For `unboxing`: the same product and motion sentences, the hands' action, then "No speech, no text on screen, only
+   quiet room sound."
+   Queue all four, then check each finished clip frame by frame against the lock set:
+   - the line is said in full, in order, nothing extra; same face;
+   - product: same shape, size in the hand, colours and logo all the way through; no added or missing parts; no
+     melting, bending or flicker;
+   - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
+     through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
+     hands;
+   - no text.
+   Wrong clip → regenerate it (up to twice), each time making the action simpler or the lock sentence more exact;
+   still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it) once more, then
+   stop (see above).
 6. **Join.** Download the 4 clips (720p original), join them in order into one MP4: cut the silent start and the end of
    each clip so speech flows (25-30 s in all), no added text, keep the voices. `unboxing`: 14-20 s of quick cuts
    (0.7-1.6 s each, hero shot last) with a soft upbeat instrumental if you can make one in Flow Music.
