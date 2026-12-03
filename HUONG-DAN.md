@@ -101,9 +101,19 @@ Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
 3. Đi làm việc khác. Khoảng 20-30 phút sau Status thành **Ready for review**, video nằm trong thư mục `output` của job.
 
 ### Cách 2: Tự bấm làm 1 job
-Nhấp đúp `3-Lam-video`, gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
+Nhấp đúp `3-Lam-video`, chọn **1** (Enter), gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
 Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clear` rồi Enter trước, để Claude không mang theo cả job cũ
 (đỡ tốn lượt dùng).
+
+### Cách 3: Muse làm clip, Claude hoàn tất (đỡ tốn lượt dùng Claude)
+1. Mở **Muse for Chrome** trên chính máy này (Chrome đã đăng nhập Google Flow).
+2. Mở file `MUSE-PLAYBOOK.md`, chép toàn bộ phần từ "START OF PLAYBOOK" trở xuống, dán vào Muse, rồi thêm một dòng:
+   `Job #12 on <link bảng Review Jobs>`. Muse làm ảnh, 4 clip và nhạc trong Flow, tải về thư mục Downloads, ghi kế hoạch
+   vào cột **Notes** và đặt **Status = Clips ready**.
+3. Đừng tải file video nào khác về máy cho tới khi làm xong bước 4 (máy lấy 4 video mới nhất trong Downloads).
+4. Nhấp đúp `3-Lam-video`, chọn **2**, gõ số job. Claude kiểm tra lời từng clip, dựng video, tải lên Drive và đặt
+   **Ready for review**. Clip nào nói sai: Status thành **Blocked**, Notes ghi clip nào; nhờ Muse làm lại đúng clip đó,
+   tải lại cả 4 clip theo thứ tự, đặt lại **Clips ready**, rồi chạy lại bước 4.
 
 ### Xem máy đang làm tới đâu
 Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:

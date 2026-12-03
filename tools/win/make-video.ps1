@@ -14,9 +14,17 @@ function Chrome { @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "$
 $Py = Join-Path $Root '.venv\Scripts\python.exe'
 Refresh-Path
 
-# LÀM VIDEO: gõ số job trên bảng, Claude làm từ đầu đến cuối. Cứ để Chrome mở, đừng bấm vào Chrome khi Claude đang làm.
+# LÀM VIDEO: chọn 1 (Claude làm cả job) hoặc 2 (hoàn tất job Muse đã làm clip), gõ số job trên bảng. Cứ để Chrome mở, đừng bấm vào Chrome khi Claude đang làm.
+Write-Host "  1 = Làm cả job (Claude làm từ đầu đến cuối)"
+Write-Host "  2 = Hoàn tất job Muse đã làm clip (Status trên bảng = Clips ready)"
+$mode = Read-Host "Chọn 1 hoặc 2 rồi Enter (Enter = 1)"
 $job = (Read-Host "Số job trên bảng (ví dụ 12)") -replace '\D', ''
 if (-not $job) { Write-Host "Chưa nhập số job."; Read-Host "Bấm Enter để đóng"; exit 1 }
-Write-Host "Claude bắt đầu làm job #$job. Khi xong, bảng công việc sẽ ghi 'Ready for review'." -ForegroundColor Cyan
 $model = (Get-Content 'config\board.json' -Raw -Encoding UTF8 | ConvertFrom-Json).model; if (-not $model) { $model = 'sonnet' }
-claude --chrome --model $model "make job #$job"
+if ($mode.Trim() -eq '2') {
+  Write-Host "Claude hoàn tất job #$job từ clip của Muse (kiểm tra lời, dựng video, tải lên Drive). Khi xong, bảng ghi 'Ready for review'." -ForegroundColor Cyan
+  claude --model $model "finish job #$job"
+} else {
+  Write-Host "Claude bắt đầu làm job #$job. Khi xong, bảng công việc sẽ ghi 'Ready for review'." -ForegroundColor Cyan
+  claude --chrome --model $model "make job #$job"
+}

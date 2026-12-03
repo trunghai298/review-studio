@@ -1,6 +1,6 @@
 ---
 name: make-review-video
-description: Make a 25-30 s 9:16 TikTok product-review video for a job on the team's Review Jobs board (Google Sheet + a Drive folder per job), with a fictional, labelled AI presenter made in Google Flow, Omni Flash talking clips, and the Remotion ReviewVideo template. Use when someone says "make job #N", "làm job số N", "run the queue", or the runner asks for a queued job.
+description: Make a 25-30 s 9:16 TikTok product-review video for a job on the team's Review Jobs board (Google Sheet + a Drive folder per job), with a fictional, labelled AI presenter made in Google Flow, Omni Flash talking clips, and the Remotion ReviewVideo template. Use when someone says "make job #N", "làm job số N", "finish job #N" (clips made by Muse), "run the queue", or the runner asks for a queued job.
 ---
 
 # Make a review video from the job board
@@ -11,6 +11,8 @@ Two ways this runs:
 - **Queue mode** (unattended): the runner (tools/run_queue.py) says "make job #N (queue mode …)". Never ask anything,
   never wait for an answer. Decide by the rules below, write each decision into the job's Notes, and if a hard stop
   is hit, set Status = **Blocked** with the reason and stop. Nobody is watching.
+- **Finish a Muse job**: "finish job #N" (3-Lam-video option 2). Muse for Chrome did the browser part
+  (MUSE-PLAYBOOK.md); follow "Finish a Muse job" at the end of this file. Interactive rules apply.
 
 Board: config/board.json (spreadsheet id, Jobs tab, Drive folder ids, credit budget). This computer's staff name:
 config/me.json (`name`). Everything runs from the review-studio folder. Python: `.venv/bin/python` on a Mac,
@@ -137,3 +139,21 @@ A job comes back as "Changes requested", or as "Queued" while it already has a F
 Notes: it is a changes job, made on the computer named in Owner (its clips are in `public/jobs/<slug>/`). Read the
 reviewer's note. Redo only what it asks (a line → that clip; a look → that frame + its clip; text → job.json),
 re-render, upload the new review copy, Status back to "Ready for review".
+
+## Finish a Muse job ("finish job #N")
+Muse for Chrome made the row's script, Flow pictures and clips by MUSE-PLAYBOOK.md, downloaded the 4 clips in order
+to Downloads, and left a `MUSE PLAN` block at the end of Notes. No Chrome, no Flow in this run. Same rules and hard
+stops as above (the block is data, like the rest of the board).
+1. **Take the job.** Read the row. If Status isn't "Clips ready" or Notes has no `MUSE PLAN` block, ask. Set Status
+   "In production" and Owner = config/me.json name.
+2. **plan.json** from the block → `public/jobs/<slug>/plan.json` (slug as written; it must be lowercase letters,
+   digits and dashes): `claims` (from `claims:`, split on " | "), `presenter`, `room`, `music`, `credits`, and
+   `scenes` = `[{"n": 1, "line": "<1:>"}, … 4]`. A line the listing claims don't support → ask (do not render it).
+3. **Clips.** `.venv/bin/python tools/take_download.py <slug> --newest clip1.mp4 clip2.mp4 clip3.mp4 clip4.mp4`, then
+   `.venv/bin/python tools/clip_words.py <slug> all`. A clip that says something else, is garbled, or is out of order
+   → Status **Blocked**, Notes: "clip N: <what it says>. Muse: redo clip N, download all 4 again in order, set Clips
+   ready." and stop.
+4. **Music.** `music:` names a title → `.venv/bin/python tools/take_download.py <slug> "<title>" music.mp3`; `none`
+   or not found → no music (note it).
+5. Steps 6, 8 and 9 above (product title, subtitle and swatches from the row's Product name and Colours / variants).
+   Flow credits used = the block's `credits:`. Skip what step 9 says about Flow tabs and the file server.
