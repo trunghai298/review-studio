@@ -111,8 +111,8 @@ Trong Muse, bấm **Connect** cho **Google Sheets** và **Google Drive** bằng 
 bảng Review Jobs và thư mục Drive "Review Jobs" cho tài khoản đó với quyền **Người chỉnh sửa**. Muse chỉ đọc/ghi bảng và
 Drive qua tài khoản này, không qua Chrome trên máy của bạn. Flow vẫn chạy trên Chrome có **Veo 3.1 - Lite [Lower
 Priority]** 0 credit.
-1. Thêm job lên bảng (có link thư mục job ở cột **Job folder**) và chọn **Status = Muse queued**.
-2. Trong Muse gõ `làm job #12`.
+1. Thêm job lên bảng (số job, link sản phẩm) và chọn **Status = Muse queued**. Cột **Job folder** để trống cũng được: Muse tự tạo.
+2. Trong Muse gõ `làm job #12`. Làm xong một job, Muse tự làm tiếp dòng **Muse queued** kế tiếp; hết dòng thì Muse báo và dừng.
 3. Muse gửi **một thẻ kế hoạch** (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.
 4. Muse tự làm 4 clip, ghép video, tải lên thư mục `output` của job và đặt **Ready for review**. Xem video trên bảng rồi
    chọn **Approved** (hoặc **Changes requested** và ghi cần sửa gì vào Notes).
