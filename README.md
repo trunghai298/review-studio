@@ -20,12 +20,12 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
                                                  → review copy + caption to Drive, Status = Ready for review
 ```
 
-- Muse hand-off (optional, saves Claude usage): rows set to **Muse queued** are made by Muse, which follows
-  [MUSE-PLAYBOOK.md](MUSE-PLAYBOOK.md) for the browser part (row, product page, script, Flow pictures and clips, Flow
-  Music), uploads `clip1-4.mp4` (+ `music.mp3`) to the job's Drive `assets/`, writes a `MUSE PLAN` block in Notes and
-  sets Status **Clips ready**. The runner takes Clips ready jobs too (`finish job #N`: clips fetched from Drive through
-  Chrome, word check, job.json, render, upload, board); by hand it is `3-Lam-video` option 2. Muse's linked Google
-  account needs Editor access to the board and the Drive folder.
+- Muse only (no computer with Claude): rows set to **Muse queued** are made start to finish by Muse, which follows
+  [MUSE-PLAYBOOK.md](MUSE-PLAYBOOK.md) saved as its "review-video" skill: product page, script, Flow pictures, clips
+  with Veo 3.1 - Lite [Lower Priority] (0 credits), joined video and caption to the job's Drive `output/`, board set to
+  **Ready for review**. The person confirms one plan card per job before the clips. Muse's Google account needs Editor
+  access to the board and the Drive folder. The `finish job #N` path (runner + `3-Lam-video` option 2, Status
+  **Clips ready**) still works for clips that someone uploads to a job's `assets/`.
 - Queue mode never asks questions. Anything that needs a person (credits, login, CAPTCHA, Flow page changed, budget)
   sets **Blocked** with the reason in Notes.
 - `.claude/settings.json` pre-approves only the project's own scripts with project paths (no general python, cp, mv,
@@ -43,7 +43,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `1-Cai-dat` … `7-Xem-tien-do` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job (or finish a Muse job), queue on/off, log, live progress page |
 | `tools/win/*.ps1` | What the Windows `.bat` files run (winget installs, Task Scheduler for the queue) |
 | `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode, and "finish job #N" after Muse) |
-| `MUSE-PLAYBOOK.md` | The browser part of a job, pasted into Muse (or saved as a Muse skill); clips go to the job's Drive `assets/`, Status = Clips ready for the runner or `3-Lam-video` option 2 |
+| `MUSE-PLAYBOOK.md` | A whole job made by Muse alone (saved as its "review-video" skill); one plan card to confirm, video to the job's Drive `output/`, Status = Ready for review |
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
 | `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
 | `config/me.json` | This computer's staff name (made by setup, not in git) |
