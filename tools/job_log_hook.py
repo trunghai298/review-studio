@@ -1,9 +1,9 @@
-"""Write an interactive job run (3-Lam-video, or "make job #N" typed to Claude) into today's runner log, in the same
-lines run_queue.py writes, so the progress page (tools/progress_server.py) shows it live.
+"""Write an interactive job run (3-Lam-video, or "make job #N" / "finish job #N" typed to Claude) into today's runner
+log, in the same lines run_queue.py writes, so the progress page (tools/progress_server.py) shows it live.
 
 Claude Code runs this from the project's hooks (.claude/settings.json) with the event as JSON on stdin. Only sessions
-whose prompt starts with "make job #N" are logged; other sessions are left alone. The unattended runner logs its own
-runs and sets REVIEW_STUDIO_RUNNER for its Claude, so those are skipped here.
+whose prompt starts with "make job #N" or "finish job #N" are logged; other sessions are left alone. The unattended
+runner logs its own runs and sets REVIEW_STUDIO_RUNNER for its Claude, so those are skipped here.
 
 Each turn of the session is one run on the page: it starts when a prompt is sent and ends when Claude stops (finished,
 Blocked, or waiting for an answer). Answering Claude starts the next run of the same job.
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from _paths import ROOT
 import log_stream
 
-JOB = re.compile(r'^\s*make job #?(\d+)', re.I)
+JOB = re.compile(r'^\s*(?:make|finish) job #?(\d+)', re.I)
 
 
 def state_path(session):

@@ -74,6 +74,13 @@ class JobLogHookTest(unittest.TestCase):
         self.ev('UserPromptSubmit', 's3', env={'REVIEW_STUDIO_RUNNER': '1'}, prompt='make job #9 (queue mode)')
         self.assertEqual(self.log(), '')
 
+    def test_finish_job_is_logged(self):
+        # 3-Lam-video option 2: Claude finishes a job whose clips Muse made
+        self.ev('UserPromptSubmit', prompt='finish job #14')
+        self.tool(command='.venv/bin/python tools/clip_words.py hydrojug-woodland all')
+        self.ev('Stop', last_assistant_message='Hai, job #14 is done and shows **Ready for review**.')
+        self.assertEqual([(j['job'], j['result']) for j in self.jobs()], [(14, 'ready')])
+
     def test_session_closed_mid_run_ends_the_run(self):
         # Esc or a closed window: no Stop comes, only SessionEnd
         self.ev('UserPromptSubmit', prompt='make job #12')

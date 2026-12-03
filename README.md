@@ -20,6 +20,10 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
                                                  → review copy + caption to Drive, Status = Ready for review
 ```
 
+- Muse hand-off (optional, saves Claude usage): Muse for Chrome follows [MUSE-PLAYBOOK.md](MUSE-PLAYBOOK.md) for the
+  browser part (row, product page, script, Flow pictures and clips, Flow Music), downloads the clips in order, writes a
+  `MUSE PLAN` block in Notes and sets Status **Clips ready**; `3-Lam-video` option 2 ("finish job #N") then runs the
+  playbook's local steps (word check, job.json, render, upload, board).
 - Queue mode never asks questions. Anything that needs a person (credits, login, CAPTCHA, Flow page changed, budget)
   sets **Blocked** with the reason in Notes.
 - `.claude/settings.json` pre-approves only the project's own scripts with project paths (no general python, cp, mv,
@@ -34,9 +38,10 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 
 | Path | What |
 |---|---|
-| `1-Cai-dat` … `7-Xem-tien-do` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job, queue on/off, log, live progress page |
+| `1-Cai-dat` … `7-Xem-tien-do` (`.command` on Mac, `.bat` on Windows) | Double-click tools for staff: install, check, make one job (or finish a Muse job), queue on/off, log, live progress page |
 | `tools/win/*.ps1` | What the Windows `.bat` files run (winget installs, Task Scheduler for the queue) |
-| `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode) |
+| `.claude/skills/make-review-video/SKILL.md` | The playbook Claude follows (interactive and queue mode, and "finish job #N" after Muse) |
+| `MUSE-PLAYBOOK.md` | The browser part of a job, pasted into Muse for Chrome; ends with Status = Clips ready for `3-Lam-video` option 2 |
 | `.claude/settings.json` | Permission allowlist so unattended runs never prompt |
 | `config/board.json` | Board spreadsheet id, Drive folder ids, credit budget per job |
 | `config/me.json` | This computer's staff name (made by setup, not in git) |
@@ -48,7 +53,7 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 | `tools/render.py`, `tools/run_queue.py`, `tools/cleanup.py`, `tools/serve_refs.py` | Render + master + check frames for a slug; the queue runner; temp cleanup; local file server for Flow uploads (`--stop` stops it) |
 | `tools/take_download.py`, `save_image.py`, `crop.py`, `check_frames.py`, `file_ref.py`, `tidy_job.py` | The only file operations Claude may run: each checks the job slug and refuses paths outside the project; `save_image.py` only fetches from shop image hosts (Shopee, Lazada, TikTok Shop, Tiki, and Shopify stores' `cdn.shopify.com`) |
 | `tools/progress_server.py`, `tools/progress.html` | Live progress page on 127.0.0.1:8766 (`7-Xem-tien-do`): current job, stage, clips, check sheet, log, today's jobs; reads the runner log only, nothing leaves the computer |
-| `tools/job_log_hook.py` | Project hook (`.claude/settings.json`): writes a "make job #N" session started by hand (`3-Lam-video`) into the runner log, so the progress page follows it too; skips the queue runner, which logs its own runs |
+| `tools/job_log_hook.py` | Project hook (`.claude/settings.json`): writes a "make job #N" or "finish job #N" session started by hand (`3-Lam-video`) into the runner log, so the progress page follows it too; skips the queue runner, which logs its own runs |
 | `tests/test_job_log_hook.py` | Tests for the hook, run on a temporary copy of `tools/`: `.venv/bin/python -m unittest discover tests` |
 | `tools/clip_sheet.py` | One picture of every clip (a frame every 0.5 s) for choosing the unboxing shots |
 | `tools/log_stream.py` | Turns the runner's event stream into a live, timestamped log (steps, errors, refused permissions, cost) |

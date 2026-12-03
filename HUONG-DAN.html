@@ -268,11 +268,25 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
   <h3>Cách 2: Tự bấm làm 1 job</h3>
   <ol>
     <li>Nhấp đúp <code>3-Lam-video.bat</code>.</li>
+    <li>Chọn <b>1</b> (hoặc chỉ bấm Enter).</li>
     <li>Gõ <b>số job</b> trên bảng (ví dụ <code>12</code>), rồi Enter. Cửa sổ cho bạn xem Claude đang làm gì.</li>
     <li>Nếu Claude hỏi bạn điều gì, trả lời ngay trong cửa sổ đó.</li>
   </ol>
   <div class="note tip"><p>Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ <code>/clear</code> rồi Enter trước,
     để Claude không mang theo cả job cũ (đỡ tốn lượt dùng).</p></div>
+
+  <h3>Cách 3: Muse làm clip, Claude hoàn tất (đỡ tốn lượt dùng Claude)</h3>
+  <ol>
+    <li>Mở <b>Muse for Chrome</b> trên chính máy này (Chrome đã đăng nhập Google Flow).</li>
+    <li>Mở file <code>MUSE-PLAYBOOK.md</code>, chép toàn bộ phần từ "START OF PLAYBOOK" trở xuống, dán vào Muse, rồi thêm
+      một dòng: <code>Job #12 on &lt;link bảng Review Jobs&gt;</code>. Muse làm ảnh, 4 clip và nhạc trong Flow, tải về thư mục
+      Downloads, ghi kế hoạch vào cột <b>Notes</b> và đặt <b>Status = Clips ready</b>.</li>
+    <li>Đừng tải file video nào khác về máy cho tới khi làm xong bước 4 (máy lấy 4 video mới nhất trong Downloads).</li>
+    <li>Nhấp đúp <code>3-Lam-video.bat</code>, chọn <b>2</b>, gõ số job. Claude kiểm tra lời từng clip, dựng video, tải lên
+      Drive và đặt <b>Ready for review</b>.</li>
+  </ol>
+  <div class="note"><p>Clip nào nói sai: Status thành <b>Blocked</b>, Notes ghi clip nào. Nhờ Muse làm lại đúng clip đó, tải
+    lại cả 4 clip theo thứ tự, đặt lại <b>Clips ready</b>, rồi làm lại bước 4.</p></div>
 
   <h3>Xem máy đang làm tới đâu</h3>
   <p>Nhấp đúp <code>7-Xem-tien-do.bat</code>. Trình duyệt mở trang <b>Tiến độ Review Studio</b>. Trang tự cập nhật và cho
@@ -376,7 +390,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 3
     <tbody>
       <tr><td><code>1-Cai-dat</code></td><td>Cài đặt lần đầu (Phần A, Bước 1-2). Chạy lại nếu <code>2-Kiem-tra</code> báo thiếu công cụ.</td></tr>
       <tr><td><code>2-Kiem-tra</code></td><td>Kiểm tra máy đã sẵn sàng chưa, và làm thử video mẫu.</td></tr>
-      <tr><td><code>3-Lam-video</code></td><td>Tự bấm làm 1 job, xem Claude làm trong cửa sổ.</td></tr>
+      <tr><td><code>3-Lam-video</code></td><td>Tự bấm làm 1 job, xem Claude làm trong cửa sổ (1 = cả job, 2 = hoàn tất job Muse đã làm clip).</td></tr>
       <tr><td><code>4-Bat-chay-tu-dong</code></td><td>Bật chế độ máy tự làm các job <b>Queued</b> mỗi 10 phút (bật 1 lần).</td></tr>
       <tr><td><code>5-Tat-chay-tu-dong</code></td><td>Tắt chế độ tự làm.</td></tr>
       <tr><td><code>6-Xem-nhat-ky</code></td><td>Xem nhật ký của máy khi có lỗi, để chụp gửi quản lý.</td></tr>
