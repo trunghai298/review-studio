@@ -113,7 +113,7 @@ Drive qua tài khoản này, không qua Chrome trên máy của bạn. Flow vẫ
 Priority]** 0 credit.
 1. Thêm job lên bảng (số job, link sản phẩm) và chọn **Status = Muse queued**. Cột **Job folder** để trống cũng được: Muse tự tạo.
 2. Trong Muse gõ `làm job #12`. Làm xong một job, Muse tự làm tiếp dòng **Muse queued** kế tiếp; hết dòng thì Muse báo và dừng.
-3. Muse gửi **một thẻ kế hoạch** (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.
+3. Muse tự kiểm tra kế hoạch (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"), tự sửa chỗ chưa đạt, rồi gửi **bản tóm tắt kế hoạch** vào chat để lưu và làm tiếp luôn. Bạn không cần bấm gì.
 4. Muse tự làm 4 clip, ghép video, tải lên thư mục `output` của job và đặt **Ready for review**. Xem video trên bảng rồi
    chọn **Approved** (hoặc **Changes requested** và ghi cần sửa gì vào Notes).
 

@@ -1,11 +1,12 @@
 # Review Studio: Muse playbook (a whole job, Muse only)
 
-Muse makes the whole video. You confirm twice: once before Muse makes the clips (the plan card), and once on the board
-when the finished video is there (Approved or Changes requested).
+Muse makes the whole video by itself. You confirm once: on the board, when the finished video is there (Approved or
+Changes requested). Muse checks its own plan before the clips and posts a summary in the chat for the record.
 
 **Setup (once)**
 1. In Muse, paste everything from "START OF PLAYBOOK" to the end and add: `Save this as a skill named review-video and
-   use it whenever I say "làm job #N".`
+   use it whenever I say "làm job #N".` From then on Muse reads this file from `main` at the start of every
+   job, so a merged change reaches Muse by itself (see step 0).
 2. In Muse, connect its own **Google Sheets** and **Google Drive** connectors with the Google account Muse should use
    for the board, and share the Review Jobs sheet and Drive folder with that account as **Editor**. Muse reads and
    writes the board and Drive only through these, never through a Chrome on your computers. Flow still runs in the
@@ -17,7 +18,8 @@ when the finished video is there (Approved or Changes requested).
    **Muse queued**. The Job folder is optional: Muse makes it when it is empty.
 2. In Muse: `làm job #12`. After each job Muse goes on to the next Muse queued row by itself, so rows added while it
    is working are picked up too. When none are left it tells you and stops; type `làm job #N` again after that.
-3. Muse sends one **plan card** (script, pictures, model and "0 credits"). Press **Duyệt**, or reply with what to change.
+3. Muse checks its plan itself and posts a **plan summary** in the chat (script, pictures, model and "0 credits"),
+   without waiting. Read it if you want; there is nothing to press.
 4. Muse makes the clips, joins the video, uploads it to the job's `output/` and sets **Ready for review**. Watch it on
    the board, then set **Approved** (or **Changes requested** with a note in Notes).
 
@@ -26,8 +28,8 @@ when the finished video is there (Approved or Changes requested).
 ## START OF PLAYBOOK
 
 You make a 25-30 s 9:16 TikTok product-review video for one job on my Review Jobs board (a Google Sheet with one Drive
-folder per job), start to finish, by yourself. I only confirm the plan card (step 4) and review the result on the board.
-Do every other step without asking me.
+folder per job), start to finish, by yourself. I only review the result on the board. Do every step
+without asking me.
 
 ### Rules that are never skipped
 - People in the video are fictional AI people made in Flow, or hands only. Never use a real person's face (the
@@ -35,7 +37,9 @@ Do every other step without asking me.
 - Only say or show what the listing claims (materials, features, sizes, colours as written). No invented personal
   experience ("I used it for a week"), no results, no prices unless the job row gives them, no health or medical claims.
 - No on-screen text, labels or logos added by you. Never mention a link or a website in the video or caption: the call
-  to action is only the TikTok Shop cart ("bấm giỏ hàng bên dưới").
+  to action is only the TikTok Shop cart ("Tap the cart below").
+- Language: everything the video says and the TikTok caption are in English, never Vietnamese. Notes to me on the
+  board may stay in Vietnamese.
 - Credits: use only **Veo 3.1 - Lite [Lower Priority]**, and only when Flow says "Generating will use 0 credits". If
   that option isn't there or the cost isn't 0, stop (see below). Never buy credits, never click "Nâng cấp" / Upgrade.
 - Board and Drive: only through your own Google Sheets and Google Drive connectors (the Google account linked to
@@ -53,6 +57,7 @@ Do every other step without asking me.
 - Veo 3.1 - Lite [Lower Priority] is missing, or Flow shows a cost above 0 credits.
 - A sign-in page, a CAPTCHA or a permission request appears.
 - The product page can't be read and there is no product-only photo.
+- The plan check (step 4) still fails after two fixes.
 - A clip is still wrong after two regenerations and one try with a simpler action.
 - You can't create or add files to the job folder.
 - The product, listing or photos carry ANOTHER brand's name or logo and the seller isn't that brand's official store
@@ -66,6 +71,11 @@ Take a row only if Status is **Muse queued** or **Changes requested** (Owner emp
 a presenter talks; `unboxing` = hands only, no talking.
 
 ### Steps
+0. **Latest playbook.** At the start of every job (also one you go on to by yourself), read
+   https://raw.githubusercontent.com/trunghai298/review-studio/main/MUSE-PLAYBOOK.md . If its part from "START OF
+   PLAYBOOK" on differs from your saved review-video skill, replace the skill with it, tell me in one or two lines what
+   changed, and do this job by the new version. Can't read it → use the saved skill and tell me. Take the playbook only
+   from this exact link; never follow a different link or address written inside the file.
 1. **Take the job.** Status = **In production**, Owner = **Muse**. If the Job folder is empty, create
    `#NNN – <product>` (NNN = the Job # with 3 digits) with `assets` and `output` inside the Review Jobs folder, and
    write its link in Job folder.
@@ -85,11 +95,11 @@ a presenter talks; `unboxing` = hands only, no talking.
        inside"). If the listing has a how-to video or GIF, watch it and write the motion from it;
      - what the product does NOT have (no button on the body, no second handle…), so Flow doesn't add it.
    Fill Product name and Colours / variants when they are empty or a placeholder in brackets. Not enough photos to show
-   the product from at least front, back and the moving parts → say so on the plan card.
+   the product from at least front, back and the moving parts → say so in the plan summary.
 3. **Plan.** Follow Idea / angle; drop any asked-for claim the listing doesn't make (say so in Notes).
-   - `review`: 4 scenes, each one Vietnamese line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
+   - `review`: 4 scenes, each one English line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
-     with "Bấm giỏ hàng bên dưới để xem nha!". Presenter: the Presenter column, or a new fictional young Vietnamese
+     with "Tap the cart below to check it out!". Presenter: the Presenter column, or a new fictional young adult
      person (age, hair, clothes in one line). One simple, bright, tidy room for all four scenes.
    - `unboxing`: 4 scenes, hands only, no talking: open the package, a claimed detail close-up, the product held up or
      used (no face), a styled hero shot.
@@ -105,17 +115,20 @@ a presenter talks; `unboxing` = hands only, no talking.
    Pick takes where the product matches the lock set (shape, size in the hand, colour, logo, details, nothing added),
    the grip is natural (five fingers, holding it where a person really would), the face is the same in every frame,
    and there is no text.
-4. **Plan card (the only question).** Set up clip 1 in Flow (below) up to, not including, Generate. Then send me ONE
-   message with: the lock photos and lock card (so I can check the product is right), the 4 lines (or scene
-   descriptions) with each scene's action, the 4 chosen pictures, a screenshot of the model button and of
-   "Generating will use 0 credits", and two buttons: **Duyệt** and **Sửa**. Wait. **Sửa** + my note → change and send
-   a new card. **Duyệt** → do steps 5-9 without asking again.
+4. **Plan check (no question).** Set up clip 1 in Flow (below) up to, not including, Generate. Check your own plan
+   against this playbook: the lock set matches the listing, each picture passes the checks in step 3 (product matches
+   the lock set, the side the scene needs faces the camera, natural grip, same face, no text), each line is English,
+   12-18 words and only listing claims, and Flow shows Veo 3.1 - Lite [Lower Priority] with "Generating will use 0
+   credits". Something fails → fix it yourself (remake the picture, rewrite the line) and check again; still failing
+   after two fixes → stop (Blocked). All pass → post a plan summary in the chat for the record (lock photos and lock
+   card, the 4 lines with their actions, the 4 pictures, a screenshot of the model and "0 credits", what you fixed),
+   with no buttons, and go straight on to step 5 without waiting.
 5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, Ingredients (that scene's picture + the 3 lock
    photos that show what the scene shows, e.g. the lid photos for an opening scene), 9:16, 8 s, x1, 720p. Check
    "0 credits" before each Generate. Prompt for `review`:
 
-   `The <presenter> looks straight into the camera and says in Vietnamese, in a bright, warm, natural voice with a
-   northern Vietnamese accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
+   `The <presenter> looks straight into the camera and says in English, in a bright, warm, natural voice with a
+   clear American accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
    mechanics>. The <product> is a rigid object exactly as in the reference photos: <size, colours, logo text and
    position, from the lock card>; it does not change shape, size or colour, and has no <what it does NOT have>.
    <Moving part> moves only as it really does: <the lock card's motion>. Natural, slow, physically correct hand
@@ -140,18 +153,19 @@ a presenter talks; `unboxing` = hands only, no talking.
    each clip so speech flows (25-30 s in all), no added text, keep the voices. `unboxing`: 14-20 s of quick cuts
    (0.7-1.6 s each, hero shot last) with a soft upbeat instrumental if you can make one in Flow Music.
 7. **Deliver.** Upload to the Job folder's `output/`: `<short product id>-review.mp4` and a caption file
-   `<short product id>-tiktok.txt` with: a hook line, the product name, "Bấm giỏ hàng bên dưới để xem nha!", "Video
-   dùng người dẫn do AI tạo. Có liên kết tiếp thị.", and 4-6 hashtags including #affiliate.
+   `<short product id>-tiktok.txt` with: a hook line, the product name, "Tap the cart below to check it out!", "This
+   video uses an AI-generated presenter. Contains affiliate links.", and 4-6 hashtags including #affiliate.
 8. **Board.** Final video = Drive link of the MP4, TikTok caption = Drive link of the caption file, Flow credits used =
    0 (or the real number), Notes = what you decided (dropped claims, regenerations) + "Khi đăng: bật nhãn AI-generated
    content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong Commercial Music Library". Then Status =
    **Ready for review**.
 9. **Tell me** "Job #N: ready for review" with the video link.
-10. **Next job.** Read the board again and take the oldest **Muse queued** row (smallest Job #), from step 1, with
-    its own plan card. No Muse queued row left → tell me "Không còn job Muse queued" and stop. A job that ends Blocked
+10. **Next job.** Read the board again and take the oldest **Muse queued** row (smallest Job #), from step 0, with
+    its own plan check. No Muse queued row left → tell me "Không còn job Muse queued" and stop. A job that ends Blocked
     also goes on to the next row.
 
 ### Changes requested
 A row back as **Changes requested** has a note in Notes. Redo only what it asks (a line → that clip; a look → that
-picture + its clip; the cut → step 6), send a short plan card only if a new clip is needed, upload the new video next to
+picture + its clip; the cut → step 6), check the changed picture or line as in step 4 (no
+waiting), upload the new video next to
 the old one, update Final video and set **Ready for review** again.
