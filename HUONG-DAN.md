@@ -107,8 +107,10 @@ Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clea
 
 ### Cách 3: Chỉ dùng Muse (không cần máy cài Claude)
 Một lần: dán file `MUSE-PLAYBOOK.md` (phần từ "START OF PLAYBOOK") vào Muse và nhờ Muse lưu thành skill **review-video**.
-Tài khoản Google mà Muse dùng cho Flow (Chrome có **Veo 3.1 - Lite [Lower Priority]** 0 credit) phải được chia sẻ bảng
-Review Jobs và thư mục Drive "Review Jobs" với quyền **Người chỉnh sửa**.
+Trong Muse, bấm **Connect** cho **Google Sheets** và **Google Drive** bằng tài khoản Google mà Muse sẽ dùng, rồi chia sẻ
+bảng Review Jobs và thư mục Drive "Review Jobs" cho tài khoản đó với quyền **Người chỉnh sửa**. Muse chỉ đọc/ghi bảng và
+Drive qua tài khoản này, không qua Chrome trên máy của bạn. Flow vẫn chạy trên Chrome có **Veo 3.1 - Lite [Lower
+Priority]** 0 credit.
 1. Thêm job lên bảng (có link thư mục job ở cột **Job folder**) và chọn **Status = Muse queued**.
 2. Trong Muse gõ `làm job #12`.
 3. Muse gửi **một thẻ kế hoạch** (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"). Bấm **Duyệt**, hoặc ghi cần sửa gì.

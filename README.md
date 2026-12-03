@@ -23,8 +23,9 @@ Google Sheet "Review Jobs board"  ──Status = Queued──▶  tools/run_queu
 - Muse only (no computer with Claude): rows set to **Muse queued** are made start to finish by Muse, which follows
   [MUSE-PLAYBOOK.md](MUSE-PLAYBOOK.md) saved as its "review-video" skill: product page, script, Flow pictures, clips
   with Veo 3.1 - Lite [Lower Priority] (0 credits), joined video and caption to the job's Drive `output/`, board set to
-  **Ready for review**. The person confirms one plan card per job before the clips. Muse's Google account needs Editor
-  access to the board and the Drive folder. The `finish job #N` path (runner + `3-Lam-video` option 2, Status
+  **Ready for review**. The person confirms one plan card per job before the clips. Muse reads and writes the board and Drive only
+  through its own Google Sheets / Drive connectors (its linked Google account, an Editor of both), never through a
+  Chrome on staff computers. The `finish job #N` path (runner + `3-Lam-video` option 2, Status
   **Clips ready**) still works for clips that someone uploads to a job's `assets/`.
 - Queue mode never asks questions. Anything that needs a person (credits, login, CAPTCHA, Flow page changed, budget)
   sets **Blocked** with the reason in Notes.
