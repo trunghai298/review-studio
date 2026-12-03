@@ -36,7 +36,9 @@ Do every other step without asking me.
 - Only say or show what the listing claims (materials, features, sizes, colours as written). No invented personal
   experience ("I used it for a week"), no results, no prices unless the job row gives them, no health or medical claims.
 - No on-screen text, labels or logos added by you. Never mention a link or a website in the video or caption: the call
-  to action is only the TikTok Shop cart ("bấm giỏ hàng bên dưới").
+  to action is only the TikTok Shop cart ("Tap the cart below").
+- Language: everything the video says and the TikTok caption are in English, never Vietnamese. Notes to me on the
+  board may stay in Vietnamese.
 - Credits: use only **Veo 3.1 - Lite [Lower Priority]**, and only when Flow says "Generating will use 0 credits". If
   that option isn't there or the cost isn't 0, stop (see below). Never buy credits, never click "Nâng cấp" / Upgrade.
 - Board and Drive: only through your own Google Sheets and Google Drive connectors (the Google account linked to
@@ -93,9 +95,9 @@ a presenter talks; `unboxing` = hands only, no talking.
    Fill Product name and Colours / variants when they are empty or a placeholder in brackets. Not enough photos to show
    the product from at least front, back and the moving parts → say so on the plan card.
 3. **Plan.** Follow Idea / angle; drop any asked-for claim the listing doesn't make (say so in Notes).
-   - `review`: 4 scenes, each one Vietnamese line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
+   - `review`: 4 scenes, each one English line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
-     with "Bấm giỏ hàng bên dưới để xem nha!". Presenter: the Presenter column, or a new fictional young Vietnamese
+     with "Tap the cart below to check it out!". Presenter: the Presenter column, or a new fictional young adult
      person (age, hair, clothes in one line). One simple, bright, tidy room for all four scenes.
    - `unboxing`: 4 scenes, hands only, no talking: open the package, a claimed detail close-up, the product held up or
      used (no face), a styled hero shot.
@@ -120,8 +122,8 @@ a presenter talks; `unboxing` = hands only, no talking.
    photos that show what the scene shows, e.g. the lid photos for an opening scene), 9:16, 8 s, x1, 720p. Check
    "0 credits" before each Generate. Prompt for `review`:
 
-   `The <presenter> looks straight into the camera and says in Vietnamese, in a bright, warm, natural voice with a
-   northern Vietnamese accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
+   `The <presenter> looks straight into the camera and says in English, in a bright, warm, natural voice with a
+   clear American accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
    mechanics>. The <product> is a rigid object exactly as in the reference photos: <size, colours, logo text and
    position, from the lock card>; it does not change shape, size or colour, and has no <what it does NOT have>.
    <Moving part> moves only as it really does: <the lock card's motion>. Natural, slow, physically correct hand
@@ -146,8 +148,8 @@ a presenter talks; `unboxing` = hands only, no talking.
    each clip so speech flows (25-30 s in all), no added text, keep the voices. `unboxing`: 14-20 s of quick cuts
    (0.7-1.6 s each, hero shot last) with a soft upbeat instrumental if you can make one in Flow Music.
 7. **Deliver.** Upload to the Job folder's `output/`: `<short product id>-review.mp4` and a caption file
-   `<short product id>-tiktok.txt` with: a hook line, the product name, "Bấm giỏ hàng bên dưới để xem nha!", "Video
-   dùng người dẫn do AI tạo. Có liên kết tiếp thị.", and 4-6 hashtags including #affiliate.
+   `<short product id>-tiktok.txt` with: a hook line, the product name, "Tap the cart below to check it out!", "This
+   video uses an AI-generated presenter. Contains affiliate links.", and 4-6 hashtags including #affiliate.
 8. **Board.** Final video = Drive link of the MP4, TikTok caption = Drive link of the caption file, Flow credits used =
    0 (or the real number), Notes = what you decided (dropped claims, regenerations) + "Khi đăng: bật nhãn AI-generated
    content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong Commercial Music Library". Then Status =
