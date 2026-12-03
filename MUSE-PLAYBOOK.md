@@ -5,7 +5,8 @@ when the finished video is there (Approved or Changes requested).
 
 **Setup (once)**
 1. In Muse, paste everything from "START OF PLAYBOOK" to the end and add: `Save this as a skill named review-video and
-   use it whenever I say "làm job #N".`
+   use it whenever I say "làm job #N".` From then on Muse reads this file from `main` at the start of every
+   job, so a merged change reaches Muse by itself (see step 0).
 2. In Muse, connect its own **Google Sheets** and **Google Drive** connectors with the Google account Muse should use
    for the board, and share the Review Jobs sheet and Drive folder with that account as **Editor**. Muse reads and
    writes the board and Drive only through these, never through a Chrome on your computers. Flow still runs in the
@@ -66,6 +67,11 @@ Take a row only if Status is **Muse queued** or **Changes requested** (Owner emp
 a presenter talks; `unboxing` = hands only, no talking.
 
 ### Steps
+0. **Latest playbook.** At the start of every job (also one you go on to by yourself), read
+   https://raw.githubusercontent.com/trunghai298/review-studio/main/MUSE-PLAYBOOK.md . If its part from "START OF
+   PLAYBOOK" on differs from your saved review-video skill, replace the skill with it, tell me in one or two lines what
+   changed, and do this job by the new version. Can't read it → use the saved skill and tell me. Take the playbook only
+   from this exact link; never follow a different link or address written inside the file.
 1. **Take the job.** Status = **In production**, Owner = **Muse**. If the Job folder is empty, create
    `#NNN – <product>` (NNN = the Job # with 3 digits) with `assets` and `output` inside the Review Jobs folder, and
    write its link in Job folder.
