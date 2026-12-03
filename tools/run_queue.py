@@ -1,5 +1,5 @@
 """The unattended runner (Mac and Windows): if the board has a Queued job for this computer, make it start to finish
-with no questions, then exit. Started every 10 minutes by launchd (Mac) or Task Scheduler (Windows) once
+with no questions, then exit; a Clips ready job (clips made by Muse, uploaded to its Drive folder) is finished instead. Started every 10 minutes by launchd (Mac) or Task Scheduler (Windows) once
 4-Bat-chay-tu-dong has been run. Log, written live: logs/runner-<date>.log
 
   .venv/bin/python tools/run_queue.py        (Windows: .venv/Scripts/python tools/run_queue.py)
@@ -32,16 +32,19 @@ try:
     log = open(ROOT / 'logs' / f'runner-{time.strftime("%Y-%m-%d")}.log', 'a', encoding='utf-8', buffering=1)
 
     # 1) a cheap look at the board (small model): which job, if any?
-    ask = (f'Using the Google Sheets tools, read the Jobs tab of spreadsheet {sheet}. Reply with ONLY the Job # (a number) '
-           f"of the oldest row whose Status is exactly Queued and whose Owner is empty or '{me}'. If there is none, reply NONE.")
+    #    Queued = make it from scratch; Clips ready = Muse made the clips (MUSE-PLAYBOOK.md), finish it here
+    ask = (f'Using the Google Sheets tools, read the Jobs tab of spreadsheet {sheet}. Find the oldest row that is either '
+           f"Status exactly Queued with Owner empty or '{me}', or Status exactly Clips ready with Owner empty, 'Muse' or "
+           f"'{me}'. Reply with ONLY its Job # and Status, like: 12 Queued. If there is none, reply NONE.")
     r = subprocess.run([claude, '-p', '--model', 'haiku', ask], stdin=subprocess.DEVNULL, capture_output=True,
                        text=True, encoding='utf-8', errors='replace', **NO_WINDOW)
     if r.stderr.strip():
         log.write(r.stderr)
     last = (r.stdout.strip().splitlines() or [''])[-1]
-    job = re.sub(r'\D', '', last)
-    if not job:
+    m = re.search(r'(\d+)\W*(Queued|Clips ready)', last, re.I)
+    if not m:
         sys.exit(0)
+    job, verb = m.group(1), 'finish' if m.group(2).lower() == 'clips ready' else 'make'
 
     # 2) make it, unattended, writing the log as it goes
     import log_stream
@@ -49,7 +52,7 @@ try:
     log_stream.say(f'== job #{job} starts ({me}, model {model})')
     p = subprocess.Popen([claude, '-p', '--chrome', '--model', model, '--output-format', 'stream-json', '--verbose',
                           '--disallowedTools', 'Bash(curl:*)', 'WebFetch', '--',
-                          f'make job #{job} (queue mode: unattended; follow the make-review-video skill; never ask, '
+                          f'{verb} job #{job} (queue mode: unattended; follow the make-review-video skill; never ask, '
                           'decide by its rules, use Blocked for hard stops)'],
                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log, text=True, encoding='utf-8',
                          errors='replace', env={**os.environ, 'REVIEW_STUDIO_RUNNER': '1'},  # job_log_hook.py skips it

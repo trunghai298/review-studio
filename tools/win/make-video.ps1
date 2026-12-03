@@ -22,8 +22,8 @@ $job = (Read-Host "Số job trên bảng (ví dụ 12)") -replace '\D', ''
 if (-not $job) { Write-Host "Chưa nhập số job."; Read-Host "Bấm Enter để đóng"; exit 1 }
 $model = (Get-Content 'config\board.json' -Raw -Encoding UTF8 | ConvertFrom-Json).model; if (-not $model) { $model = 'sonnet' }
 if ($mode.Trim() -eq '2') {
-  Write-Host "Claude hoàn tất job #$job từ clip của Muse (kiểm tra lời, dựng video, tải lên Drive). Khi xong, bảng ghi 'Ready for review'." -ForegroundColor Cyan
-  claude --model $model "finish job #$job"
+  Write-Host "Claude lấy clip Muse đã tải lên Drive, kiểm tra lời, dựng video và tải lên Drive. Cứ để Chrome mở. Khi xong, bảng ghi 'Ready for review'." -ForegroundColor Cyan
+  claude --chrome --model $model "finish job #$job"
 } else {
   Write-Host "Claude bắt đầu làm job #$job. Khi xong, bảng công việc sẽ ghi 'Ready for review'." -ForegroundColor Cyan
   claude --chrome --model $model "make job #$job"
