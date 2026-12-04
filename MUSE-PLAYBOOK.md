@@ -107,10 +107,13 @@ cuts. The Presenter column is only used for `review`.
      - Soft directional light with a gentle rim highlight on the product, shallow depth of field, steady camera.
      - Hands: a woman's hands with a neat natural manicure and a cosy cream knit sleeve, the same hands and sleeve in
        every shot.
-     Shots: 1 a hand lifts the product from the table by its handle or loop (or picks it up by the body) toward the
-     camera; 2 the product held upright, turned slowly to show the front, logo and pattern; 3 macro close-up of the
-     main claimed detail (lid, button, mechanism), a finger pointing at or using it the real way; 4 hero: the product
-     set down in the centre, the hand slides away, slow push-in.
+     Shots: 1 a hand picks the product up from the table by its body toward the camera; 2 the product held upright by
+     its body, turned slowly to show the front, logo and pattern; 3 hand-free macro close-up of the main claimed
+     detail (lid, button, mechanism): the product stands still on the table, nothing moves, no hand in frame, the
+     camera pushes in slowly; 4 hero: the product set down in the centre, the hand slides away, slow push-in.
+     **Hands off the mechanisms**: in `pov`, hands touch only the product's body. No hand ever touches, points at,
+     presses or opens a lid, cap, button, straw, handle, loop or strap (Flow draws these hand actions wrong), and those
+     parts stay closed and still, exactly as in the lock photos.
    - `review`: 4 scenes, each one English line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
      with "Tap the cart below to check it out!". Presenter: the Presenter column, or a new fictional young adult
@@ -170,11 +173,11 @@ cuts. The Presenter column is only used for `review`.
      melting, bending or flicker;
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
      through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
-     hands;
+     hands; `pov`: no hand on a lid, button, handle or other mechanism, and those parts stay closed and still;
    - no text.
    Wrong clip → regenerate it (up to twice), each time making the action simpler or the lock sentence more exact;
-   still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it) once more, then
-   stop (see above).
+   still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it; for `pov`, the
+   product alone on the table with a slow push-in, never a hand on a mechanism) once more, then stop (see above).
 6. **Join.** Download the 4 clips (720p original) and join them in order into one MP4, no added text.
    - `pov`: 20-30 s, cut on movement, hero shot last, and **remove all sound** (a silent MP4): we add the music
      ourselves when posting, so it can't be flagged for copyright.
