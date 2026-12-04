@@ -104,7 +104,8 @@ cuts. The Presenter column is only used for `review`.
        table, a charcoal or deep navy backdrop, cool grey stone. Dark product → a slightly lighter cool tone behind it;
        light or warm product → dark behind it. Optionally more of the same product standing in rows behind, out of
        focus (exactly the same colour as the lock set).
-     - Soft directional light with a gentle rim highlight on the product, shallow depth of field, steady camera.
+     - Soft directional light with a soft rim light on the outer edges only, shallow depth of field, steady camera.
+       Never a glow, light strip or colour line where the lid meets the body (Flow tends to light up that seam).
      - Hands: a woman's hands with a neat natural manicure and a cosy cream knit sleeve, the same hands and sleeve in
        every shot.
      Shots: 1 a hand picks the product up from the table by its body toward the camera; 2 the product held upright by
@@ -129,7 +130,8 @@ cuts. The Presenter column is only used for `review`.
    listing's main claim needs it.
    Make the start pictures in Flow (Images, 9:16, Nano Banana, x2; frame 1 = presenter or hands holding the product
    with the lock photos as references, frames 2-4 = frame 1 + lock photos), each at the start of its scene's action.
-   Pick takes where the product matches the lock set (shape, size in the hand, colour, logo, details, nothing added),
+   Pick takes where the product matches the lock set (shape, size in the hand, colour, logo, details, nothing added,
+   no glow or light strip at the seams),
    the grip is natural (five fingers, holding it where a person really would), the face is the same in every frame,
    and there is no text.
 4. **Plan check (no question).** Set up clip 1 in Flow (below) up to, not including, Generate. Check your own plan
@@ -149,9 +151,11 @@ cuts. The Presenter column is only used for `review`.
    sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the reference photos:
    <size, colours, logo text and position, from the lock card>; it does not change shape, size or colour, and has no
    <what it does NOT have>. <Moving part> moves only as it really does: <the lock card's motion>. Natural, slow,
-   physically correct hand movement, fingers stay on the product, nothing passes through anything. <the dark or cool
-   background>, soft directional light with a gentle rim highlight on the product, shallow depth of field, premium
-   product-commercial look, steady camera with a slow push-in. No speech, no talking, no music, no text on screen.`
+   physically correct hand movement, fingers stay on the product, nothing passes through anything. The join between
+   the lid band and the body is a tight, plain seam with no gap, no glow and no light strip; nothing on the product
+   emits light. <the dark or cool background>, soft directional light with a soft rim light on the outer edges only,
+   shallow depth of field, premium product-commercial look, steady camera with a slow push-in. No speech, no talking,
+   no music, no text on screen.`
 
    Prompt for `review`:
 
@@ -170,7 +174,7 @@ cuts. The Presenter column is only used for `review`.
    - `review`: the line is said in full, in order, nothing extra; same face. `pov`: no face or person, the same
      hands and sleeve, the background stays dark or cool;
    - product: same shape, size in the hand, colours and logo all the way through; no added or missing parts; no
-     melting, bending or flicker;
+     melting, bending or flicker; no glowing line, light strip, colour line or gap where the lid meets the body;
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
      through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
      hands; `pov`: no hand on a lid, button, handle or other mechanism, and those parts stay closed and still;
