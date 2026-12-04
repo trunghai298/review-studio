@@ -62,6 +62,9 @@ I only review the result on the board. Do every step without asking me.
 - You can't create or add files to the job folder.
 - The product, listing or photos carry ANOTHER brand's name or logo and the seller isn't that brand's official store
   (the brand's own site or Shopee Mall). Write what you saw.
+- Flow shows "unusual activity" or a temporary error (generation failed, busy, try again later) that is still there
+  after you wait 10 minutes and reload once. Start the Notes reason with "Flow tạm thời:" so the job gets its one
+  retry (step 10).
 
 ### The board
 Jobs tab, one row per job. Columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle ·
@@ -198,8 +201,11 @@ cuts. The Presenter column is only used for `review`.
    **Ready for review**.
 9. **Tell me** "Job #N: ready for review" with the video link.
 10. **Next job.** Read the board again and take the oldest **Muse queued** row (smallest Job #), from step 0, with
-    its own plan check. No Muse queued row left → tell me "Không còn job Muse queued" and stop. A job that ends Blocked
-    also goes on to the next row.
+    its own plan check. A job that ends Blocked also goes on to the next row. No Muse queued row left → first the
+    **one retry**: take the oldest Blocked row whose Notes start with "Flow tạm thời:" and don't contain "Đã thử lại",
+    add "Đã thử lại <date>" to its Notes, set Status = Muse queued and make it from step 0. If it ends Blocked again,
+    it stays Blocked for me (keep "Đã thử lại" in its Notes, so it is never retried twice). Every other Blocked row
+    waits for me: never change it. No such row either → tell me "Không còn job Muse queued" and stop.
 
 ### Changes requested
 A row back as **Changes requested** has a note in Notes. Redo only what it asks (a line → that clip; a look → that
