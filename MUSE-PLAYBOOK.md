@@ -27,9 +27,9 @@ Changes requested). Muse checks its own plan before the clips and posts a summar
 
 ## START OF PLAYBOOK
 
-You make a 25-30 s 9:16 TikTok product-review video for one job on my Review Jobs board (a Google Sheet with one Drive
-folder per job), start to finish, by yourself. I only review the result on the board. Do every step
-without asking me.
+You make a 9:16 TikTok product video for one job on my Review Jobs board (a Google Sheet with one Drive folder per
+job), start to finish, by yourself. The default is a silent hands-only POV showcase (Style `pov`).
+I only review the result on the board. Do every step without asking me.
 
 ### Rules that are never skipped
 - People in the video are fictional AI people made in Flow, or hands only. Never use a real person's face (the
@@ -67,8 +67,9 @@ without asking me.
 Jobs tab, one row per job. Columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle ·
 Presenter · Colours / variants · Affiliate link · Music mood · Notes · Final video · TikTok caption · Approved by ·
 Posted date · Flow credits used · Style.
-Take a row only if Status is **Muse queued** or **Changes requested** (Owner empty or Muse). Style: empty or `review` =
-a presenter talks; `unboxing` = hands only, no talking.
+Take a row only if Status is **Muse queued** or **Changes requested** (Owner empty or Muse). Style: empty or `pov` =
+hands-only POV showcase, no speech, no music (the default); `review` = a presenter talks; `unboxing` = hands only, fast
+cuts. The Presenter column is only used for `review`.
 
 ### Steps
 0. **Latest playbook.** At the start of every job (also one you go on to by yourself), read
@@ -97,6 +98,19 @@ a presenter talks; `unboxing` = hands only, no talking.
    Fill Product name and Colours / variants when they are empty or a placeholder in brackets. Not enough photos to show
    the product from at least front, back and the moving parts → say so in the plan summary.
 3. **Plan.** Follow Idea / angle; drop any asked-for claim the listing doesn't make (say so in Notes).
+   - `pov` (default): 4 shots, hands only (no face, no person in frame), nothing said. The goal is that the product
+     looks premium and has a vibe. Look:
+     - Background dark or cool so the product's colours stand out: e.g. a dark vertical wood-slat wall and a dark wood
+       table, a charcoal or deep navy backdrop, cool grey stone. Dark product → a slightly lighter cool tone behind it;
+       light or warm product → dark behind it. Optionally more of the same product standing in rows behind, out of
+       focus (exactly the same colour as the lock set).
+     - Soft directional light with a gentle rim highlight on the product, shallow depth of field, steady camera.
+     - Hands: a woman's hands with a neat natural manicure and a cosy cream knit sleeve, the same hands and sleeve in
+       every shot.
+     Shots: 1 a hand lifts the product from the table by its handle or loop (or picks it up by the body) toward the
+     camera; 2 the product held upright, turned slowly to show the front, logo and pattern; 3 macro close-up of the
+     main claimed detail (lid, button, mechanism), a finger pointing at or using it the real way; 4 hero: the product
+     set down in the centre, the hand slides away, slow push-in.
    - `review`: 4 scenes, each one English line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
      with "Tap the cart below to check it out!". Presenter: the Presenter column, or a new fictional young adult
@@ -117,15 +131,26 @@ a presenter talks; `unboxing` = hands only, no talking.
    and there is no text.
 4. **Plan check (no question).** Set up clip 1 in Flow (below) up to, not including, Generate. Check your own plan
    against this playbook: the lock set matches the listing, each picture passes the checks in step 3 (product matches
-   the lock set, the side the scene needs faces the camera, natural grip, same face, no text), each line is English,
-   12-18 words and only listing claims, and Flow shows Veo 3.1 - Lite [Lower Priority] with "Generating will use 0
+   the lock set, the side the scene needs faces the camera, natural grip, no text; `pov`: no face, the same hands and
+   sleeve, a dark or cool background; `review`: the same face), for `review` each line is English, 12-18 words and only
+   listing claims, and Flow shows Veo 3.1 - Lite [Lower Priority] with "Generating will use 0
    credits". Something fails → fix it yourself (remake the picture, rewrite the line) and check again; still failing
    after two fixes → stop (Blocked). All pass → post a plan summary in the chat for the record (lock photos and lock
    card, the 4 lines with their actions, the 4 pictures, a screenshot of the model and "0 credits", what you fixed),
    with no buttons, and go straight on to step 5 without waiting.
 5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, Ingredients (that scene's picture + the 3 lock
    photos that show what the scene shows, e.g. the lid photos for an opening scene), 9:16, 8 s, x1, 720p. Check
-   "0 credits" before each Generate. Prompt for `review`:
+   "0 credits" before each Generate. Prompt for `pov`:
+
+   `Close-up POV product shot, hands only, no face. A woman's hands with a neat natural manicure and a cream knit
+   sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the reference photos:
+   <size, colours, logo text and position, from the lock card>; it does not change shape, size or colour, and has no
+   <what it does NOT have>. <Moving part> moves only as it really does: <the lock card's motion>. Natural, slow,
+   physically correct hand movement, fingers stay on the product, nothing passes through anything. <the dark or cool
+   background>, soft directional light with a gentle rim highlight on the product, shallow depth of field, premium
+   product-commercial look, steady camera with a slow push-in. No speech, no talking, no music, no text on screen.`
+
+   Prompt for `review`:
 
    `The <presenter> looks straight into the camera and says in English, in a bright, warm, natural voice with a
    clear American accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
@@ -139,7 +164,8 @@ a presenter talks; `unboxing` = hands only, no talking.
    For `unboxing`: the same product and motion sentences, the hands' action, then "No speech, no text on screen, only
    quiet room sound."
    Queue all four, then check each finished clip frame by frame against the lock set:
-   - the line is said in full, in order, nothing extra; same face;
+   - `review`: the line is said in full, in order, nothing extra; same face. `pov`: no face or person, the same
+     hands and sleeve, the background stays dark or cool;
    - product: same shape, size in the hand, colours and logo all the way through; no added or missing parts; no
      melting, bending or flicker;
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
@@ -149,12 +175,16 @@ a presenter talks; `unboxing` = hands only, no talking.
    Wrong clip → regenerate it (up to twice), each time making the action simpler or the lock sentence more exact;
    still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it) once more, then
    stop (see above).
-6. **Join.** Download the 4 clips (720p original), join them in order into one MP4: cut the silent start and the end of
-   each clip so speech flows (25-30 s in all), no added text, keep the voices. `unboxing`: 14-20 s of quick cuts
-   (0.7-1.6 s each, hero shot last) with a soft upbeat instrumental if you can make one in Flow Music.
+6. **Join.** Download the 4 clips (720p original) and join them in order into one MP4, no added text.
+   - `pov`: 20-30 s, cut on movement, hero shot last, and **remove all sound** (a silent MP4): we add the music
+     ourselves when posting, so it can't be flagged for copyright.
+   - `review`: cut the silent start and the end of each clip so speech flows (25-30 s in all), keep the voices, no
+     music.
+   - `unboxing`: 14-20 s of quick cuts (0.7-1.6 s each, hero shot last), silent like `pov`.
 7. **Deliver.** Upload to the Job folder's `output/`: `<short product id>-review.mp4` and a caption file
-   `<short product id>-tiktok.txt` with: a hook line, the product name, "Tap the cart below to check it out!", "This
-   video uses an AI-generated presenter. Contains affiliate links.", and 4-6 hashtags including #affiliate.
+   `<short product id>-tiktok.txt` with: a hook line, the product name, "Tap the cart below to check it out!", the
+   disclosure ("This video was made with AI. Contains affiliate links." for `pov` and `unboxing`; "This video uses an
+   AI-generated presenter. Contains affiliate links." for `review`), and 4-6 hashtags including #affiliate.
 8. **Board.** Final video = Drive link of the MP4, TikTok caption = Drive link of the caption file, Flow credits used =
    0 (or the real number), Notes = what you decided (dropped claims, regenerations) + "Khi đăng: bật nhãn AI-generated
    content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong Commercial Music Library". Then Status =
