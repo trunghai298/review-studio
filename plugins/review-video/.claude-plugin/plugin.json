@@ -2,9 +2,16 @@
   "name": "review-video",
   "version": "0.1.0",
   "description": "Claude makes a Review Jobs board job's 9:16 TikTok video in Google Flow (Veo 3.1 - Lite, 0 credits): English talking presenter by default, pov and unboxing styles, video, caption and prompt log to the job's Drive folder.",
-  "author": { "name": "Hai" },
+  "author": {
+    "name": "Hai"
+  },
   "license": "UNLICENSED",
-  "keywords": ["tiktok", "google-flow", "veo", "review-video"],
+  "keywords": [
+    "tiktok",
+    "google-flow",
+    "veo",
+    "review-video"
+  ],
   "userConfig": {
     "spreadsheet_id": {
       "type": "string",
@@ -23,6 +30,13 @@
       "title": "Your name on the board",
       "description": "Written in the Owner column of the jobs you make, e.g. Hai",
       "required": true
+    },
+    "max_credits_per_job": {
+      "type": "number",
+      "title": "Flow credit limit per job",
+      "description": "Most Flow credits one job may spend (a Veo 3.1 - Lite 8 s clip was 10 credits on 2026-12-07). The job stops before going over.",
+      "required": false,
+      "default": 80
     }
   }
 }

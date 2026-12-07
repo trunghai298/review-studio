@@ -40,6 +40,13 @@ class ConfigTest(unittest.TestCase):
             self.assertEqual(config.load()['owner_name'], 'Hai')
             self.assertEqual(json.loads((t.data / 'config.json').read_text())['owner_name'], 'Hai')
 
+    def test_config_keeps_credit_limit_as_number(self):
+        with TempWork():
+            config.save({'max_credits_per_job': '80'})
+            self.assertEqual(config.load()['max_credits_per_job'], 80)
+            with self.assertRaises(SystemExit):
+                config.save({'max_credits_per_job': 'lots'})
+
     def test_config_rejects_unknown_key(self):
         with TempWork():
             with self.assertRaises(SystemExit):
