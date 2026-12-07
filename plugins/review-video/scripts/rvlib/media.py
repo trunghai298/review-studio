@@ -4,6 +4,7 @@ import json
 import math
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,19 @@ def _public_name(host: str) -> bool:
     return bool(re.fullmatch(r'([a-z0-9-]+\.)+[a-z]{2,}', h)) and not h.endswith(('.local', '.localhost', '.internal'))
 
 
+def _resolves_public(host: str) -> bool:
+    """Every address the name resolves to is a public one (not private, loopback, link-local or reserved)."""
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except OSError:
+        return False
+    return bool(infos) and all(ipaddress.ip_address(i[4][0].split('%')[0]).is_global for i in infos)
+
+
+def _fixed_host(host: str) -> bool:
+    return any(host == h or host.endswith('.' + h) for h in HOSTS)
+
+
 class _HostCheckedRedirect(urllib.request.HTTPRedirectHandler):
     """Checks every redirect target against the allowed hosts before following it."""
 
@@ -78,14 +92,15 @@ class _HostCheckedRedirect(urllib.request.HTTPRedirectHandler):
         self.allowed = allowed
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if not _host_ok(newurl, self.allowed):
+        host = urlparse(newurl).hostname or ''
+        if not _host_ok(newurl, self.allowed) or not (_fixed_host(host) or _resolves_public(host)):
             sys.exit(f'refused: the photo link redirects to {newurl}, not an allowed host')
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def save_photo(slug: str, url: str, name: str, page_host: str | None = None) -> Path:
-    if page_host and not _public_name(page_host):
-        sys.exit(f'refused: page host {page_host!r} is not a public host name')
+    if page_host and not (_public_name(page_host) and _resolves_public(page_host)):
+        sys.exit(f'refused: page host {page_host!r} is not a public host name with public addresses')
     allowed = HOSTS + ((page_host,) if page_host else ())
     if not _host_ok(url, allowed):
         sys.exit(f'refused: {url} is not https on a shop image host or the product page host')

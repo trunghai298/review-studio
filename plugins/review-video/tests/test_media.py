@@ -79,7 +79,9 @@ class PhotoTest(unittest.TestCase):
 
     def test_photo_allows_page_host(self):
         url = 'https://www.owalalife.com/cdn/shop/x.jpg'
-        with TempWork(), mock.patch('urllib.request.OpenerDirector.open', return_value=_Resp(url)):
+        public = [(2, 1, 6, '', ('23.227.38.65', 443))]
+        with TempWork(), mock.patch('urllib.request.OpenerDirector.open', return_value=_Resp(url)), \
+                mock.patch('socket.getaddrinfo', return_value=public):
             out = media.save_photo('job-a', url, 'p1.jpg', page_host='www.owalalife.com')
             self.assertEqual(out.read_bytes(), b'\xff\xd8jpeg')
 
@@ -101,6 +103,12 @@ class SafetyTest(unittest.TestCase):
         for bad in ('localhost', '127.0.0.1', '10.0.0.5', 'intranet', '[::1]'):
             with TempWork(), self.assertRaises(SystemExit, msg=bad):
                 media.save_photo('job-a', f'https://{bad}/x.jpg', 'p1.jpg', page_host=bad)
+
+    def test_page_host_resolving_to_private_address_is_refused(self):
+        fake = [(2, 1, 6, '', ('10.0.0.5', 443))]
+        with TempWork(), mock.patch('socket.getaddrinfo', return_value=fake):
+            with self.assertRaises(SystemExit):
+                media.save_photo('job-a', 'https://shop.example.com/x.jpg', 'p1.jpg', page_host='shop.example.com')
 
     def test_ffmpeg_and_ffprobe_read_local_files_only(self):
         seen = []
