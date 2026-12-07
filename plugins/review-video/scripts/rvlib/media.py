@@ -1,6 +1,8 @@
 """Files in and out of a job folder: listing photos, crops, Flow downloads, clip sheets and full frames."""
+import ipaddress
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -26,8 +28,11 @@ def _run(cmd):
     return r.stdout
 
 
+LOCAL_ONLY = ['-protocol_whitelist', 'file']  # never let a downloaded file make ffmpeg open URLs or other protocols
+
+
 def _ffmpeg(*args):
-    return _run(['ffmpeg', '-v', 'error', '-y', *map(str, args)])
+    return _run(['ffmpeg', '-v', 'error', '-y', *LOCAL_ONLY, *map(str, args)])
 
 
 def _dest(slug: str, name: str) -> Path:
@@ -41,7 +46,7 @@ def _dest(slug: str, name: str) -> Path:
 
 
 def probe(path) -> dict:
-    s = json.loads(_run(['ffprobe', '-v', 'error', '-show_streams', '-show_format', '-of', 'json', str(path)]))
+    s = json.loads(_run(['ffprobe', '-v', 'error', *LOCAL_ONLY, '-show_streams', '-show_format', '-of', 'json', str(path)]))
     video = next((x for x in s['streams'] if x.get('codec_type') == 'video'), {})
     dur = s.get('format', {}).get('duration')
     return {'duration': float(dur) if dur not in (None, 'N/A') else 0.0,
@@ -54,14 +59,41 @@ def _host_ok(url: str, allowed) -> bool:
     return u.scheme == 'https' and bool(u.hostname) and any(u.hostname == h or u.hostname.endswith('.' + h) for h in allowed)
 
 
+def _public_name(host: str) -> bool:
+    """A real public host name: at least two labels, not an IP literal, not localhost."""
+    h = (host or '').strip('[]').lower()
+    try:
+        ipaddress.ip_address(h)
+        return False
+    except ValueError:
+        pass
+    return bool(re.fullmatch(r'([a-z0-9-]+\.)+[a-z]{2,}', h)) and not h.endswith(('.local', '.localhost', '.internal'))
+
+
+class _HostCheckedRedirect(urllib.request.HTTPRedirectHandler):
+    """Checks every redirect target against the allowed hosts before following it."""
+
+    def __init__(self, allowed):
+        super().__init__()
+        self.allowed = allowed
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _host_ok(newurl, self.allowed):
+            sys.exit(f'refused: the photo link redirects to {newurl}, not an allowed host')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def save_photo(slug: str, url: str, name: str, page_host: str | None = None) -> Path:
+    if page_host and not _public_name(page_host):
+        sys.exit(f'refused: page host {page_host!r} is not a public host name')
     allowed = HOSTS + ((page_host,) if page_host else ())
     if not _host_ok(url, allowed):
         sys.exit(f'refused: {url} is not https on a shop image host or the product page host')
     if not name.lower().endswith(PICTURES):
         sys.exit('name must end in .jpg, .jpeg, .png or .webp')
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    opener = urllib.request.build_opener(_HostCheckedRedirect(allowed))
+    with opener.open(req, timeout=30) as r:
         if not _host_ok(r.geturl(), allowed) or not r.headers.get('Content-Type', '').startswith('image/'):
             sys.exit('refused: the link did not give a picture from an allowed host')
         data = r.read(MAX_PHOTO + 1)

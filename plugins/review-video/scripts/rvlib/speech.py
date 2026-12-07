@@ -40,7 +40,7 @@ def transcribe(clip: Path) -> list:
         sys.exit('no Whisper model: run rv.py doctor --fetch-model')
     with tempfile.TemporaryDirectory() as td:
         wav, prefix = Path(td) / 'a.wav', Path(td) / 'a'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(clip), '-ar', '16000', '-ac', '1', str(wav)], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-protocol_whitelist', 'file', '-i', str(clip), '-ar', '16000', '-ac', '1', str(wav)], check=True)
         r = subprocess.run(['whisper-cli', '-m', str(model), '-l', 'en', '-oj', '-of', str(prefix), '-np', str(wav)],
                            capture_output=True, text=True, encoding='utf-8', errors='replace')
         if r.returncode:

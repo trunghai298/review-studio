@@ -72,14 +72,14 @@ class PhotoTest(unittest.TestCase):
             self.assertFalse((paths.job_dir('job-a') / 'assets' / 'p1.jpg').exists())
 
     def test_photo_refuses_redirect_off_host(self):
-        with TempWork(), mock.patch('urllib.request.urlopen', return_value=_Resp('https://evil.example/x.jpg')):
+        with TempWork(), mock.patch('urllib.request.OpenerDirector.open', return_value=_Resp('https://evil.example/x.jpg')):
             with self.assertRaises(SystemExit):
                 media.save_photo('job-a', 'https://cdn.shopify.com/s/x.jpg', 'p1.jpg')
             self.assertFalse((paths.job_dir('job-a') / 'assets' / 'p1.jpg').exists())
 
     def test_photo_allows_page_host(self):
         url = 'https://www.owalalife.com/cdn/shop/x.jpg'
-        with TempWork(), mock.patch('urllib.request.urlopen', return_value=_Resp(url)):
+        with TempWork(), mock.patch('urllib.request.OpenerDirector.open', return_value=_Resp(url)):
             out = media.save_photo('job-a', url, 'p1.jpg', page_host='www.owalalife.com')
             self.assertEqual(out.read_bytes(), b'\xff\xd8jpeg')
 
@@ -87,6 +87,29 @@ class PhotoTest(unittest.TestCase):
         with TempWork():
             with self.assertRaises(SystemExit):
                 media.save_photo('job-a', 'http://cdn.shopify.com/x.jpg', 'p1.jpg')
+
+
+class SafetyTest(unittest.TestCase):
+    def test_redirect_to_other_host_is_not_followed(self):
+        import urllib.request
+        h = media._HostCheckedRedirect(media.HOSTS)
+        req = urllib.request.Request('https://cdn.shopify.com/x.jpg')
+        with self.assertRaises(SystemExit):
+            h.redirect_request(req, None, 302, 'Found', {}, 'http://169.254.169.254/latest')
+
+    def test_page_host_must_be_a_public_name(self):
+        for bad in ('localhost', '127.0.0.1', '10.0.0.5', 'intranet', '[::1]'):
+            with TempWork(), self.assertRaises(SystemExit, msg=bad):
+                media.save_photo('job-a', f'https://{bad}/x.jpg', 'p1.jpg', page_host=bad)
+
+    def test_ffmpeg_and_ffprobe_read_local_files_only(self):
+        seen = []
+        with mock.patch.object(media, '_run', side_effect=lambda cmd: seen.append(cmd) or '{"streams": [], "format": {}}'):
+            media.probe('x.mp4')
+            media._ffmpeg('-i', 'x.mp4', 'y.jpg')
+        for cmd in seen:
+            self.assertIn('-protocol_whitelist', cmd)
+            self.assertEqual(cmd[cmd.index('-protocol_whitelist') + 1], 'file')
 
 
 class VideoTest(unittest.TestCase):
