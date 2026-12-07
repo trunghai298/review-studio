@@ -30,7 +30,7 @@ class TempWork:
 
     def __enter__(self):
         self._tmp = tempfile.TemporaryDirectory()
-        root = Path(self._tmp.name)
+        root = Path(self._tmp.name).resolve()
         self.work, self.data, self.downloads = root / 'work', root / 'data', root / 'downloads'
         for p in (self.work, self.data, self.downloads):
             p.mkdir()

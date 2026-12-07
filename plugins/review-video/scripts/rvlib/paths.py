@@ -14,7 +14,7 @@ def slug(s: str) -> str:
 
 
 def work_dir() -> Path:
-    return Path(os.environ.get('RV_WORK_DIR') or Path.home() / 'ReviewVideo')
+    return Path(os.environ.get('RV_WORK_DIR') or Path.home() / 'ReviewVideo').resolve()
 
 
 def data_dir() -> Path:

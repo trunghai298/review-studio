@@ -3,6 +3,12 @@
   python3 rv.py doctor [--fetch-model]       what this computer is missing (and fetch the Whisper model)
   python3 rv.py config show | set key=value  board settings fallback
   python3 rv.py job <slug>                   make the job folder, print its path
+  python3 rv.py photo <slug> <https url> <name> [--page-host H]    save a listing photo into assets/
+  python3 rv.py crop <slug> <src> x y w h <out>                   crop a photo in assets/ (out may be lock/NN-x.jpg)
+  python3 rv.py take <slug> --newest clip1.mp4 clip2.mp4 ...       move the newest downloads in, oldest first
+  python3 rv.py take <slug> "<text in file name>" <name>           move the newest download with that text in
+  python3 rv.py sheet <slug>                 out/clips.jpg: row N = clipN, a whole frame every 0.5 s
+  python3 rv.py frames <slug> <clipN.mp4> <seconds>...             full-size frames into out/
 On Windows use `python` instead of `python3`.
 """
 import argparse
@@ -11,7 +17,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rvlib import config, doctor, paths  # noqa: E402
+from rvlib import config, doctor, media, paths  # noqa: E402
+
+DOWNLOADS = Path.home() / 'Downloads'
 
 
 def cmd_doctor(a):
@@ -39,6 +47,39 @@ def cmd_job(a):
     return 0
 
 
+def cmd_photo(a):
+    print(media.save_photo(a.slug, a.url, a.name, a.page_host))
+    return 0
+
+
+def cmd_crop(a):
+    print(media.crop(a.slug, a.src, a.x, a.y, a.w, a.h, a.out))
+    return 0
+
+
+def cmd_take(a):
+    dl = Path(a.downloads)
+    if a.newest:
+        for p in media.take_newest(a.slug, a.newest, dl):
+            print(p)
+    elif len(a.args) == 2:
+        print(media.take_match(a.slug, a.args[0], a.args[1], dl))
+    else:
+        sys.exit('usage: rv.py take <slug> --newest N1 N2 ... | rv.py take <slug> "<text>" <name>')
+    return 0
+
+
+def cmd_sheet(a):
+    print(media.contact_sheet(a.slug), f'(row N = clipN; frame k = k x {media.SHEET_STEP} s)')
+    return 0
+
+
+def cmd_frames(a):
+    for p in media.frames(a.slug, a.clip, a.times):
+        print(p)
+    return 0
+
+
 def parser():
     p = argparse.ArgumentParser(prog='rv.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -52,6 +93,22 @@ def parser():
     j = sub.add_parser('job')
     j.add_argument('slug')
     j.set_defaults(fn=cmd_job)
+    ph = sub.add_parser('photo')
+    ph.add_argument('slug'); ph.add_argument('url'); ph.add_argument('name'); ph.add_argument('--page-host')
+    ph.set_defaults(fn=cmd_photo)
+    cr = sub.add_parser('crop')
+    cr.add_argument('slug'); cr.add_argument('src')
+    for k in 'xywh':
+        cr.add_argument(k, type=int)
+    cr.add_argument('out'); cr.set_defaults(fn=cmd_crop)
+    tk = sub.add_parser('take')
+    tk.add_argument('slug'); tk.add_argument('args', nargs='*'); tk.add_argument('--newest', nargs='+')
+    tk.add_argument('--downloads', default=str(DOWNLOADS)); tk.set_defaults(fn=cmd_take)
+    sh = sub.add_parser('sheet')
+    sh.add_argument('slug'); sh.set_defaults(fn=cmd_sheet)
+    fr = sub.add_parser('frames')
+    fr.add_argument('slug'); fr.add_argument('clip'); fr.add_argument('times', nargs='+', type=float)
+    fr.set_defaults(fn=cmd_frames)
     return p
 
 

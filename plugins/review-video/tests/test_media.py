@@ -1,0 +1,131 @@
+import os
+import time
+import unittest
+from unittest import mock
+
+from tests.helpers import TempWork, make_clip
+from rvlib import media, paths
+
+
+def _touch(p, mtime):
+    p.write_bytes(b'x' * 10)
+    os.utime(p, (mtime, mtime))
+    return p
+
+
+class TakeTest(unittest.TestCase):
+    def test_take_newest_orders_by_mtime(self):
+        with TempWork() as t:
+            now = time.time()
+            for i, name in enumerate(['c.mp4', 'a.mp4', 'b.mp4']):
+                _touch(t.downloads / name, now - 30 + i)
+            moved = media.take_newest('job-a', ['clip1.mp4', 'clip2.mp4', 'clip3.mp4'], t.downloads)
+            job = paths.job_dir('job-a')
+            self.assertEqual(moved, [job / 'clip1.mp4', job / 'clip2.mp4', job / 'clip3.mp4'])
+            self.assertFalse(any(t.downloads.iterdir()))
+
+    def test_take_refuses_partial_or_too_few(self):
+        with TempWork() as t:
+            _touch(t.downloads / 'done.mp4', time.time() - 5)
+            _touch(t.downloads / 'x.mp4.crdownload', time.time())
+            with self.assertRaises(SystemExit):
+                media.take_newest('job-a', ['clip1.mp4', 'clip2.mp4'], t.downloads)
+            self.assertTrue((t.downloads / 'done.mp4').exists())
+            self.assertFalse(paths.job_dir('job-a').exists() and any(paths.job_dir('job-a').glob('clip*.mp4')))
+
+    def test_take_rejects_other_types(self):
+        with TempWork() as t:
+            _touch(t.downloads / 'a.exe', time.time())
+            with self.assertRaises(SystemExit):
+                media.take_match('job-a', 'a', 'a.exe', t.downloads)
+
+    def test_take_match_into_assets(self):
+        with TempWork() as t:
+            _touch(t.downloads / 'Front view 1K.jpg', time.time())
+            out = media.take_match('job-a', 'Front view', 'assets/lock/01-front.jpg', t.downloads)
+            self.assertEqual(out, paths.job_dir('job-a') / 'assets' / 'lock' / '01-front.jpg')
+            self.assertTrue(out.is_file())
+
+
+class _Resp:
+    def __init__(self, url, ctype='image/jpeg', body=b'\xff\xd8jpeg'):
+        self._url, self.headers, self._body = url, {'Content-Type': ctype}, body
+
+    def geturl(self):
+        return self._url
+
+    def read(self, n=-1):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class PhotoTest(unittest.TestCase):
+    def test_photo_refuses_non_shop_host(self):
+        with TempWork():
+            with self.assertRaises(SystemExit):
+                media.save_photo('job-a', 'https://evil.example/x.jpg', 'p1.jpg')
+            self.assertFalse((paths.job_dir('job-a') / 'assets' / 'p1.jpg').exists())
+
+    def test_photo_refuses_redirect_off_host(self):
+        with TempWork(), mock.patch('urllib.request.urlopen', return_value=_Resp('https://evil.example/x.jpg')):
+            with self.assertRaises(SystemExit):
+                media.save_photo('job-a', 'https://cdn.shopify.com/s/x.jpg', 'p1.jpg')
+            self.assertFalse((paths.job_dir('job-a') / 'assets' / 'p1.jpg').exists())
+
+    def test_photo_allows_page_host(self):
+        url = 'https://www.owalalife.com/cdn/shop/x.jpg'
+        with TempWork(), mock.patch('urllib.request.urlopen', return_value=_Resp(url)):
+            out = media.save_photo('job-a', url, 'p1.jpg', page_host='www.owalalife.com')
+            self.assertEqual(out.read_bytes(), b'\xff\xd8jpeg')
+
+    def test_photo_refuses_http(self):
+        with TempWork():
+            with self.assertRaises(SystemExit):
+                media.save_photo('job-a', 'http://cdn.shopify.com/x.jpg', 'p1.jpg')
+
+
+class VideoTest(unittest.TestCase):
+    def test_probe_audio_flag(self):
+        with TempWork() as t:
+            info = media.probe(make_clip(t.work / 'a.mp4', 1, audio=False))
+            self.assertFalse(info['has_audio'])
+            self.assertEqual((info['width'], info['height']), (720, 1280))
+            self.assertAlmostEqual(info['duration'], 1.0, delta=0.1)
+
+    def test_frames_full_size(self):
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            make_clip(job / 'clip1.mp4', 2)
+            [f] = media.frames('job-a', 'clip1.mp4', [1.0])
+            self.assertEqual(f, job / 'out' / 'clip1-1.0.jpg')
+            info = media.probe(f)
+            self.assertEqual((info['width'], info['height']), (720, 1280))
+
+    def test_crop_size(self):
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            make_clip(job / 'clip1.mp4', 1)
+            [f] = media.frames('job-a', 'clip1.mp4', [0.5])
+            (job / 'assets' / 'src.jpg').write_bytes(f.read_bytes())
+            out = media.crop('job-a', 'src.jpg', 10, 20, 100, 200, 'lock/01-front.jpg')
+            self.assertEqual(out, job / 'assets' / 'lock' / '01-front.jpg')
+            info = media.probe(out)
+            self.assertEqual((info['width'], info['height']), (100, 200))
+
+    def test_sheet_rows(self):
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            make_clip(job / 'clip1.mp4', 2)
+            make_clip(job / 'clip2.mp4', 2)
+            out = media.contact_sheet('job-a')
+            self.assertEqual(out, job / 'out' / 'clips.jpg')
+            self.assertEqual(media.probe(out)['height'], 2 * media.SHEET_H)
+
+
+if __name__ == '__main__':
+    unittest.main()
