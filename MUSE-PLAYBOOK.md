@@ -118,12 +118,19 @@ cuts. The Presenter column is only used for `review`.
      - Hands: a woman's hands with a neat natural manicure and a cosy cream knit sleeve, the same hands and sleeve in
        every shot.
      Shots: 1 a hand picks the product up from the table by its body toward the camera; 2 the product held upright by
-     its body, turned slowly to show the front, logo and pattern; 3 hand-free macro close-up of the main claimed
+     one hand around its body, turned slowly to show the front, logo and pattern; 3 hand-free macro close-up of the main claimed
      detail (lid, button, mechanism): the product stands still on the table, nothing moves, no hand in frame, the
      camera pushes in slowly; 4 hero: the product set down in the centre, the hand slides away, slow push-in.
      **Hands off the mechanisms**: in `pov`, hands touch only the product's body. No hand ever touches, points at,
      presses or opens a lid, cap, button, straw, handle, loop or strap (Flow draws these hand actions wrong), and those
      parts stay closed and still, exactly as in the lock photos.
+     **Natural hands** (`pov` and `unboxing`): one hand per shot by default. The arm comes up from the bottom edge of
+     the frame on the viewer's side, as the viewer's own arm, and the hand really grips the body: thumb on one side,
+     the other fingers wrapped round the back, the product's weight in the hand. Two hands only when the action needs
+     them, and then as one person's arms: both from the bottom edge, elbows close together, one hand under the base
+     and the other round the body, or both wrapped round it. Never arms coming in sideways from the left and right
+     edges (they read as two different people), a flat hand with straight fingers pressed on the product, a hand
+     hovering beside it or fingertips only.
    - `review`: 4 scenes, each one English line of 12-18 words (~5 s spoken): 1 hook (holds the product up + a
      question or benefit), 2 using it (the main claim), 3 close-up (one claimed detail), 4 colours / variants, ending
      with "Tap the cart below to check it out!". Presenter: the Presenter column, or a new fictional young adult
@@ -201,6 +208,8 @@ cuts. The Presenter column is only used for `review`.
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
      through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
      hands; `pov`: no hand on a lid, button, handle or other mechanism, and those parts stay closed and still;
+     `pov` and `unboxing`: **natural hands** (step 3) in every frame: arms from the bottom edge as one person's, a
+     real wrapped grip, never sideways arms, flat straight fingers, hovering or fingertips only;
    - no text.
    Wrong clip → regenerate it (up to twice), each time making the action simpler or the lock sentence more exact;
    still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it; for `pov`, the
