@@ -160,8 +160,9 @@ cuts. The Presenter column is only used for `review`.
    listing claims, and Flow shows Veo 3.1 - Lite [Lower Priority] with "Generating will use 0
    credits". Something fails → fix it yourself (remake the picture, rewrite the line) and check again; still failing
    after two fixes → stop (Blocked). All pass → post a plan summary in the chat for the record (lock photos and lock
-   card, the 4 lines with their actions, the 4 pictures, a screenshot of the model and "0 credits", what you fixed),
-   with no buttons, and go straight on to step 5 without waiting.
+   card, the 4 lines with their actions, the 4 pictures, the exact prompt for each of the 4 clips as you will type it
+   into Flow, a screenshot of the model and "0 credits", what you fixed), with no buttons, and go straight on to step 5
+   without waiting.
 5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, **Frames** (start frame = that scene's approved
    picture, so the first frame is exactly the checked picture and the product isn't redrawn from scratch), 9:16, 8 s,
    x1, 720p. **End frame** too, so the clip has to finish on the real product and has less room to drift: for a
@@ -214,6 +215,11 @@ cuts. The Presenter column is only used for `review`.
    Wrong clip → regenerate it (up to twice), each time making the action simpler or the lock sentence more exact;
    still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it; for `pov`, the
    product alone on the table with a slow push-in, never a hand on a mechanism) once more, then stop (see above).
+   **Prompt log**: for every Generate (first tries, regenerations, extra shots), write down at once, word for word, the
+   prompt exactly as typed into Flow (never a summary or a translation), the mode (Frames with start + end frame,
+   Frames with start frame only, or Ingredients), the start and end frame pictures (file name or Flow picture title)
+   or the Ingredients pictures, and the result (kept stretch in seconds, or what was wrong). It goes to Drive in
+   step 7.
 6. **Join.** Download the 4 clips (720p original) and join them in order into one MP4, no added text.
    **Clean cut**: step through each clip second by second against the lock photos, looking at the whole frame (as in
    step 5), and keep only its clean stretch
@@ -229,12 +235,16 @@ cuts. The Presenter column is only used for `review`.
 7. **Deliver.** Upload to the Job folder's `output/`: `<short product id>-review.mp4` and a caption file
    `<short product id>-tiktok.txt` with: a hook line, the product name, "Tap the cart below to check it out!", the
    disclosure ("This video was made with AI. Contains affiliate links." for `pov` and `unboxing`; "This video uses an
-   AI-generated presenter. Contains affiliate links." for `review`), and 4-6 hashtags including #affiliate.
+   AI-generated presenter. Contains affiliate links." for `review`), and 4-6 hashtags including #affiliate. Also
+   `<short product id>-prompts.txt`: the whole prompt log from step 5, clip by clip, then the final cut (which
+   stretch of which clip, in order). A later version of the video (changes, extra shots) adds its own Generates to
+   the end of the same file, under a "vN" heading.
 8. **Board.** Final video = Drive link of the MP4, TikTok caption = Drive link of the caption file, Flow credits used =
-   0 (or the real number), Notes = what you decided (dropped claims, regenerations) + "Khi đăng: bật nhãn AI-generated
+   0 (or the real number), Notes = what you decided (dropped claims, regenerations) + "Prompts: <Drive link of the
+   prompts file>" + "Khi đăng: bật nhãn AI-generated
    content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong Commercial Music Library". Then Status =
    **Ready for review**.
-9. **Tell me** "Job #N: ready for review" with the video link.
+9. **Tell me** "Job #N: ready for review" with the video link and the prompts file link.
 10. **Next job.** Read the board again and take the oldest **Muse queued** row (smallest Job #), from step 0, with
     its own plan check. A job that ends Blocked also goes on to the next row. No Muse queued row left → first the
     **one retry**: take the oldest Blocked row whose Notes start with "Flow tạm thời:" and don't contain "Đã thử lại",
