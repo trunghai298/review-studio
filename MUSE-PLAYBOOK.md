@@ -137,6 +137,9 @@ cuts. The Presenter column is only used for `review`.
    Prefer actions Flow can do cleanly: lift, turn slowly to show a side, tilt, open one hinge, point, drink, put down.
    Avoid fast or fiddly ones (unscrewing, threading, pouring into a small opening, many small parts) unless the
    listing's main claim needs it.
+   **Close-ups (every style)**: the product stands still and the camera is fixed or pushes in very slowly. Never an
+   orbit, a pan around the product or a turn of the product in a close-up: Flow invents parts (straps, buttons, rings)
+   on the sides the start picture doesn't show.
    Make the start pictures in Flow (Images, 9:16, Nano Banana, x2; frame 1 = presenter or hands holding the product
    with the lock photos as references, frames 2-4 = frame 1 + lock photos), each at the start of its scene's action.
    Pick takes where the product matches the lock set (shape, size in the hand, colour, logo, details, nothing added,
@@ -154,9 +157,13 @@ cuts. The Presenter column is only used for `review`.
    with no buttons, and go straight on to step 5 without waiting.
 5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, **Frames** (start frame = that scene's approved
    picture, so the first frame is exactly the checked picture and the product isn't redrawn from scratch), 9:16, 8 s,
-   x1, 720p. Only if Flow doesn't offer Frames for this model: Ingredients (that scene's picture + the 3 lock photos
-   that show what the scene shows, e.g. the lid photos for an opening scene), and say so in Notes. Check "0 credits"
-   before each Generate. Prompt for `pov`:
+   x1, 720p. **End frame** too, so the clip has to finish on the real product and has less room to drift: for a
+   close-up or a shot where the product stands still, a second picture of the same shot a little closer (made in
+   Images from the start picture + the lock photos, checked like the start pictures in step 3, the product identical
+   in both); for a shot where the product moves, a checked picture of its end position, made the same way. Flow
+   doesn't offer an end frame for this model → start frame only, and say so in Notes. Only if Flow doesn't offer
+   Frames for this model: Ingredients (that scene's picture + the 3 lock photos that show what the scene shows, e.g.
+   the lid photos for an opening scene), and say so in Notes. Check "0 credits" before each Generate. Prompt for `pov`:
 
    `Close-up POV product shot, hands only, no face. A woman's hands with a neat natural manicure and a cream knit
    sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the reference photos:
@@ -181,13 +188,16 @@ cuts. The Presenter column is only used for `review`.
 
    For `unboxing`: the same product and motion sentences, the hands' action, then "No speech, no text on screen, only
    quiet room sound."
-   Queue all four, then check each finished clip frame by frame against the lock set:
+   Queue all four, then check each finished clip frame by frame against the lock set. **Whole frame**: every check
+   picture shows the whole frame, the full product from top to bottom with everything beside or hanging below it,
+   large enough that small parts show. Zooming in is fine only as extra crops that together cover the whole product,
+   never one crop of part of it (a strap below the lid was missed that way).
    - `review`: the line is said in full, in order, nothing extra; same face. `pov`: no face or person, the same
      hands and sleeve, the background stays dark or cool;
    - product: same shape, size in the hand, colours and logo all the way through; no added or missing parts; no
      melting, bending or flicker; no glowing line, light strip, colour line or gap where the lid meets the body;
-     **nothing added**: no extra text, letters, stickers, labels, buttons, seams, holes, ridges, lines, reflections of
-     other objects or parts anywhere on the product that the lock photos don't show;
+     **nothing added**: no extra text, letters, stickers, labels, buttons, straps, loops, rings, cords, seams, holes,
+     ridges, lines, reflections of other objects or parts anywhere on the product that the lock photos don't show;
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
      through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
      hands; `pov`: no hand on a lid, button, handle or other mechanism, and those parts stay closed and still;
@@ -196,7 +206,8 @@ cuts. The Presenter column is only used for `review`.
    still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it; for `pov`, the
    product alone on the table with a slow push-in, never a hand on a mechanism) once more, then stop (see above).
 6. **Join.** Download the 4 clips (720p original) and join them in order into one MP4, no added text.
-   **Clean cut**: step through each clip second by second against the lock photos and keep only its clean stretch
+   **Clean cut**: step through each clip second by second against the lock photos, looking at the whole frame (as in
+   step 5), and keep only its clean stretch
    (usually 2-5 s; Veo drifts most late in a clip and during movement). Never keep a second where a detail is added,
    missing or changed, even a small one. If the clean parts add up to less than the length below, make one or two
    extra shots (another slow turn or a hero angle, same look and rules) instead of keeping a flawed second. `review`:
