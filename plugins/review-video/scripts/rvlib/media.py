@@ -139,9 +139,12 @@ def take_newest(slug: str, names: list, downloads: Path) -> list:
     dests = [_dest(slug, n) for n in names]
     if any(p.name.endswith(('.crdownload', '.part', '.download')) for p in Path(downloads).iterdir()):
         sys.exit('a download is still running in Downloads: wait for it to finish, then try again')
-    files = _finished(downloads, {d.suffix.lower() for d in dests})[-len(names):]
+    started = (job_dir(slug) / '.started').stat().st_mtime
+    files = [p for p in _finished(downloads, {d.suffix.lower() for d in dests}) if p.stat().st_mtime >= started]
     if len(files) < len(names):
-        sys.exit(f'only {len(files)} matching files in Downloads, need {len(names)}')
+        sys.exit(f'only {len(files)} matching files downloaded since this job began, need {len(names)}: '
+                 'nothing moved (older files in Downloads are never taken)')
+    files = files[-len(names):]
     for f, d in zip(files, dests):
         shutil.move(str(f), d)
     return dests

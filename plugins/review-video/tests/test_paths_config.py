@@ -53,6 +53,16 @@ class ConfigTest(unittest.TestCase):
                 config.save({'password': 'x'})
 
 
+class OutputEncodingTest(unittest.TestCase):
+    def test_vietnamese_name_prints_on_a_non_utf8_pipe(self):
+        import subprocess, sys
+        with TempWork():
+            env = {**os.environ, 'PYTHONIOENCODING': 'cp1252'}
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent.parent / 'scripts' / 'rv.py'),
+                                'config', 'set', 'owner_name=Hải'], capture_output=True, env=env)
+            self.assertEqual(r.returncode, 0, r.stderr.decode('utf-8', 'replace')[-300:])
+
+
 class DoctorTest(unittest.TestCase):
     def test_doctor_reports_missing_tool(self):
         with TempWork(), tempfile.TemporaryDirectory() as empty, mock.patch.dict(os.environ, {'PATH': empty}):

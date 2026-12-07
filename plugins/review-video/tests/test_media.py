@@ -17,6 +17,8 @@ class TakeTest(unittest.TestCase):
     def test_take_newest_orders_by_mtime(self):
         with TempWork() as t:
             now = time.time()
+            job = paths.job_dir('job-a', create=True)
+            os.utime(job / '.started', (now - 60, now - 60))
             for i, name in enumerate(['c.mp4', 'a.mp4', 'b.mp4']):
                 _touch(t.downloads / name, now - 30 + i)
             moved = media.take_newest('job-a', ['clip1.mp4', 'clip2.mp4', 'clip3.mp4'], t.downloads)
@@ -38,6 +40,17 @@ class TakeTest(unittest.TestCase):
             _touch(t.downloads / 'Woman_holding_water_bottle_95ab103d.mp4', time.time())
             out = media.take_match('job-a', 'Woman holding water bottle', 'clip1.mp4', t.downloads)
             self.assertTrue(out.is_file())
+
+    def test_take_newest_ignores_files_from_before_the_job(self):
+        with TempWork() as t:
+            _touch(t.downloads / 'my-holiday.mp4', time.time() - 86400)
+            paths.job_dir('job-a', create=True)
+            _touch(t.downloads / 'Clip_one_1.mp4', time.time() + 5)
+            _touch(t.downloads / 'Clip_two_2.mp4', time.time() + 6)
+            with self.assertRaises(SystemExit):
+                media.take_newest('job-a', ['clip1.mp4', 'clip2.mp4', 'clip3.mp4'], t.downloads)
+            self.assertTrue((t.downloads / 'my-holiday.mp4').exists())
+            self.assertFalse(list(paths.job_dir('job-a').glob('clip*.mp4')))
 
     def test_take_rejects_other_types(self):
         with TempWork() as t:

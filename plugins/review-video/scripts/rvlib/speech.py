@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 from .doctor import model_path
+from .media import probe
 from .paths import job_dir
 
 PASS = 0.85
@@ -59,6 +60,9 @@ def check_all(slug: str) -> list:
         clip = job / f'clip{sc["n"]}.mp4'
         if not clip.is_file():
             out.append({'clip': sc['n'], 'score': 0.0, 'ok': False, 'start': 0.0, 'end': 0.0, 'heard': 'missing'})
+            continue
+        if not probe(clip)['has_audio']:
+            out.append({'clip': sc['n'], 'score': 0.0, 'ok': False, 'start': 0.0, 'end': 0.0, 'heard': 'no sound'})
             continue
         segs = transcribe(clip)
         heard = ' '.join(s['text'] for s in segs)

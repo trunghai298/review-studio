@@ -34,6 +34,15 @@ class ScoreTest(unittest.TestCase):
 
 
 class CheckAllTest(unittest.TestCase):
+    def test_check_all_clip_without_sound_fails_cleanly(self):
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            _plan(job, [LINE1])
+            make_clip(job / 'clip1.mp4', 1, audio=False)
+            [r] = speech.check_all('job-a')
+            self.assertFalse(r['ok'])
+            self.assertEqual(r['heard'], 'no sound')
+
     def test_check_all_reports_missing_clip(self):
         with TempWork():
             job = paths.job_dir('job-a', create=True)

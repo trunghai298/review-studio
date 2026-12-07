@@ -147,6 +147,9 @@ def parser():
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):  # Windows pipes default to cp1252; names and notes may be Vietnamese
+        if hasattr(stream, 'reconfigure'):
+            stream.reconfigure(encoding='utf-8', errors='replace')
     a = parser().parse_args(argv)
     return a.fn(a)
 

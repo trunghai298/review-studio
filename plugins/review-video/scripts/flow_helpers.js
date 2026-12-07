@@ -22,8 +22,8 @@
 //  - Never click "Always approve in project", an upgrade or anything that buys credits.
 
 window.__sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const __visible = (e) => !!e && e.getBoundingClientRect().width > 0;
-const __NOT_TITLES = ['Favorite', 'Reuse prompt', 'More options'];
+window.__visible = (e) => !!e && e.getBoundingClientRect().width > 0;
+window.__NOT_TITLES = ['Favorite', 'Reuse prompt', 'More options'];
 
 // The agent box: put text in it (then press Return with the computer tool).
 window.__agentBox = () => [...document.querySelectorAll('flow-creative-agent-prompt-box [role=textbox]')].find(__visible);
@@ -43,20 +43,21 @@ window.__last = () => {
 // Wait (≤ 35 s per call) until the agent stops working; returns its newest reply.
 window.__waitAgent = async () => { const t0 = Date.now(); while (Date.now() - t0 < 35000 && __busy()) await __sleep(3000); return (__busy() ? 'STILL WORKING - call again\n' : '') + __last(); };
 
+// Credits named in a cost request ("costing 1,000 credits" → 1000), or null when none is stated.
+window.__credits = (text) => { const m = String(text).match(/(\d[\d,]*)\s+credits?\b/i); return m ? +m[1].replace(/,/g, '') : null; };
 // The cost request in the agent's newest reply, if any: {credits, text}.
 window.__permission = () => {
   const p = __lastBubble()?.querySelector('flow-permission-message'); if (!p) return null;
-  const m = p.innerText.match(/(\d+)\s+credits?/i);
-  return { credits: m ? +m[1] : null, text: p.innerText.split('\n')[0].slice(0, 160) };
+  return { credits: __credits(p.innerText), text: p.innerText.split('\n')[0].slice(0, 160) };
 };
 // Approve the newest cost request only if it states a cost and it is ≤ maxCredits (credits left in the job's budget).
 window.__approve = (maxCredits) => {
   const p = __lastBubble()?.querySelector('flow-permission-message'); if (!p) return 'NO REQUEST in the newest reply';
-  const m = p.innerText.match(/(\d+)\s+credits?/i); if (!m) return 'NO COST SHOWN - do not approve';
-  if (+m[1] > maxCredits) return 'OVER LIMIT: ' + m[1] + ' credits > ' + maxCredits + ' left';
+  const cost = __credits(p.innerText); if (cost === null || Number.isNaN(cost)) return 'NO COST SHOWN - do not approve';
+  if (cost > maxCredits) return 'OVER LIMIT: ' + cost + ' credits > ' + maxCredits + ' left';
   const row = [...p.querySelectorAll('[role=radio]')].find((r) => r.querySelector('.option-label')?.innerText.trim() === 'Approve');
   if (!row) return 'NO APPROVE OPTION';
-  row.click(); return 'APPROVED ' + m[1] + ' credits';
+  row.click(); return 'APPROVED ' + cost + ' credits';
 };
 // Reject the newest cost request (e.g. over the limit, or the playback didn't match).
 window.__reject = () => {
@@ -74,7 +75,7 @@ window.__progress = () => [...document.querySelectorAll('flow-pending-tile')].fi
 window.__errors = () => [...document.querySelectorAll('*')].filter((e) => e.children.length === 0 && /failed|not enough credits|unusual activity|try again later|something went wrong/i.test(e.textContent) && e.textContent.length < 200 && __visible(e)).map((e) => e.textContent.trim()).slice(0, 3);
 
 // Titles of the video tiles on the grid, newest first (open "Videos" in the left list first).
-const __tileTitle = (t) => [...t.querySelectorAll('[aria-label]')].map((a) => a.getAttribute('aria-label')).find((l) => !__NOT_TITLES.includes(l)) || '';
+window.__tileTitle = (t) => [...t.querySelectorAll('[aria-label]')].map((a) => a.getAttribute('aria-label')).find((l) => !__NOT_TITLES.includes(l)) || '';
 window.__videos = () => [...document.querySelectorAll('flow-video-tile')].filter(__visible).map(__tileTitle);
 // Download one clip by its title at 720p (original size). Then: rv.py take <slug> "<title>" clipN.mp4
 window.__download = async (title) => {

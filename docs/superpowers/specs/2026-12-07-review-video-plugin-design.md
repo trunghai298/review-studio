@@ -2,6 +2,16 @@
 
 Date: 2026-12-07 · Status: approved by Hai
 
+> **Changed after approval (Hai, 2026-12-07), these override the text below:**
+> - **Credits.** A Veo 3.1 - Lite 8 s clip costs 10 credits on the build account, and Flow has no [Lower Priority]
+>   option. The 0-credit budget became a **per-job credit limit**: setting `max_credits_per_job` (default 80, my call).
+>   Claude keeps a running total, approves a cost request only if it fits what's left, and writes Flow credits used
+>   on the row, Blocked rows included. A retry or a redo counts from that value.
+> - **Flow.** Flow now makes pictures and clips through its agent panel. The skill chats with the agent, checks its
+>   playback of the prompt, frames, model and cost, then approves the cost card itself, never "Always approve".
+>   Uploads go through an added file input plus a drop on the grid; pictures are attached to a message from the asset
+>   picker; downloads are found by the clip's title. See `plugins/review-video/skills/make-job/flow.md`.
+
 ## Intent and why
 
 Muse is dropped. From now on **Claude Code alone** makes a review video for a row on the team's Review Jobs board: it

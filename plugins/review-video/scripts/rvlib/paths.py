@@ -29,6 +29,9 @@ def job_dir(s: str, create: bool = False) -> Path:
     if create:
         for sub in ('assets/lock', 'out'):
             (job / sub).mkdir(parents=True, exist_ok=True)
+        started = job / '.started'  # its time is when the job began: `take --newest` ignores older downloads
+        if not started.exists():
+            started.touch()
     return job
 
 
