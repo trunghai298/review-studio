@@ -5,9 +5,8 @@ models/
 .venv/
 *.lock
 .DS_Store
-# job working folders stay local; the sample job is kept so a fresh install can test a render
-public/jobs/*
-!public/jobs/sample-justdun-z12/
+# old Remotion-era job folders may still sit on staff computers; keep them out of git
+public/jobs/
 __pycache__/
 *.pyc
 .venv
