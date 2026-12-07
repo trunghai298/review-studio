@@ -7,6 +7,12 @@ talking clips in Flow, captions, music and labels in Remotion) and puts a review
 Staff guide (Vietnamese, step by step): **[HUONG-DAN.md](HUONG-DAN.md)**, also as a page that opens offline in any
 browser, Windows first, with unzipping steps: **[HUONG-DAN.html](HUONG-DAN.html)**. Keep the two in step when either changes.
 
+**Now: the `review-video` Claude Code plugin.** Jobs are made by Claude alone with Google Flow (Veo 3.1 - Lite), English
+talking presenter by default, `pov` and `unboxing` as Style options, no Muse. Install it with
+`/plugin marketplace add trunghai298/review-studio` and `/plugin install review-video@review-studio`; guide:
+**[plugins/review-video/README.md](plugins/review-video/README.md)**. The older project skill, Remotion template and
+`MUSE-PLAYBOOK.md` below stay until a clean-up PR.
+
 ## How it works
 
 ```
