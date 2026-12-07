@@ -9,6 +9,7 @@
   python3 rv.py take <slug> "<text in file name>" <name>           move the newest download with that text in
   python3 rv.py sheet <slug>                 out/clips.jpg: row N = clipN, a whole frame every 0.5 s
   python3 rv.py frames <slug> <clipN.mp4> <seconds>...             full-size frames into out/
+  python3 rv.py speech <slug> all            each clip's spoken line vs plan.json (exit 1 if any fail)
 On Windows use `python` instead of `python3`.
 """
 import argparse
@@ -17,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rvlib import config, doctor, media, paths  # noqa: E402
+from rvlib import config, doctor, media, paths, speech  # noqa: E402
 
 DOWNLOADS = Path.home() / 'Downloads'
 
@@ -80,6 +81,17 @@ def cmd_frames(a):
     return 0
 
 
+def cmd_speech(a):
+    bad = 0
+    for r in speech.check_all(a.slug):
+        if r['ok']:
+            print(f"clip{r['clip']} OK {r['score']:.2f} speech {r['start']:.2f}-{r['end']:.2f} s")
+        else:
+            bad += 1
+            print(f"clip{r['clip']} FAIL {r['score']:.2f} heard: \"{r['heard']}\"")
+    return 1 if bad else 0
+
+
 def parser():
     p = argparse.ArgumentParser(prog='rv.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -109,6 +121,8 @@ def parser():
     fr = sub.add_parser('frames')
     fr.add_argument('slug'); fr.add_argument('clip'); fr.add_argument('times', nargs='+', type=float)
     fr.set_defaults(fn=cmd_frames)
+    sp = sub.add_parser('speech')
+    sp.add_argument('slug'); sp.add_argument('which', choices=['all']); sp.set_defaults(fn=cmd_speech)
     return p
 
 
