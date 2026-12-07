@@ -33,6 +33,12 @@ class TakeTest(unittest.TestCase):
             self.assertTrue((t.downloads / 'done.mp4').exists())
             self.assertFalse(paths.job_dir('job-a').exists() and any(paths.job_dir('job-a').glob('clip*.mp4')))
 
+    def test_take_match_title_with_spaces(self):
+        with TempWork() as t:
+            _touch(t.downloads / 'Woman_holding_water_bottle_95ab103d.mp4', time.time())
+            out = media.take_match('job-a', 'Woman holding water bottle', 'clip1.mp4', t.downloads)
+            self.assertTrue(out.is_file())
+
     def test_take_rejects_other_types(self):
         with TempWork() as t:
             _touch(t.downloads / 'a.exe', time.time())
@@ -144,6 +150,15 @@ class VideoTest(unittest.TestCase):
             self.assertEqual(f, job / 'out' / 'clip1-1.0.jpg')
             info = media.probe(f)
             self.assertEqual((info['width'], info['height']), (720, 1280))
+
+    def test_frames_at_the_very_end(self):
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            make_clip(job / 'clip1.mp4', 2)
+            [f] = media.frames('job-a', 'clip1.mp4', [1.99])
+            self.assertTrue(f.is_file())
+            with self.assertRaises(SystemExit):
+                media.frames('job-a', 'clip1.mp4', [5.0])
 
     def test_crop_size(self):
         with TempWork():

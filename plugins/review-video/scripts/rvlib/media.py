@@ -149,7 +149,8 @@ def take_newest(slug: str, names: list, downloads: Path) -> list:
 
 def take_match(slug: str, text: str, name: str, downloads: Path) -> Path:
     dest = _dest(slug, name)
-    hits = [p for p in _finished(downloads, set(MEDIA)) if text in p.name]
+    key = text.replace(' ', '_')  # Flow names downloads after the title, spaces as underscores
+    hits = [p for p in _finished(downloads, set(MEDIA)) if text in p.name or key in p.name]
     if not hits:
         sys.exit(f'no finished picture, video or mp3 in Downloads has {text!r} in its name')
     shutil.move(str(hits[-1]), dest)
@@ -159,10 +160,15 @@ def take_match(slug: str, text: str, name: str, downloads: Path) -> Path:
 def frames(slug: str, clip: str, times: list) -> list:
     job = job_dir(slug, create=True)
     src = inside(job / clip, job)
+    dur = probe(src)['duration']
     outs = []
     for t in times:
-        o = job / 'out' / f'{src.stem}-{float(t):.1f}.jpg'
-        _ffmpeg('-ss', f'{float(t):.3f}', '-i', src, '-frames:v', '1', '-q:v', '2', o)
+        t = float(t)
+        if not 0 <= t <= dur + 0.05:
+            sys.exit(f'{t} s is outside {src.name} (0-{dur:.2f} s)')
+        o = job / 'out' / f'{src.stem}-{t:.1f}.jpg'
+        seek = min(t, max(dur - 0.1, 0))  # the last frame starts a little before the end
+        _ffmpeg('-ss', f'{seek:.3f}', '-i', src, '-frames:v', '1', '-q:v', '2', o)
         outs.append(o)
     return outs
 
