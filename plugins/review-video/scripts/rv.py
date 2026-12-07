@@ -10,6 +10,8 @@
   python3 rv.py sheet <slug>                 out/clips.jpg: row N = clipN, a whole frame every 0.5 s
   python3 rv.py frames <slug> <clipN.mp4> <seconds>...             full-size frames into out/
   python3 rv.py speech <slug> all            each clip's spoken line vs plan.json (exit 1 if any fail)
+  python3 rv.py join <slug>                  cut.json -> out/<slug>-review.mp4 and out/<slug>-drive.mp4 (<= 7 MB)
+  python3 rv.py ref <slug> <file>            Google Drive connector file reference for a job file (e.g. out/x.mp4)
 On Windows use `python` instead of `python3`.
 """
 import argparse
@@ -18,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rvlib import config, doctor, media, paths, speech  # noqa: E402
+from rvlib import config, doctor, join, media, paths, speech  # noqa: E402
 
 DOWNLOADS = Path.home() / 'Downloads'
 
@@ -92,6 +94,20 @@ def cmd_speech(a):
     return 1 if bad else 0
 
 
+def cmd_join(a):
+    review, drive = join.join(a.slug)
+    print(review)
+    print(drive, f'({drive.stat().st_size / 1e6:.1f} MB)')
+    print('length:', join.length_note(a.slug, review))
+    return 0
+
+
+def cmd_ref(a):
+    ref = join.file_ref(a.slug, a.file)
+    print(ref, f'({Path(ref.split(":", 2)[2]).stat().st_size / 1e6:.1f} MB)')
+    return 0
+
+
 def parser():
     p = argparse.ArgumentParser(prog='rv.py', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -123,6 +139,10 @@ def parser():
     fr.set_defaults(fn=cmd_frames)
     sp = sub.add_parser('speech')
     sp.add_argument('slug'); sp.add_argument('which', choices=['all']); sp.set_defaults(fn=cmd_speech)
+    jn = sub.add_parser('join')
+    jn.add_argument('slug'); jn.set_defaults(fn=cmd_join)
+    rf = sub.add_parser('ref')
+    rf.add_argument('slug'); rf.add_argument('file'); rf.set_defaults(fn=cmd_ref)
     return p
 
 
