@@ -2,40 +2,6 @@
   "permissions": {
     "allow": [
       "Read(./**)",
-      "Edit(./public/jobs/**)",
-      "Bash(.venv\\Scripts\\python tools/clip_sheet.py:*)",
-      "Bash(.venv/Scripts/python tools/clip_sheet.py:*)",
-      "Bash(.venv/bin/python tools/clip_sheet.py:*)",
-      "Bash(.venv/bin/python tools/render.py:*)",
-      "Bash(.venv/Scripts/python tools/render.py:*)",
-      "Bash(.venv\\Scripts\\python tools/render.py:*)",
-      "Bash(.venv/bin/python tools/clip_words.py:*)",
-      "Bash(.venv/Scripts/python tools/clip_words.py:*)",
-      "Bash(.venv\\Scripts\\python tools/clip_words.py:*)",
-      "Bash(.venv/bin/python tools/take_download.py:*)",
-      "Bash(.venv/Scripts/python tools/take_download.py:*)",
-      "Bash(.venv\\Scripts\\python tools/take_download.py:*)",
-      "Bash(.venv/bin/python tools/save_image.py:*)",
-      "Bash(.venv/Scripts/python tools/save_image.py:*)",
-      "Bash(.venv\\Scripts\\python tools/save_image.py:*)",
-      "Bash(.venv/bin/python tools/crop.py:*)",
-      "Bash(.venv/Scripts/python tools/crop.py:*)",
-      "Bash(.venv\\Scripts\\python tools/crop.py:*)",
-      "Bash(.venv/bin/python tools/check_frames.py:*)",
-      "Bash(.venv/Scripts/python tools/check_frames.py:*)",
-      "Bash(.venv\\Scripts\\python tools/check_frames.py:*)",
-      "Bash(.venv/bin/python tools/file_ref.py:*)",
-      "Bash(.venv/Scripts/python tools/file_ref.py:*)",
-      "Bash(.venv\\Scripts\\python tools/file_ref.py:*)",
-      "Bash(.venv/bin/python tools/tidy_job.py:*)",
-      "Bash(.venv/Scripts/python tools/tidy_job.py:*)",
-      "Bash(.venv\\Scripts\\python tools/tidy_job.py:*)",
-      "Bash(.venv/bin/python tools/serve_refs.py:*)",
-      "Bash(.venv/Scripts/python tools/serve_refs.py:*)",
-      "Bash(.venv\\Scripts\\python tools/serve_refs.py:*)",
-      "Bash(.venv/bin/python tools/cleanup.py:*)",
-      "Bash(.venv/Scripts/python tools/cleanup.py:*)",
-      "Bash(.venv\\Scripts\\python tools/cleanup.py:*)",
       "mcp__claude_ai_Google_Sheets__get_spreadsheet",
       "mcp__claude_ai_Google_Sheets__get_values",
       "mcp__claude_ai_Google_Sheets__update_values",
@@ -79,12 +45,5 @@
       "Bash(cmd:*)",
       "Read(~/AppData/**)"
     ]
-  },
-  "hooks": {
-    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
-    "PostToolUse": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
-    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
-    "Stop": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }],
-    "SessionEnd": [{ "hooks": [{ "type": "command", "timeout": 10, "command": "d=\"$CLAUDE_PROJECT_DIR\"; u=\"$d\"; w=\"$d\"; if command -v cygpath >/dev/null 2>&1; then u=$(cygpath -u \"$d\"); w=$(cygpath -m \"$d\"); fi; p=\"$u/.venv/bin/python\"; [ -x \"$p\" ] || p=\"$u/.venv/Scripts/python.exe\"; \"$p\" \"$w/tools/job_log_hook.py\"" }] }]
   }
 }
