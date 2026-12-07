@@ -89,6 +89,12 @@ cuts. The Presenter column is only used for `review`.
      logo close-up, every moving or detachable part (lid open and closed, straw, handle, button, zip, strap), and one
      photo with a hand or in use if the listing has one without a face, for scale. Upload them to the Job folder's
      `assets/lock/` named `01-front.jpg`, `02-back.jpg`, … .
+   - **Clean refs only**: fetch each photo at the largest size the page has (on a Shopify site, the image file itself
+     at full size, not the page's thumbnail). Keep only what shows the product alone: no text, badges ("NEW", "BEST
+     SELLER"), arrows, callouts, icons, props, people, packaging or other products / colours beside it. Crop each
+     photo tight to the product with a small margin; a photo whose extras can't be cropped away is left out. Never
+     edit, redraw or "clean up" a photo with an image model: crop only, so every detail is the real product's. Flow
+     copies whatever is in a reference into the product.
    - **Lock card** (`assets/lock/lock-card.txt`, and in Notes), from the listing text and photos:
      - size: height / width / capacity, and how big it is in an adult's hand (e.g. "40oz ≈ 1.2 L, ~27 cm tall: held
        with the whole hand or by the handle, not with fingertips");
@@ -146,9 +152,11 @@ cuts. The Presenter column is only used for `review`.
    after two fixes → stop (Blocked). All pass → post a plan summary in the chat for the record (lock photos and lock
    card, the 4 lines with their actions, the 4 pictures, a screenshot of the model and "0 credits", what you fixed),
    with no buttons, and go straight on to step 5 without waiting.
-5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, Ingredients (that scene's picture + the 3 lock
-   photos that show what the scene shows, e.g. the lid photos for an opening scene), 9:16, 8 s, x1, 720p. Check
-   "0 credits" before each Generate. Prompt for `pov`:
+5. **Clips.** In Flow: Video, **Veo 3.1 - Lite [Lower Priority]**, **Frames** (start frame = that scene's approved
+   picture, so the first frame is exactly the checked picture and the product isn't redrawn from scratch), 9:16, 8 s,
+   x1, 720p. Only if Flow doesn't offer Frames for this model: Ingredients (that scene's picture + the 3 lock photos
+   that show what the scene shows, e.g. the lid photos for an opening scene), and say so in Notes. Check "0 credits"
+   before each Generate. Prompt for `pov`:
 
    `Close-up POV product shot, hands only, no face. A woman's hands with a neat natural manicure and a cream knit
    sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the reference photos:
@@ -178,6 +186,8 @@ cuts. The Presenter column is only used for `review`.
      hands and sleeve, the background stays dark or cool;
    - product: same shape, size in the hand, colours and logo all the way through; no added or missing parts; no
      melting, bending or flicker; no glowing line, light strip, colour line or gap where the lid meets the body;
+     **nothing added**: no extra text, letters, stickers, labels, buttons, seams, holes, ridges, lines, reflections of
+     other objects or parts anywhere on the product that the lock photos don't show;
    - interaction: five fingers, a real grip, hands touch the product where they should (no floating, no fingers
      through it), the moving part moves the real way and ends in the real position, the product doesn't jump between
      hands; `pov`: no hand on a lid, button, handle or other mechanism, and those parts stay closed and still;
@@ -186,6 +196,11 @@ cuts. The Presenter column is only used for `review`.
    still wrong → use a simpler action for that scene (e.g. turning it slowly instead of opening it; for `pov`, the
    product alone on the table with a slow push-in, never a hand on a mechanism) once more, then stop (see above).
 6. **Join.** Download the 4 clips (720p original) and join them in order into one MP4, no added text.
+   **Clean cut**: step through each clip second by second against the lock photos and keep only its clean stretch
+   (usually 2-5 s; Veo drifts most late in a clip and during movement). Never keep a second where a detail is added,
+   missing or changed, even a small one. If the clean parts add up to less than the length below, make one or two
+   extra shots (another slow turn or a hero angle, same look and rules) instead of keeping a flawed second. `review`:
+   never cut inside a spoken line; a flawed second during speech → regenerate that clip (step 5).
    - `pov`: 20-30 s, cut on movement, hero shot last, and **remove all sound** (a silent MP4): we add the music
      ourselves when posting, so it can't be flagged for copyright.
    - `review`: cut the silent start and the end of each clip so speech flows (25-30 s in all), keep the voices, no
