@@ -110,6 +110,14 @@ class SafetyTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 media.save_photo('job-a', 'https://shop.example.com/x.jpg', 'p1.jpg', page_host='shop.example.com')
 
+    def test_subdomain_of_page_host_is_dns_checked(self):
+        def fake(host, *a, **k):
+            return [(2, 1, 6, '', ('127.0.0.1' if host.startswith('internal.') else '23.227.38.65', 443))]
+        with TempWork(), mock.patch('socket.getaddrinfo', side_effect=fake):
+            with self.assertRaises(SystemExit):
+                media.save_photo('job-a', 'https://internal.shop.example.com/x.jpg', 'p1.jpg',
+                                 page_host='shop.example.com')
+
     def test_ffmpeg_and_ffprobe_read_local_files_only(self):
         seen = []
         with mock.patch.object(media, '_run', side_effect=lambda cmd: seen.append(cmd) or '{"streams": [], "format": {}}'):

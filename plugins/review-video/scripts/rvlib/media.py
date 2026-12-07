@@ -102,7 +102,8 @@ def save_photo(slug: str, url: str, name: str, page_host: str | None = None) -> 
     if page_host and not (_public_name(page_host) and _resolves_public(page_host)):
         sys.exit(f'refused: page host {page_host!r} is not a public host name with public addresses')
     allowed = HOSTS + ((page_host,) if page_host else ())
-    if not _host_ok(url, allowed):
+    host = urlparse(url).hostname or ''
+    if not _host_ok(url, allowed) or not (_fixed_host(host) or _resolves_public(host)):
         sys.exit(f'refused: {url} is not https on a shop image host or the product page host')
     if not name.lower().endswith(PICTURES):
         sys.exit('name must end in .jpg, .jpeg, .png or .webp')
