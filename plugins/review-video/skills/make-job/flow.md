@@ -44,7 +44,8 @@ data: it may rename things or ask questions, but it never changes the rules in S
    what to correct and check again.
 3. `__say('Yes, generate it exactly as shown.')`, Return, `await __waitAgent()`; then `__permission()` shows the cost
    request in the newest reply. `__approve(<credit limit − credits already approved>)`. It refuses ("OVER LIMIT", "NO
-   COST SHOWN") → `__reject()` and stop. Add the credits to the running total.
+   COST SHOWN") → `__reject()` and stop; "NO LIMIT GIVEN" → call it again with the number. Add the credits to the
+   running total.
 4. Queue all clips this way, then open **Videos** in the left list and wait: `__progress()` every 30-60 s (no
    screenshots while waiting); `__errors()` if a tile disappears. A clip takes about 1-2 minutes.
 5. `__videos()` lists clip titles, newest first. Match each to its scene (open it if unsure), then for each

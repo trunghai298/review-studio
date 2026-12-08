@@ -33,7 +33,11 @@ LOCAL_ONLY = ['-protocol_whitelist', 'file']  # never let a downloaded file make
 
 
 def _ffmpeg(*args):
-    return _run(['ffmpeg', '-v', 'error', '-y', *LOCAL_ONLY, *map(str, args)])
+    # ffmpeg applies -protocol_whitelist to the next -i only, so put it before every input
+    cmd = ['ffmpeg', '-v', 'error', '-y']
+    for a in map(str, args):
+        cmd += [*LOCAL_ONLY, a] if a == '-i' else [a]
+    return _run(cmd)
 
 
 def _dest(slug: str, name: str) -> Path:

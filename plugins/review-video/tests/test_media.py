@@ -146,6 +146,17 @@ class SafetyTest(unittest.TestCase):
             self.assertIn('-protocol_whitelist', cmd)
             self.assertEqual(cmd[cmd.index('-protocol_whitelist') + 1], 'file')
 
+    def test_every_ffmpeg_input_is_local_only(self):
+        # ffmpeg applies -protocol_whitelist to the next -i only, so each input needs its own
+        seen = []
+        with mock.patch.object(media, '_run', side_effect=lambda cmd: seen.append(cmd) or ''):
+            media._ffmpeg('-i', 'a.mp4', '-i', 'b.mp4', '-i', 'c.mp4', '-filter_complex', 'x', 'out.mp4')
+        cmd = seen[0]
+        inputs = [i for i, a in enumerate(cmd) if a == '-i']
+        self.assertEqual(len(inputs), 3)
+        for i in inputs:
+            self.assertEqual(cmd[i - 2:i], ['-protocol_whitelist', 'file'])
+
 
 class VideoTest(unittest.TestCase):
     def test_probe_audio_flag(self):

@@ -52,6 +52,7 @@ window.__permission = () => {
 };
 // Approve the newest cost request only if it states a cost and it is ≤ maxCredits (credits left in the job's budget).
 window.__approve = (maxCredits) => {
+  if (typeof maxCredits !== 'number' || !Number.isFinite(maxCredits)) return 'NO LIMIT GIVEN - do not approve';
   const p = __lastBubble()?.querySelector('flow-permission-message'); if (!p) return 'NO REQUEST in the newest reply';
   const cost = __credits(p.innerText); if (cost === null || Number.isNaN(cost)) return 'NO COST SHOWN - do not approve';
   if (cost > maxCredits) return 'OVER LIMIT: ' + cost + ' credits > ' + maxCredits + ' left';

@@ -125,7 +125,8 @@ used · Style. Style: empty or `review` = presenter talks (default); `pov`; `unb
 
 ## Changes requested
 The row has the reviewer's note in Notes. Work files: the local job folder, or on another computer download them from
-Drive `assets/work/` into `~/ReviewVideo/jobs/<slug>/` (`rv.py take` after a Chrome download, or the Drive connector).
+Drive `assets/work/` into `~/ReviewVideo/jobs/<slug>/`: the clips with a Chrome download then `rv.py take`, and
+`plan.json` / `cut.json` by reading them with the Drive connector and writing them with Write (`rv.py take` refuses JSON).
 Redo only what the note asks (a line → that clip; a look → that picture + its clip; the cut → `cut.json` + join), with
 the same checks, and the credit limit counts from the row's Flow credits used. Upload the new video next to the old one
 as `<slug>-review-v2.mp4` (v3, …), add the new Generates to `prompts.txt` under a "v2" heading, update Final video and
