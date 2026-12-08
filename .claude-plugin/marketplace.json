@@ -1,0 +1,14 @@
+{
+  "name": "review-studio",
+  "owner": {
+    "name": "Hai"
+  },
+  "description": "Review Studio: make TikTok review videos from the Review Jobs board with Claude and Google Flow",
+  "plugins": [
+    {
+      "name": "review-video",
+      "source": "./plugins/review-video",
+      "description": "Make a board job's TikTok review video with Google Flow (Veo 3.1 - Lite) and deliver it to Drive"
+    }
+  ]
+}
