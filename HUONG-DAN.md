@@ -1,169 +1,208 @@
-# Hướng dẫn Review Studio (cho nhân viên)
+# Hướng dẫn làm video review với Claude (cho nhân viên)
 
-Review Studio tự làm video review sản phẩm 30 giây cho TikTok. Bạn chỉ cần điền công việc lên **bảng Google Sheet**,
-máy tính sẽ tự làm phần còn lại: tạo người dẫn AI, quay, ghép phụ đề, nhạc, rồi để video lên Google Drive cho bạn xem.
+Claude tự làm video TikTok 9:16 cho một job trên **bảng Review Jobs** (Google Sheet). Claude:
 
-> Không cần biết lập trình. Mọi việc là **nhấp đúp** vào các file có số 1, 2, 3... trong thư mục này.
-> **Máy Mac** dùng các file đuôi `.command`. **Máy Windows** dùng các file đuôi `.bat` cùng số (ví dụ `1-Cai-dat.bat`).
-> (Nếu Windows không hiện đuôi file: các file `.bat` có biểu tượng bánh răng.)
+- đọc trang sản phẩm;
+- tạo hình và clip trong **Google Flow** (mẫu Veo 3.1 - Lite);
+- ghép video;
+- để video, chú thích TikTok và nhật ký câu lệnh vào thư mục Drive của job;
+- ghi trên bảng là **Ready for review**.
+
+Bạn chỉ cần điền job lên bảng, gõ một câu cho Claude, rồi xem video.
+
+Kiểu video (cột **Style** trên bảng):
+- để trống hoặc `review`: một người dẫn AI (người không có thật) nói 4 câu tiếng Anh, 22-30 giây;
+- `pov`: chỉ có tay cầm sản phẩm, không nói, 20-30 giây;
+- `unboxing`: mở hộp, cắt nhanh, không nói, 14-20 giây.
+
+> Video và chú thích luôn bằng **tiếng Anh**. Ghi chú (Notes) trên bảng có thể viết tiếng Việt.
 
 ---
 
-## PHẦN A. CÀI ĐẶT (làm 1 lần, khoảng 1 giờ)
+## PHẦN A. CÀI ĐẶT (làm 1 lần trên mỗi máy, khoảng 45 phút)
 
 ### Trước khi bắt đầu, cần có
-- Một máy **Mac** hoặc **Windows 10/11**, còn trống ít nhất **15 GB**.
-- **Tài khoản Claude của riêng bạn**, có gói trả phí (khuyên dùng gói **Max**). Mỗi người một tài khoản, không dùng
-  chung tài khoản cá nhân.
-- **Tài khoản Google của bạn** có gói **Google AI Ultra**, để có tín dụng Flow làm video (mỗi video khoảng 100 tín
-  dụng). Dùng **cùng một tài khoản Google** cho Chrome, Flow, Google Drive và bảng công việc.
-- Thư mục **review-studio** này, đặt trong thư mục **Tài liệu (Documents)**.
+- Một máy **Mac** hoặc **Windows 10/11**, còn trống ít nhất **5 GB**.
+- **Tài khoản Claude của riêng bạn**, có gói trả phí (khuyên dùng **Max**). Không dùng chung tài khoản cá nhân.
+- **Tài khoản Google công việc** có gói **Google AI Ultra** (hoặc được chia sẻ gói qua nhóm gia đình Google One), để
+  có tín dụng Flow. Dùng **cùng một tài khoản Google** cho Chrome, Flow, Google Drive và bảng công việc.
+- **Mã bảng** và **mã thư mục Drive "Review Jobs"** (xem Bước 5), và quyền **Người chỉnh sửa (Editor)** trên cả hai.
 
-### Bước 1. Chạy cài đặt tự động
-1. Mở thư mục **review-studio**.
-2. **Máy Mac:** **nhấp chuột phải** vào `1-Cai-dat.command` → chọn **Mở (Open)** → bấm **Mở** lần nữa.
-   (Lần đầu máy Mac hỏi "có chắc muốn mở không" vì file không đến từ App Store. Đây là bình thường.)
-   **Máy Windows:** nhấp đúp `1-Cai-dat.bat`. Nếu hiện "Windows đã bảo vệ máy tính của bạn": bấm **Thông tin thêm**
-   (More info) → **Vẫn chạy** (Run anyway). Khi Windows hỏi "Bạn có muốn cho phép ứng dụng này thay đổi thiết bị?":
-   bấm **Có** (Yes). Câu hỏi này có thể hiện vài lần, mỗi lần cài một công cụ.
-3. Một cửa sổ chữ hiện ra và tự chạy. Trên Mac, nếu nó hỏi **Password**: gõ mật khẩu máy Mac rồi Enter.
-   Khi gõ, chữ **không hiện ra**. Vẫn bình thường, cứ gõ xong rồi Enter.
-4. Khi nó hỏi **tên của bạn**: gõ tên (ví dụ `Lan`) rồi Enter.
-5. Chờ đến khi thấy chữ **XONG**. Lần đầu mất 10-20 phút (tải khoảng 2 GB).
+### Mở cửa sổ lệnh
+Nhiều bước dưới đây cần gõ lệnh:
+- **Máy Mac:** mở ứng dụng **Terminal** (nhấn ⌘ + Space, gõ `Terminal`, Enter).
+- **Máy Windows:** bấm **Start**, gõ `PowerShell`, mở **Windows PowerShell**.
 
-### Bước 2. Đăng nhập Claude (ngay trong cửa sổ cài đặt)
-Khi cài xong, cửa sổ ghi **ĐĂNG NHẬP CLAUDE**. Bấm phím bất kỳ, rồi:
-1. Chọn đăng nhập bằng **tài khoản Claude** (Claude account with subscription).
-2. Trình duyệt mở ra: đăng nhập, bấm **Authorize / Cho phép**, quay lại cửa sổ.
-3. Khi được hỏi **có tin tưởng thư mục này không** (trust this folder): chọn **Yes**. (Bắt buộc, nếu không máy sẽ
-   không tự chạy được.)
-4. Khi thấy ô gõ chữ của Claude: gõ `/exit` rồi Enter.
+Dán lệnh vào rồi nhấn Enter. Khi máy hỏi **Password**, gõ mật khẩu máy rồi Enter. Lúc gõ, chữ **không hiện ra**; đó
+là bình thường.
+
+### Bước 1. Cài các công cụ
+**Máy Mac:**
+1. Cài **Homebrew** (trình cài phần mềm), nếu máy chưa có: dán lệnh trên trang **brew.sh** vào Terminal, rồi làm
+   theo hướng dẫn cuối cùng mà nó in ra (2 dòng bắt đầu bằng `echo` và `eval`).
+2. Dán lệnh:
+   ```
+   brew install ffmpeg whisper-cpp python@3.12
+   ```
+3. Cài Claude Code:
+   ```
+   curl -fsSL https://claude.ai/install.sh | bash
+   ```
+
+**Máy Windows:**
+1. Dán lần lượt từng lệnh, chờ xong lệnh này rồi mới dán lệnh tiếp theo. Nếu Windows hỏi "cho phép ứng dụng thay đổi
+   thiết bị?", bấm **Có (Yes)**.
+   ```
+   winget install Git.Git
+   winget install Python.Python.3.12
+   winget install Gyan.FFmpeg
+   ```
+2. Tải **whisper** (công cụ nghe lời nói):
+   1. Vào **github.com/ggml-org/whisper.cpp/releases**, mục **Assets** của bản mới nhất, tải `whisper-bin-x64.zip`.
+   2. Giải nén vào `C:\whisper`.
+   3. Tìm thư mục bên trong có file `whisper-cli.exe` và thêm thư mục đó vào **Path**:
+      1. Bấm **Start**, gõ `biến môi trường` (hoặc `environment variables`).
+      2. Mở **Chỉnh sửa biến môi trường cho tài khoản của bạn**.
+      3. Chọn dòng **Path** → **Chỉnh sửa** → **Mới** → dán đường dẫn thư mục → **OK**.
+3. Cài Claude Code:
+   ```
+   irm https://claude.ai/install.ps1 | iex
+   ```
+
+Cài xong, **đóng cửa sổ lệnh và mở lại** để máy nhận các công cụ mới.
+
+### Bước 2. Đăng nhập Claude
+1. Dán lệnh tạo thư mục làm việc (chỉ làm 1 lần), rồi vào thư mục đó:
+   - Mac: `mkdir -p ~/ReviewVideo && cd ~/ReviewVideo`
+   - Windows: `mkdir $HOME\ReviewVideo -Force; cd $HOME\ReviewVideo`
+2. Gõ `claude` rồi Enter.
+3. Chọn đăng nhập bằng **tài khoản Claude** (Claude account with subscription). Trình duyệt mở ra: đăng nhập, bấm
+   **Authorize / Cho phép**, rồi quay lại cửa sổ lệnh.
+4. Khi Claude hỏi **có tin tưởng thư mục này không** (trust this folder), chọn **Yes**.
 
 ### Bước 3. Cài tiện ích Claude trong Chrome
-1. Mở **Google Chrome**, đăng nhập Chrome bằng **tài khoản Google của bạn** (tài khoản có gói Google AI Ultra).
+1. Mở **Google Chrome** và đăng nhập Chrome bằng **tài khoản Google công việc**. Đừng dùng hồ sơ Chrome có ngân hàng
+   hay email cá nhân: Claude làm được mọi việc bạn làm được trong hồ sơ Chrome đó.
 2. Vào **claude.ai/chrome**, bấm **Add to Chrome / Thêm vào Chrome**.
-3. Bấm biểu tượng mảnh ghép 🧩 góc trên phải → ghim **Claude**. Bấm vào nó và đăng nhập cùng tài khoản Claude ở Bước 2.
+3. Bấm biểu tượng mảnh ghép 🧩 ở góc trên phải và ghim **Claude**. Bấm vào nó và đăng nhập cùng tài khoản Claude ở
+   Bước 2.
 
-### Bước 4. Kết nối Google Drive và Google Sheets cho Claude
-1. Trong Chrome vào **claude.ai** → bấm tên bạn (góc dưới trái) → **Settings / Cài đặt** → **Connectors**.
-2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google của bạn** → **Allow / Cho phép**.
-3. Làm tương tự với **Google Sheets**.
-4. **Chỉ kết nối hai cái này.** Đừng bật thêm connector khác (Gmail, Canva, Notion...) và đừng cài thêm plugin hay
-   skill cho Claude: mỗi thứ thêm vào làm mỗi video tốn thêm lượt dùng Claude.
+### Bước 4. Kết nối Google Drive, Google Sheets, Flow và trang bán hàng
+1. **Kết nối Drive và Sheets:**
+   1. Trong Chrome vào **claude.ai**, bấm tên bạn (góc dưới trái) → **Settings / Cài đặt** → **Connectors**.
+   2. Tìm **Google Drive** → **Connect** → chọn **tài khoản Google công việc** → **Allow / Cho phép**.
+   3. Làm tương tự với **Google Sheets**.
 
-### Bước 5. Mở Google Flow và tạo bảng Review Jobs của bạn
-1. Trong Chrome vào **flow.google.com**, đăng nhập tài khoản Google của bạn, đồng ý điều khoản nếu được hỏi.
-2. Vào **flowmusic.app**, đăng nhập cùng tài khoản.
-3. Vào **shopee.vn** (và các trang bán hàng khác bạn dùng) trong **cùng Chrome này**, đăng nhập. Nếu không, Shopee
-   chặn Claude xem trang sản phẩm (hiện trang "Login Required").
-4. Cho phép Chrome **tự động tải nhiều tệp** từ các trang Claude dùng (nếu không, Chrome chặn từ tệp thứ hai):
-   Chrome → **⋮** → **Cài đặt** → **Quyền riêng tư và bảo mật** → **Cài đặt trang web** → **Quyền bổ sung** →
-   **Tự động tải xuống** → ở mục "Được phép tự động tải nhiều tệp xuống" bấm **Thêm**, lần lượt thêm:
-   `flow.google.com`, `flowmusic.app`, `shopee.vn`.
-5. Tạo bảng công việc và thư mục Drive của bạn: xem mục **5b** ngay dưới.
+   **Chỉ kết nối hai cái này.** Mỗi connector thêm vào làm mỗi video tốn thêm lượt dùng Claude.
+2. Vào **flow.google.com**, đăng nhập tài khoản Google công việc, và đồng ý điều khoản nếu được hỏi.
+3. Vào **shopee.vn** (và các trang bán hàng khác bạn dùng) trong **cùng Chrome này** và đăng nhập. Nếu không, trang
+   có thể chặn Claude xem sản phẩm.
+4. Cho phép Chrome **tự động tải nhiều tệp** từ Flow. Nếu không, Chrome chặn clip thứ hai trở đi.
+   1. Chrome → **⋮** → **Cài đặt** → **Quyền riêng tư và bảo mật** → **Cài đặt trang web** → **Quyền bổ sung** →
+      **Tự động tải xuống**.
+   2. Ở mục "Được phép tự động tải nhiều tệp xuống", bấm **Thêm** và gõ `flow.google.com`.
 
-#### 5b. Tạo bảng Review Jobs của riêng bạn
-Máy đọc công việc từ một bảng Google Sheet của bạn, và lấy, để file trong Google Drive của bạn. Làm một lần, bằng
-tài khoản Google ở trên:
-1. **Bảng Google Sheet.**
-   - Nhanh nhất: nếu người cài đặt gửi cho bạn link **bảng mẫu**, mở link → **Tệp → Tạo bản sao**.
-   - Hoặc tự tạo: vào **drive.google.com** → **Mới** → **Google Trang tính**. Đổi tên tab thành `Jobs`, rồi gõ dòng
-     tiêu đề ở dòng 1, mỗi ô một cột, đúng thứ tự: `Job #` · `Status` · `Owner` · `Product name` · `Product link` ·
-     `Job folder` · `Idea / angle` · `Presenter` · `Colours / variants` · `Affiliate link` · `Music mood` · `Notes` ·
-     `Final video` · `TikTok caption` · `Approved by` · `Posted date` · `Flow credits used` · `Style`.
-   - Đặt tên bảng **có chữ "Review Jobs"** (ví dụ `Review Jobs board`). Bước 6 kiểm tra đúng chữ này.
-2. **Thư mục Drive.** Tạo thư mục `Review Jobs` (chứa thư mục của từng job), và bên trong nó tạo thư mục
-   `Presenters` (ảnh người dẫn đã duyệt, để dùng lại).
-3. **Ghi mã bảng và thư mục vào máy.** Mở thư mục **review-studio** → **config** → nhấp chuột phải `board.json` →
-   **Mở bằng** → **Notepad** (máy Mac: TextEdit). Thay 3 giá trị bên trong dấu ngoặc kép (giữ nguyên dấu ngoặc kép):
-   - `"spreadsheet_id"`: mã bảng, nằm trong địa chỉ bảng: docs.google.com/spreadsheets/d/**MÃ**/edit
-   - `"drive_folder_id"`: mã thư mục `Review Jobs`, nằm trong địa chỉ thư mục: drive.google.com/drive/folders/**MÃ**
-   - `"presenters_folder_id"`: mã thư mục `Presenters`, lấy giống như trên.
+### Bước 5. Cài plugin review-video và điền 4 cài đặt
+1. Trong cửa sổ Claude (Bước 2), gõ lần lượt từng dòng rồi Enter:
+   ```
+   /plugin marketplace add trunghai298/review-studio
+   /plugin install review-video@review-studio
+   ```
+   Nếu báo lỗi không có quyền, nhờ quản lý thêm tài khoản GitHub của bạn vào kho `review-studio`.
+2. Claude hỏi **4 cài đặt**. Điền như sau:
 
-   Lưu (**Ctrl+S**, máy Mac **⌘S**) rồi đóng. Không sửa các dòng khác.
+| Cài đặt | Điền gì | Lấy ở đâu |
+|---|---|---|
+| **Review Jobs sheet id** (mã bảng) | Đoạn mã trong địa chỉ bảng | docs.google.com/spreadsheets/d/**MÃ**/edit: phần giữa `/d/` và `/edit` |
+| **Review Jobs Drive folder id** (mã thư mục) | Đoạn mã của thư mục Drive "Review Jobs" | drive.google.com/drive/folders/**MÃ**: phần sau `/folders/` |
+| **Your name on the board** (tên bạn) | Tên bạn, ví dụ `Lan` | Claude ghi tên này vào cột **Owner** khi nhận job |
+| **Flow credit limit per job** (giới hạn tín dụng mỗi job) | Để `80` nếu quản lý không dặn số khác | Một clip 8 giây tốn khoảng 10 tín dụng. Job sắp vượt giới hạn thì Claude dừng và ghi **Blocked** |
 
-### Bước 6. Kiểm tra
-Nhấp đúp `2-Kiem-tra` (`.command` trên Mac, `.bat` trên Windows).
-- Dòng **xanh ✓** = ổn. Dòng **đỏ ✗** = chưa xong, ngay bên dưới có ghi phải làm bước nào.
-- Khi tất cả xanh, nó hỏi có làm thử video mẫu không: bấm `y`. Khoảng 2 phút sau video mẫu tự mở ra.
+   Muốn sửa sau này: gõ `/plugin configure review-video@review-studio`.
+3. Gõ `/exit`, rồi gõ `claude` để mở lại cho plugin chạy.
+
+### Bước 6. Kiểm tra (và tải bộ nghe lời nói)
+Trong Claude, gõ:
+```
+Chạy rv.py doctor --fetch-model của plugin review-video
+```
+- Lần đầu, Claude tải bộ nghe lời nói (khoảng 140 MB).
+- Khi xong, mọi dòng phải là **OK**. Dòng nào ghi **MISSING** thì ngay bên cạnh có lệnh cài: cài theo lệnh đó, mở lại
+  cửa sổ lệnh và kiểm tra lại.
 
 **Xong phần cài đặt!**
 
 ---
 
-## PHẦN B. LÀM VIDEO HẰNG NGÀY
+## PHẦN B. LÀM VIDEO
 
-### Cách 1: Để máy tự làm (khuyên dùng)
-1. Nhấp đúp `4-Bat-chay-tu-dong` (**chỉ làm 1 lần**). Từ giờ cứ 10 phút máy tự xem bảng.
-2. Trên bảng **Review Jobs board**, thêm 1 dòng cho sản phẩm (xem tab **How to** trên bảng). Cột **Style**: để trống
-   = người dẫn AI nói về sản phẩm; chọn `unboxing` = video cắt nhanh, chỉ có tay mở hộp, không lời, có tiêu đề và dòng
-   "Comment để nhận link". Rồi chọn **Status = Queued**.
-3. Đi làm việc khác. Khoảng 20-30 phút sau Status thành **Ready for review**, video nằm trong thư mục `output` của job.
+### 1. Điền job lên bảng
+Mỗi job là một dòng trên tab **Jobs**. Cần điền:
+- **Job #**: số job;
+- **Product link**: link trang sản phẩm;
+- **Status** = `Queued`;
+- **Owner**: để trống;
+- **Style**: để trống cho video người dẫn nói, hoặc `pov` / `unboxing`.
 
-### Cách 2: Tự bấm làm 1 job
-Nhấp đúp `3-Lam-video`, chọn **1** (Enter), gõ **số job** (ví dụ `12`), Enter. Cửa sổ cho bạn xem Claude đang làm gì.
-Làm xong một job mà muốn làm job khác trong cùng cửa sổ: gõ `/clear` rồi Enter trước, để Claude không mang theo cả job cũ
-(đỡ tốn lượt dùng).
+Nên điền thêm nếu có:
+- **Idea / angle**: ý chính muốn nói;
+- **Presenter**: tả người dẫn, ví dụ "nữ 25 tuổi, tóc đen dài, áo len kem";
+- **Colours / variants**: màu và phiên bản;
+- **Affiliate link**.
 
-### Cách 3: Chỉ dùng Muse (không cần máy cài Claude)
-Một lần: dán file `MUSE-PLAYBOOK.md` (phần từ "START OF PLAYBOOK") vào Muse và nhờ Muse lưu thành skill **review-video**.
-Trong Muse, bấm **Connect** cho **Google Sheets** và **Google Drive** bằng tài khoản Google mà Muse sẽ dùng, rồi chia sẻ
-bảng Review Jobs và thư mục Drive "Review Jobs" cho tài khoản đó với quyền **Người chỉnh sửa**. Muse chỉ đọc/ghi bảng và
-Drive qua tài khoản này, không qua Chrome trên máy của bạn. Flow vẫn chạy trên Chrome có **Veo 3.1 - Lite [Lower
-Priority]** 0 credit.
-1. Thêm job lên bảng (số job, link sản phẩm) và chọn **Status = Muse queued**. Cột **Job folder** để trống cũng được: Muse tự tạo.
-2. Trong Muse gõ `làm job #12`. Làm xong một job, Muse tự làm tiếp dòng **Muse queued** kế tiếp; hết dòng thì Muse báo và dừng.
-3. Muse tự kiểm tra kế hoạch (bộ khóa sản phẩm lấy từ ảnh thật trên link, 4 câu thoại kèm động tác, 4 ảnh, model và "0 credits"), tự sửa chỗ chưa đạt, rồi gửi **bản tóm tắt kế hoạch** vào chat để lưu và làm tiếp luôn. Bạn không cần bấm gì.
-4. Muse tự làm 4 clip, ghép video, tải lên thư mục `output` của job và đặt **Ready for review**. Xem video trên bảng rồi
-   chọn **Approved** (hoặc **Changes requested** và ghi cần sửa gì vào Notes).
+### 2. Bắt đầu
+1. Mở **Chrome** (đã đăng nhập tài khoản công việc) và để nó mở suốt lúc làm.
+2. Mở cửa sổ lệnh, vào thư mục làm việc và mở Claude cùng Chrome:
+   - Mac: `cd ~/ReviewVideo && claude --chrome`
+   - Windows: `cd $HOME\ReviewVideo; claude --chrome`
+3. Gõ một trong các câu:
+   - `make job #12` (hoặc `làm job số 12`): làm job số 12, xong thì **tự làm tiếp** job Queued kế tiếp trên bảng;
+   - `next job` hoặc `run the queue`: bắt đầu từ job Queued có số nhỏ nhất.
 
-Video làm bằng Muse không có phụ đề chạy theo lời và thẻ sản phẩm như Cách 1-2: khi đăng, bật phụ đề tự động của TikTok
-và chọn nhạc trong Commercial Music Library.
+Một job thường mất 20-40 phút. Trong lúc đó:
+- **Đừng bấm vào Chrome** và đừng đóng cửa sổ lệnh.
+- Để máy cắm sạc và không cho máy ngủ.
 
-### Xem máy đang làm tới đâu
-Nhấp đúp `7-Xem-tien-do` (`.command` trên Mac, `.bat` trên Windows). Trình duyệt mở trang **Tiến độ Review Studio**:
-job nào đang chạy, tới bước nào, các đoạn video vừa làm xong, nhật ký từng bước, và các job trong ngày. Trang tự cập nhật.
-Trang hiện cả job máy tự làm lẫn job bạn mở bằng `3-Lam-video`. Khi Claude dừng lại để hỏi bạn, trang ghi **Đã dừng**;
-bạn trả lời xong thì trang hiện thêm một lượt mới của cùng job đó.
-Đóng cửa sổ chữ đi kèm để tắt trang (máy vẫn làm việc bình thường).
+### 3. Khi Claude hỏi cho phép
+- Lần đầu, Claude có thể hỏi cho phép dùng `rv.py`, Chrome, Google Sheets hay Google Drive. Chọn
+  **"Yes, and don't ask again"**.
+- Nếu Claude hỏi cho phép việc khác (mật khẩu, mua tín dụng, xoá hay chia sẻ file, mở trang lạ), chọn **No** rồi báo
+  quản lý.
 
-### Trong lúc máy đang làm
-- **Đừng bấm vào cửa sổ Chrome** Claude đang dùng, đừng tắt máy, đừng gập máy.
-- Muốn lướt web riêng: dùng **một hồ sơ Chrome khác** (góc trên phải Chrome → biểu tượng người → Thêm).
+### 4. Xem kết quả trên bảng
+- **Ready for review:**
+  - Cột **Final video** có link video trên Drive, cột **TikTok caption** có link chú thích.
+  - Cột **Notes** ghi Claude đã quyết định gì.
+  - Cột **Flow credits used** ghi số tín dụng đã dùng.
+- **Blocked:** Claude dừng job này và ghi lý do trong **Notes**. Ví dụ: Chrome bắt đăng nhập lại, gặp CAPTCHA, hết
+  tín dụng, Flow đổi giao diện, hay sản phẩm mang nhãn hiệu của hãng khác. Xử lý xong thì đặt lại **Status** =
+  `Queued`.
+  - Lý do bắt đầu bằng "Flow tạm thời:" là Flow lỗi tạm thời. Claude tự thử lại job đó **một lần** khi hết job khác.
+- **In production:** Claude đang làm job đó.
 
-### Khi video xong
-1. Mở thư mục `output` của job trên Drive, xem video.
-2. Ổn → Status = **Approved**. Cần sửa → Status = **Changes requested**, ghi cần sửa gì vào **Notes**, rồi đặt
-   lại **Queued**. Máy sửa đúng chỗ đó thôi.
-3. **Đăng TikTok** bằng bản chất lượng cao trên máy bạn: thư mục `review-studio/out/` (file **không có** chữ
-   `-review`). Khi đăng: **BẬT "Nội dung do AI tạo"**, gắn **link affiliate**, dán caption trong output.
-   Rồi Status = **Posted** và điền ngày đăng.
+### 5. Duyệt hoặc yêu cầu sửa
+- **Video đạt:** ghi tên bạn vào **Approved by**.
+- **Cần sửa:**
+  1. Ghi cần sửa gì vào **Notes**, ví dụ "câu 2 nói sai dung tích" hay "cảnh 3 tay bị biến dạng".
+  2. Đặt **Status** = `Changes requested`.
+  3. Gõ `make job #12` (hoặc `redo job #12`).
+
+  Claude chỉ làm lại phần được yêu cầu và để bản mới `-review-v2.mp4` cạnh bản cũ.
+  - Nên sửa trên **chính máy đã làm job**: máy đó còn giữ clip gốc.
+
+### 6. Khi đăng lên TikTok (người đăng tự làm)
+- Bật nhãn **AI-generated content** và phần **công bố nội dung thương mại / TikTok Shop**.
+- Chọn nhạc trong **Commercial Music Library** của TikTok. Video không có nhạc nền.
+- Dùng chú thích trong file `-tiktok.txt`. Dòng công bố AI và tiếp thị liên kết đã có sẵn, **đừng xoá**.
 
 ---
 
-## PHẦN C. KHI CÓ VẤN ĐỀ
+## Gặp lỗi thường gặp
 
-| Bạn thấy | Làm gì |
+| Hiện tượng | Làm gì |
 |---|---|
-| Status = **Blocked** | Đọc lý do ở cột **Notes**. Xử lý (bảng dưới), rồi đặt lại **Queued**. |
-| Notes ghi "hết tín dụng" / "not enough credits" | Báo quản lý. **Không tự mua tín dụng.** |
-| Notes ghi "đăng nhập" / "login" | Mở Chrome, vào flow.google.com, đăng nhập lại. |
-| Notes ghi "CAPTCHA" | Mở Chrome, làm CAPTCHA bằng tay, rồi đặt lại Queued. |
-| Đặt Queued mà 30 phút không thấy gì | Nhấp đúp `6-Xem-nhat-ky`, chụp màn hình gửi quản lý. Kiểm tra máy có ngủ không. |
-| Muốn tắt chạy tự động | Nhấp đúp `5-Tat-chay-tu-dong`. |
-| Bất kỳ dòng đỏ nào khi chạy file | Nhấp đúp `2-Kiem-tra`, làm theo dòng đỏ. Vẫn không được: chụp màn hình gửi quản lý. |
-
-### Cài đặt máy nên làm (để máy tự chạy ban đêm)
-**Máy Mac:**
-- **Cài đặt hệ thống → Màn hình khóa**: "Tắt màn hình khi không hoạt động" để bao lâu cũng được, nhưng
-  **Cài đặt hệ thống → Năng lượng / Pin → Tùy chọn**: bật **"Ngăn tự động ngủ khi màn hình tắt"** (khi cắm sạc).
-
-**Máy Windows:** **Cài đặt → Hệ thống → Nguồn và pin (Power)** → mục **Màn hình và chế độ ngủ**: "Khi cắm sạc, đưa máy
-vào chế độ ngủ sau" chọn **Không bao giờ (Never)**. Màn hình tắt thì vẫn được.
-- Luôn **cắm sạc** khi để máy tự làm.
-
-### Nguyên tắc
-- Người dẫn luôn là **người AI hư cấu**. Không dùng ảnh người thật (người mẫu trong shop, đồng nghiệp, người nổi tiếng).
-- Video chỉ nói điều **trang sản phẩm ghi**. Không bịa trải nghiệm, giá, công dụng sức khỏe.
-- Video không có nhãn trên hình, nên khi đăng **BẮT BUỘC** bật "Nội dung do AI tạo" và khai báo nội dung thương mại /
-  gắn link Shop của TikTok, và giữ dòng "Video dùng người dẫn do AI tạo. Có liên kết tiếp thị." trong caption.
+| Claude nói chưa kết nối Google Sheets / Drive | Làm lại Bước 4, rồi mở lại Claude |
+| Claude không điều khiển được Chrome | Kiểm tra tiện ích Claude trong Chrome đã đăng nhập; mở Claude bằng `claude --chrome` |
+| Job Blocked vì "credit limit" | Hỏi quản lý: tăng giới hạn bằng `/plugin configure review-video@review-studio`, hoặc làm ít cảnh hơn |
+| Clip không về máy | Làm lại Bước 4 mục 4 (tự động tải nhiều tệp) |
+| Muốn cập nhật plugin | Gõ `/plugin`, vào **Marketplaces** → `review-studio`, bật **auto-update**. Hoặc chạy lệnh `claude plugin update review-video@review-studio` |
