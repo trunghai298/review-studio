@@ -85,6 +85,21 @@ class CheckAllTest(unittest.TestCase):
             self.assertIn('clip1 OK', out.getvalue())
             self.assertIn('clip2 FAIL', out.getvalue())
 
+    def test_speech_checks_one_clip_while_later_clips_are_not_made_yet(self):
+        # clips are made and checked one at a time: clip 1 is checked before clip 2 exists
+        heard = {'clip1.mp4': [{'start': 0.5, 'end': 5.0, 'text': LINE1}]}
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            _plan(job, [LINE1, LINE2])
+            make_clip(job / 'clip1.mp4', 1)
+            with mock.patch.object(speech, 'transcribe', side_effect=lambda c: heard[c.name]):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    code = rv.main(['speech', 'job-a', '1'])
+            self.assertEqual(code, 0)
+            self.assertIn('clip1 OK', out.getvalue())
+            self.assertNotIn('clip2', out.getvalue())
+
 
 if __name__ == '__main__':
     unittest.main()

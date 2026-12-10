@@ -42,6 +42,15 @@ class JoinTest(unittest.TestCase):
             self.assertTrue(media.probe(review)['has_audio'])
             self.assertTrue(join.length_note('job-a', review).startswith('4.0 s (template: 3-5 s)'))
 
+    def test_short_shot_review_uses_the_plan_length(self):
+        # 4 s shots ("shot": 4) make a shorter review, so the plan sets its own length range
+        with TempWork():
+            _job('review', [3, 3], [{'clip': 1, 'from': 0, 'to': 2}, {'clip': 2, 'from': 0, 'to': 2}],
+                 shot=4, length=[3, 5])
+            review, drive = join.join('job-a')
+            self.assertTrue(media.probe(review)['has_audio'])
+            self.assertEqual(join.length_note('job-a', review), '4.0 s (review: 3-5 s)')
+
     def test_template_without_voice_is_silent(self):
         with TempWork():
             _job('template', [3], [{'clip': 1, 'from': 0, 'to': 2}], length=[8, 10])

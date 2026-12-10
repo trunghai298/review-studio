@@ -5,14 +5,15 @@ large enough that small parts show. Zoom only as extra crops that together cover
 part of it (a strap hanging below a lid was missed that way). Compare with the lock photos and the lock card.
 
 ## Styles
-- `review` (default): 4 scenes, a fictional presenter talks (SKILL.md step 4). One bright, tidy room.
+- `review` (default): 4 scenes (5 with 4 s shots), a fictional presenter talks (SKILL.md step 4). One bright, tidy room.
 - `pov`: 4 shots, hands only (no face, no person in frame), nothing said; the product looks premium. Dark or cool
   background so its colours stand out (dark vertical wood-slat wall and dark wood table, charcoal or deep navy, cool
   grey stone; a dark product gets a slightly lighter cool tone). Soft directional light, a soft rim light on the outer
   edges only, shallow depth of field, steady camera. The same woman's hands (neat natural manicure, cream knit sleeve)
   in every shot. Shots: 1 a hand picks the product up by its body toward the camera; 2 held upright by one hand round
   its body, turned slowly to show the front and logo; 3 hand-free macro of the main claimed detail, the product still,
-  nothing moving, slow push-in; 4 hero: set down in the centre, the hand slides away, slow push-in.
+  nothing moving, slow push-in; 4 hero: set down in the centre, the hand slides away, slow push-in. With 4 s shots,
+  5 shots: a hand-free macro of a second claimed detail (or the same detail from another side) goes before the hero.
   **Hands off the mechanisms:** hands touch only the body; never a lid, cap, button, straw, handle, loop or strap,
   and those parts stay closed and still.
 - `unboxing`: 4 scenes, hands only, no talking: open the package, a claimed detail close-up, the product held up or
@@ -36,10 +37,12 @@ part of it (a strap hanging below a lid was missed that way). Compare with the l
 - No text anywhere in the picture.
 
 ## Clips
+Check each clip as soon as it is downloaded, before the next one is made (SKILL.md step 7 says how to fix it).
 Make the sheet (`rv.py sheet <slug>`, then Read `out/clips.jpg`: row N = clipN, one frame every 0.5 s) and look at
 full frames where something seems off (`rv.py frames <slug> clipN.mp4 <seconds>…`, then Read them).
-- Speech (review, and a template with `"voice": true`): `rv.py speech <slug> all` must print OK (≥ 0.85 of the
-  line's words in order) for every clip with a line; clips without one are skipped. FAIL → regenerate.
+- Speech (review, and a template with `"voice": true`): `rv.py speech <slug> <N>` must print OK (≥ 0.85 of the
+  line's words in order) for a clip with a line; clips without one are skipped. FAIL → a new clip (an edit can't fix
+  words). `rv.py speech <slug> all` checks every clip again before the cut.
 - Product: same shape, size, colours and logo all the way through; no added or missing parts; no melting, bending or
   flicker; no glowing line or gap at the lid seam; nothing added anywhere.
 - Material: every part keeps the lock card's material and finish in every frame of every clip; the lid is the same
@@ -63,6 +66,9 @@ What Veo 3.1 - Lite does wrong most (seen 2026-12-07):
   segments): start the stretch ~0.2 s before the speech start and end it ~0.3 s after the speech end, then check on the
   sheet that the end isn't inside the next movement. A flawed second during speech → regenerate that clip.
 - pov: cut on movement, hero shot last. unboxing: 0.7-1.6 s shots, hero shot last.
-- Length after `rv.py join`: review 22-30 s, pov 20-30 s, unboxing 14-20 s (it warns when outside). Too short → extra
+- 4 s shots (`"shot": 4`): keep 3.5-4.5 s of each clip, usually from its start (Veo drifts late in a clip); a line is
+  whole inside it.
+- Length after `rv.py join`: review 22-30 s, pov 20-30 s, unboxing 14-20 s, or plan.json "length" (template, 4 s
+  shots) (it warns when outside). Too short → extra
   shots (flow.md), never a flawed second.
 - Read a few frames of the joined video (`rv.py frames <slug> out/<slug>-review.mp4 <seconds>`) to see the cuts.

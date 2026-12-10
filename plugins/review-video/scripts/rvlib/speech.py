@@ -52,11 +52,14 @@ def transcribe(clip: Path) -> list:
     return [s for s in segs if s['text'] and not s['text'].startswith(('[', '('))]  # drop [Music], (silence)
 
 
-def check_all(slug: str) -> list:
+def check_all(slug: str, only: int | None = None) -> list:
+    """Check every scene's clip, or only scene `only` (clips are made and checked one at a time)."""
     job = job_dir(slug)
     plan = json.loads((job / 'plan.json').read_text(encoding='utf-8'))
     out = []
     for sc in plan['scenes']:
+        if only is not None and sc['n'] != only:
+            continue
         if not sc.get('line'):  # a shot with nothing to say (a template's hands-only shot) has nothing to check
             continue
         clip = job / f'clip{sc["n"]}.mp4'

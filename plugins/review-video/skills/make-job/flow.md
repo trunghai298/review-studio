@@ -62,10 +62,34 @@ the whole picture is wrong (wrong person, room or angle), or after 2 edits that 
    request in the newest reply. `__approve(<credit limit − credits already approved>)`. It refuses ("OVER LIMIT", "NO
    COST SHOWN") → `__reject()` and stop; "NO LIMIT GIVEN" → call it again with the number. Add the credits to the
    running total.
-4. Queue all clips this way, then open **Videos** in the left list and wait: `__progress()` every 30-60 s (no
-   screenshots while waiting); `__errors()` if a tile disappears. A clip takes about 1-2 minutes.
-5. `__videos()` lists clip titles, newest first. Match each to its scene (open it if unsure), then for each
-   `await __download('<title>')` and `rv.py take <slug> "<title>" clipN.mp4`.
+4. One clip at a time: open **Videos** in the left list and wait: `__progress()` every 30-60 s (no screenshots while
+   waiting); `__errors()` if a tile disappears. A clip takes about 1-2 minutes.
+5. `__videos()` lists clip titles, newest first. Check it is this scene's clip (open it if unsure), then
+   `await __download('<title>')` and `rv.py take <slug> "<title>" clipN.mp4`. Check and fix it (SKILL.md step 7)
+   before asking the agent for the next clip.
+
+**4 s shots** (`"shot": 4`): the action sentence ends "…, done by the 4th second; then <the presenter / the hand>
+holds still with the product steady until the end." and a review line is 6-10 words, said at the start.
+
+## Fixing a clip (Omni 1.2 Flash, 24 credits for an 8 s clip at 720p)
+A clip that is right except for one thing (the lid turns shiny or see-through, a finger goes through the product, a
+strap appears) is edited in Flow before anything else is made, so the person, movement and speech stay as they are.
+Speech that is wrong can't be edited: make a new clip. Each take gets at most one edit.
+1. Open the clip (**Videos** in the left list, click its tile). Its page has the timeline and a box "Describe how to edit
+   this video…" under it.
+2. Click the box and write what is wrong, when, and how it must look, in the lock card's words, then what stays: "From
+   5 s to the end the lid turns shiny metal. Keep the lid <the lid's words from the product sentence> from the first
+   frame to the last. Change nothing else: keep the person, hands, movement, speech, camera and light exactly the same."
+3. Before sending: the label next to the arrow reads **Omni 1.2 Flash**, and hovering the arrow shows "Generating will
+   use N credits". N must be the 720p cost (24 for an 8 s clip on 2026-12-11; a lower N means a lower resolution) and
+   fit in what is left of the job's credit limit. Anything else → clear the box (cmd/ctrl+A, Delete), don't send it,
+   and make a new clip instead. Otherwise click the arrow once and add N to the running total.
+4. Wait for the edited version (`__progress()`, about 1-2 minutes; Flow keeps the original in the clip's history), then
+   `__videos()` (newest first), `await __download('<title>')` and `rv.py take <slug> "<title>" clipN.mp4`: it
+   replaces the old take. Check it again by checks.md "Clips", and for a clip with a line `rv.py speech <slug> <N>`:
+   the edit must keep the line.
+Seen on 2026-12-11 up to step 3 (the box, the label and the cost); the first real edit is the test of step 4. If Flow
+shows it differently, follow what it shows, with the same model and cost rules.
 
 **When to use an end frame:** for a still shot or slow push-in, an end picture of the same shot a little closer; for a
 shot where the product moves, a checked picture of its end position. Start and end pictures that differ in anything
@@ -104,5 +128,6 @@ room sound.`
 ## Prompt log (`prompts.txt` in the job folder, written with the Write tool as you go)
 For every Generate (first tries, regenerations, extra shots): the scene, the prompt exactly as you sent it (never a
 summary), the frames (titles), the cost approved, the clip's title and the result (kept stretch in seconds, or what was
-wrong). After the cut: the final order (which stretch of which clip). A later version adds its Generates under a "vN"
+wrong). For every clip edit: "Edit clipN", the text exactly as sent, the cost, the new title and the result. After
+the cut: the final order (which stretch of which clip). A later version adds its Generates under a "vN"
 heading. Notes on the board get the Flow project's name.

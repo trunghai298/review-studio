@@ -22,7 +22,7 @@ In Claude Code:
 ```
 
 Then say `make job #12`, `next job` or `run the queue`; to follow a TikTok, `make a video of <product link> like
-<TikTok link>` (no board row needed). Setup (ffmpeg, whisper-cli, the Google connectors, Claude in
+<TikTok link>` (no board row needed); for short 4-second shots, add `4s` (`make job #12 4s`). Setup (ffmpeg, whisper-cli, the Google connectors, Claude in
 Chrome, the four settings) and how runs and approvals work: **[plugins/review-video/README.md](plugins/review-video/README.md)**.
 
 Staff guide (Vietnamese, step by step: install, the four settings, making and reviewing a job): **[HUONG-DAN.md](HUONG-DAN.md)**.
@@ -39,7 +39,8 @@ Staff guide (Vietnamese, step by step: install, the four settings, making and re
 
 - **Claude:** one account per person (a personal Max account can't be shared): Max or a Claude Team seat.
 - **Google Flow:** one Google AI Ultra plan can be shared with up to 5 people through its Google One family group, and
-  they share its credits. A Veo 3.1 - Lite 8 s clip cost 10 credits in December 2026; pictures are free. Each job
+  they share its credits. A Veo 3.1 - Lite 8 s clip cost 10 credits in December 2026, a clip edit
+  (Omni 1.2 Flash, 720p) 24; pictures and picture edits are free. Each job
   stops at its credit limit (setting `max_credits_per_job`, default 80).
 - **Posting:** add music from TikTok's Commercial Music Library. Switch on TikTok's "AI-generated content" label and the
   commercial content / Shop disclosure. The caption already carries the AI and affiliate line.

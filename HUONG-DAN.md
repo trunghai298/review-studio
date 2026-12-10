@@ -117,7 +117,7 @@ Cài xong, **đóng cửa sổ lệnh và mở lại** để máy nhận các c�
 | **Review Jobs sheet id** (mã bảng) | Đoạn mã trong địa chỉ bảng | docs.google.com/spreadsheets/d/**MÃ**/edit: phần giữa `/d/` và `/edit` |
 | **Review Jobs Drive folder id** (mã thư mục) | Đoạn mã của thư mục Drive "Review Jobs" | drive.google.com/drive/folders/**MÃ**: phần sau `/folders/` |
 | **Your name on the board** (tên bạn) | Tên bạn, ví dụ `Lan` | Claude ghi tên này vào cột **Owner** khi nhận job |
-| **Flow credit limit per job** (giới hạn tín dụng mỗi job) | Để `80` nếu quản lý không dặn số khác | Một clip 8 giây tốn khoảng 10 tín dụng. Job sắp vượt giới hạn thì Claude dừng và ghi **Blocked** |
+| **Flow credit limit per job** (giới hạn tín dụng mỗi job) | Để `80` nếu quản lý không dặn số khác | Một clip 8 giây tốn khoảng 10 tín dụng, một lần sửa clip khoảng 24. Job sắp vượt giới hạn thì Claude dừng và ghi **Blocked** |
 
    Muốn sửa sau này: gõ `/plugin configure review-video@review-studio`.
 3. Gõ `/exit`, rồi gõ `claude` để mở lại cho plugin chạy.
@@ -177,6 +177,16 @@ Job bị **Blocked** vì TikTok bắt đăng nhập / xác minh, hoặc vì link
 TikTok khác (link bình thường). Gõ lại đúng 2 link cũ thì Claude không làm lại dòng Blocked đó mà chỉ báo số job: muốn
 làm lại thì đặt Status của dòng đó về `Queued` rồi gõ `make job #<số đó>`. Số credit đã dùng vẫn được tính vào giới hạn
 của job.
+
+#### Clip ngắn 4 giây
+Muốn mỗi cảnh chỉ khoảng 4 giây (ít lỗi hơn): gõ thêm `4s`, ví dụ `make job #12 4s`, hoặc ghi `4s` vào cột Idea / angle.
+Video có 5 cảnh, dài khoảng 18-30 giây, lời nói ngắn hơn. Không dùng cho Style `unboxing` hay `template`.
+
+#### Claude tự kiểm tra từng clip
+Claude làm từng clip một: làm xong một clip là xem ngay, có lỗi (nắp đổi chất liệu, ngón tay xuyên qua sản phẩm…) thì
+sửa luôn rồi mới làm clip sau: cắt bỏ đoạn lỗi nếu được, không thì sửa clip trong Flow (khoảng 24 tín dụng), sửa
+không được thì làm clip mới (khoảng 10 tín dụng). Mọi lần sửa đều nằm trong giới hạn tín dụng của job và được ghi
+trong Notes.
 
 Một job thường mất 20-40 phút. Trong lúc đó:
 - **Đừng bấm vào Chrome** và đừng đóng cửa sổ lệnh.

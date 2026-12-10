@@ -32,8 +32,8 @@ labels when posting (the board's Notes remind you).
    - **Review Jobs sheet id**: the part of the board's link after `/spreadsheets/d/` and before `/edit`;
    - **Review Jobs Drive folder id**: the part of the folder's link after `/folders/`;
    - **Your name on the board**: written in the Owner column;
-   - **Flow credit limit per job**: default 80 (a Veo 3.1 - Lite 8 s clip cost 10 credits in December 2026). A job
-     stops before it would go over.
+   - **Flow credit limit per job**: default 80 (a Veo 3.1 - Lite 8 s clip cost 10 credits in December 2026, a clip
+     edit with Omni 1.2 Flash at 720p 24). A job stops before it would go over.
    Change them later with `/plugin configure review-video@review-studio`.
 4. Restart Claude Code. The first job starts with `rv.py doctor`, which checks ffmpeg, whisper-cli and the speech
    model and prints the install line for anything missing; it fetches the speech model (~140 MB, once) when you ask
@@ -44,6 +44,11 @@ labels when posting (the board's Notes remind you).
   starts with the oldest Queued row. Keep Chrome open and don't click in it while Claude works.
 - Follow a TikTok: `make job #12 like <TikTok link>` (the row needs a Product link), or with no row at all
   `make a video of <product link> like <TikTok link>`: Claude adds the row to the board and makes only that job.
+- Short shots: add `4s` (`make job #12 4s`, or `4s` in Idea / angle). Each clip is still made at 8 s, but only its
+  first clean ~4 s is kept: 5 shots, an 18-30 s video. Not for `unboxing` or `template`.
+- Clips are made one at a time. Each is checked as soon as it's downloaded and fixed before the next: a cut around
+  the fault, else Flow's clip edit (Omni 1.2 Flash, 24 credits), else a new clip; what fixed it goes into the next
+  clips' prompts.
 - Rows it takes: Status **Queued** (or the old **Muse queued**) or **Changes requested**, Owner empty, `Muse` or your
   name. Anything that needs a person ends **Blocked** with the reason in Notes.
 - Files on this computer: `~/ReviewVideo/jobs/<slug>/` (clips, plan, cut, the full-quality video in `out/`).

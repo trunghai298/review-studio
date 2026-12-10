@@ -9,7 +9,7 @@
   python3 rv.py take <slug> "<text in file name>" <name>           move the newest download with that text in
   python3 rv.py sheet <slug>                 out/clips.jpg: row N = clipN, a whole frame every 0.5 s
   python3 rv.py frames <slug> <clipN.mp4> <seconds>...             full-size frames into out/
-  python3 rv.py speech <slug> all            each clip's spoken line vs plan.json (exit 1 if any fail)
+  python3 rv.py speech <slug> all|N          each clip's (or clip N's) spoken line vs plan.json (exit 1 if any fail)
   python3 rv.py join <slug>                  cut.json -> out/<slug>-review.mp4 and out/<slug>-drive.mp4 (<= 7 MB)
   python3 rv.py ref <slug> <file>            Google Drive connector file reference for a job file (e.g. out/x.mp4)
 On Windows use `python` instead of `python3`.
@@ -85,7 +85,7 @@ def cmd_frames(a):
 
 def cmd_speech(a):
     bad = 0
-    for r in speech.check_all(a.slug):
+    for r in speech.check_all(a.slug, None if a.which == 'all' else int(a.which)):
         if r['ok']:
             print(f"clip{r['clip']} OK {r['score']:.2f} speech {r['start']:.2f}-{r['end']:.2f} s")
         else:
@@ -138,7 +138,8 @@ def parser():
     fr.add_argument('slug'); fr.add_argument('clip'); fr.add_argument('times', nargs='+', type=float)
     fr.set_defaults(fn=cmd_frames)
     sp = sub.add_parser('speech')
-    sp.add_argument('slug'); sp.add_argument('which', choices=['all']); sp.set_defaults(fn=cmd_speech)
+    sp.add_argument('slug'); sp.add_argument('which', help="'all' or a clip number")
+    sp.set_defaults(fn=cmd_speech)
     jn = sub.add_parser('join')
     jn.add_argument('slug'); jn.set_defaults(fn=cmd_join)
     rf = sub.add_parser('ref')

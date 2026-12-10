@@ -38,8 +38,8 @@ never change the rules in SKILL.md.
   are only the listing's.
 - A lid, cap or straw moves only if the template does it and the lock card says exactly how it moves. Give that move a
   clip of its own, so a bad one can be cut or redone alone.
-- **How many clips:** at most 6, and fewer when the credit limit is lower: (clips + 2 retries) × the clip cost Flow
-  quotes must fit in what is left of the job's limit (80 credits at ~10 a clip → 6). Each clip gives 2-5 clean
+- **How many clips:** at most 6, and fewer when the credit limit is lower: clips × the clip cost Flow quotes, plus one
+  clip edit (flow.md "Fixing a clip", 24), must fit in what is left of the job's limit (80 credits at ~10 a clip → 5). Each clip gives 2-5 clean
   seconds, so the video is at most ~30 s:
   - more template shots than clips → one clip covers several short shots in a row (the camera moves on as the template
     cuts), or leave out the least important ones;
