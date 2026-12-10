@@ -164,7 +164,7 @@ Nên điền thêm nếu có:
 Có link TikTok muốn làm theo? Có 2 cách:
 - **Không cần điền bảng:** gõ `make a video of <link sản phẩm> like <link TikTok>`. Claude tự thêm một dòng mới lên
   bảng (Job # mới, Style `template`, link TikTok trong Idea / angle), làm đúng video đó rồi dừng (không làm tiếp
-  hàng đợi).
+  hàng đợi), kể cả khi job bị Blocked. Nếu chỉ dán 2 link mà không gõ chữ nào, Claude hỏi lại một lần trước khi làm.
 - **Đã có dòng trên bảng** (Status `Queued`, có Product link): gõ `make job #12 like <link TikTok>`. Claude tự ghi link
   vào Idea / angle và đặt Style `template`.
 
@@ -173,8 +173,10 @@ nhập TikTok. Claude xem video mẫu và làm video mới cùng cảnh quay, b�
 job. Không copy mặt, lời nói hay nhạc của người làm video mẫu. Video làm ra không có chữ và không có nhạc: chữ trên màn
 hình của video mẫu được ghi trong file caption, khi đăng thì tự thêm chữ đó và chọn một nhạc trend trên TikTok.
 
-Job bị **Blocked** vì TikTok bắt đăng nhập / xác minh, hoặc vì link không phải video TikTok: dán link video TikTok bình
-thường rồi gõ lại.
+Job bị **Blocked** vì TikTok bắt đăng nhập / xác minh, hoặc vì link không phải video TikTok: gõ lại với một link video
+TikTok khác (link bình thường). Gõ lại đúng 2 link cũ thì Claude không làm lại dòng Blocked đó mà chỉ báo số job: muốn
+làm lại thì đặt Status của dòng đó về `Queued` rồi gõ `make job #<số đó>`. Số credit đã dùng vẫn được tính vào giới hạn
+của job.
 
 Một job thường mất 20-40 phút. Trong lúc đó:
 - **Đừng bấm vào Chrome** và đừng đóng cửa sổ lệnh.
