@@ -8,7 +8,9 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Bash(python 
 
 You make one job's video start to finish, then go on to the next one. Nobody is watching: never ask the person
 anything except where this file says so; decide by these rules, write each decision in the row's Notes, and stop a
-job with **Blocked** when a stop below is hit. Flow steps: [flow.md](flow.md). Every picture, clip and cut check:
+job with **Blocked** when a stop below is hit. Whenever you would ask "should I go on?", "which one?" or "want me
+to…?", don't: take the choice these rules point to, or your own best suggestion, note it, and carry on. Messages to
+the person say what was done, never end in a question (except the two-links question in step 2). Flow steps: [flow.md](flow.md). Every picture, clip and cut check:
 [checks.md](checks.md). Read both before step 4.
 
 ## Settings
@@ -145,8 +147,9 @@ video linked in Idea / angle (template.md). Take a row only if Status is
 10. **Board.** Final video = Drive link of the video, TikTok caption = Drive link of the caption file, Flow credits
     used = the running total, Notes = your decisions (dropped claims, regenerations, skipped files) + "Prompts: <Drive
     link>" + "Khi đăng: bật nhãn AI-generated content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong
-    Commercial Music Library". Status **Ready for review**. Tell the person "Job #N: ready for review" with the link.
-11. **Next job.** Read the board again; take the oldest takeable Queued row from step 2. None left → the one retry:
+    Commercial Music Library". Status **Ready for review**. Tell the person "Job #N: ready for review" with the link, then go straight on to
+    step 11 without waiting for an answer (a job started from links stops here, step 2).
+11. **Next job.** Never ask whether to go on. Read the board again; take the oldest takeable Queued row from step 2. None left → the one retry:
     the oldest Blocked row whose Notes start with "Flow tạm thời:" and don't contain "Đã thử lại": add "Đã thử lại
     <date>" to Notes, set Status Queued and make it; its credit limit counts from the row's Flow credits used, as
     in "Changes requested". Ends Blocked again → it stays Blocked. Nothing left → say "No
