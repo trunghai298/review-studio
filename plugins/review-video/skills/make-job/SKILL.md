@@ -139,14 +139,21 @@ video linked in Idea / angle (template.md). Take a row only if Status is
    9:16, 8 s, start frame (+ end frame where flow.md says), the prompt word for word; download it, `rv.py take`, and
    check it **right away, before the next clip is made**: `rv.py speech <slug> <N>` (a clip with a line), `rv.py
    sheet <slug>`, and checks.md "Clips". Fix what's wrong before going on:
-   - The fault is outside a clean stretch long enough for the cut (step 8; 4 s shots: about 4 s) → nothing to fix;
-     note the stretch.
-   - Otherwise a wrong look (the product, a material, the lid, hands, face, an extra part) → **edit the clip** in Flow
-     (flow.md "Fixing a clip"), and check the edited clip the same way.
+   - First write down what the scene needs from its clip: its whole action from start to end position, its whole
+     line, and for a template its shot's moment and length (4 s shots: about 4 s). The cut never shortens that.
+   - A fault only after all of that is finished (the drift at the very end) → cut it off later in step 8; nothing to
+     fix.
+   - A fault anywhere inside what the scene needs (an extra object on the table, a lid that changes, a handle drawn as
+     a strap, a misspelled logo, a finger through the product) → **edit the clip** in Flow (flow.md "Fixing a clip")
+     and check the edited clip the same way. Never cut the scene short or drop its moment to get rid of a fault.
    - The edit didn't fix it or broke something else, or the speech is wrong (an edit can't fix words) → a **new clip**
      with Veo 3.1 - Lite: first with a more exact product sentence, then once with a simpler action (pov: the product
      alone on the table, slow push-in). Each new clip is checked and fixed the same way: an edit first, then the next
      new clip. A scene still wrong after 2 new clips → stop.
+   - The fault is already in the start picture (a handle drawn as a strap, a wrong logo) → fix the picture too
+     (flow.md "Fixing a picture", 0 credits) before a new clip is made from it, and the scene's end picture if it
+     has one (fix it the same way, or make it again from the fixed start picture, flow.md "Pictures"), so both
+     frames match and the new clip doesn't repeat the fault or dissolve between them.
    - Carry every fix into the prompts of the clips still to make (the sentence that kept the lid right, the simpler
      action), so the same fault isn't made again. Each fix goes in Notes.
    Keep a running total of credits approved (clips and edits), starting from the row's Flow credits used (empty = 0),

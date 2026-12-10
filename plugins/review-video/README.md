@@ -46,9 +46,10 @@ labels when posting (the board's Notes remind you).
   `make a video of <product link> like <TikTok link>`: Claude adds the row to the board and makes only that job.
 - Short shots: add `4s` (`make job #12 4s`, or `4s` in Idea / angle). Each clip is still made at 8 s, but only its
   first clean ~4 s is kept: 5 shots, an 18-30 s video. Not for `unboxing` or `template`.
-- Clips are made one at a time. Each is checked as soon as it's downloaded and fixed before the next: a cut around
-  the fault, else Flow's clip edit (Omni 1.2 Flash, 24 credits), else a new clip; what fixed it goes into the next
-  clips' prompts.
+- Clips are made one at a time. Each is checked as soon as it's downloaded and fixed before the next. A fault inside
+  what the scene needs (its action, its line, a template's moment) is fixed with Flow's clip edit (Omni 1.2 Flash, 24
+  credits), else a new clip; it is never cut around. Only drift after the scene is finished is cut off. What fixed it
+  goes into the next clips' prompts.
 - Rows it takes: Status **Queued** (or the old **Muse queued**) or **Changes requested**, Owner empty, `Muse` or your
   name. Anything that needs a person ends **Blocked** with the reason in Notes.
 - Files on this computer: `~/ReviewVideo/jobs/<slug>/` (clips, plan, cut, the full-quality video in `out/`).
