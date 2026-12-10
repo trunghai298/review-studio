@@ -151,7 +151,9 @@ video linked in Idea / angle (template.md). Take a row only if Status is
      alone on the table, slow push-in). Each new clip is checked and fixed the same way: an edit first, then the next
      new clip. A scene still wrong after 2 new clips → stop.
    - The fault is already in the start picture (a handle drawn as a strap, a wrong logo) → fix the picture too
-     (flow.md "Fixing a picture", 0 credits) before a new clip is made from it, so the new clip doesn't repeat it.
+     (flow.md "Fixing a picture", 0 credits) before a new clip is made from it, and the scene's end picture if it
+     has one (fix it the same way, or make it again from the fixed start picture, flow.md "Pictures"), so both
+     frames match and the new clip doesn't repeat the fault or dissolve between them.
    - Carry every fix into the prompts of the clips still to make (the sentence that kept the lid right, the simpler
      action), so the same fault isn't made again. Each fix goes in Notes.
    Keep a running total of credits approved (clips and edits), starting from the row's Flow credits used (empty = 0),
