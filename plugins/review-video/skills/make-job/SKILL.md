@@ -1,6 +1,6 @@
 ---
 name: make-job
-description: Make a Review Jobs board job's 9:16 TikTok product video end to end with Google Flow (Veo 3.1 - Lite) and deliver it to the job's Drive folder. Default style is a fictional AI presenter speaking 4 English lines; Style "pov" (silent hands-only showcase) and "unboxing" (silent fast cuts) are options, and "template" follows a TikTok video the person links (watched in Chrome, same shots, setting and length). Reads and writes the board (Google Sheet) and Drive with Claude's Google Sheets / Google Drive connectors and drives Flow and the product page with Claude in Chrome. Use when someone says "make job #N", "làm job số N", "next job", "run the queue", or "redo job #N" after Changes requested, or pastes a TikTok link to follow ("make job #N like <link>"), or pastes a product link and a TikTok link with no job number ("make a video of <product link> like <TikTok link>": it adds the row to the board itself).
+description: Make a Review Jobs board job's 9:16 TikTok product video end to end with Google Flow (Veo 3.1 - Lite) and deliver it to the job's Drive folder. Default style is a fictional AI presenter speaking 4 English lines; Style "pov" (silent hands-only showcase) and "unboxing" (silent fast cuts) are options, and "template" follows a TikTok video the person links (watched in Chrome, same shots, setting and length). Reads and writes the board (Google Sheet) and Drive with Claude's Google Sheets / Google Drive connectors and drives Flow and the product page with Claude in Chrome. Use when someone says "make job #N", "làm job số N", "next job", "run the queue", or "redo job #N" after Changes requested, or pastes a TikTok link to follow ("make job #N like <link>"), or pastes a product link and a TikTok link with no job number ("make a video of <product link> like <TikTok link>": it adds the row to the board itself). Add "4s" ("make job #N 4s") for short 4-second shots. Each clip is checked as soon as it's made and fixed (Flow's clip edit, or a new clip) before the next one.
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Bash(python ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Read, Write(~/ReviewVideo/**), Edit(~/ReviewVideo/**), mcp__claude-in-chrome__*, mcp__claude_ai_Google_Sheets__get_spreadsheet, mcp__claude_ai_Google_Sheets__get_values, mcp__claude_ai_Google_Sheets__update_values, mcp__claude_ai_Google_Drive__search_files, mcp__claude_ai_Google_Drive__get_file_metadata, mcp__claude_ai_Google_Drive__create_file, mcp__claude_ai_Google_Drive__read_file_content, mcp__claude_ai_Google_Drive__download_file_content
 ---
 
@@ -8,7 +8,9 @@ allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Bash(python 
 
 You make one job's video start to finish, then go on to the next one. Nobody is watching: never ask the person
 anything except where this file says so; decide by these rules, write each decision in the row's Notes, and stop a
-job with **Blocked** when a stop below is hit. Flow steps: [flow.md](flow.md). Every picture, clip and cut check:
+job with **Blocked** when a stop below is hit. Whenever you would ask "should I go on?", "which one?" or "want me
+to…?", don't: take the choice these rules point to, or your own best suggestion, note it, and carry on. Messages to
+the person say what was done, never end in a question (except the two-links question in step 2). Flow steps: [flow.md](flow.md). Every picture, clip and cut check:
 [checks.md](checks.md). Read both before step 4.
 
 ## Settings
@@ -30,7 +32,9 @@ job with **Blocked** when a stop below is hit. Flow steps: [flow.md](flow.md). E
 - No on-screen text, captions, labels or logos added by you. The call to action is only the TikTok Shop cart ("Tap the
   cart below to check it out!"); never mention a link or a website.
 - Credits: clips only with **Veo 3.1 - Lite**, and only when Flow's cost request fits in what is left of the job's
-  credit limit (`__approve(left)` checks it). Never click "Always approve in project", never buy credits or upgrade.
+  credit limit (`__approve(left)` checks it). Clip edits only with **Omni 1.2 Flash** at 720p, and only when the cost
+  the edit box shows fits in what is left (flow.md "Fixing a clip"). Never click "Always approve in project", never
+  buy credits or upgrade.
 - Never type a password, solve a CAPTCHA, accept terms or grant access. Never post to TikTok.
 - Drive: only create the job's folders and add files to them; never delete, move, rename or share. Edit only this
   job's row on the board; add a row only for a job started from links (step 2), and never delete one.
@@ -41,11 +45,12 @@ job with **Blocked** when a stop below is hit. Flow steps: [flow.md](flow.md). E
 ## Stop (Status = Blocked, reason in Notes, Flow credits used = the running total so far, go on to step 11; a job started from links stops here instead)
 - The Google Sheets or Drive connector isn't connected or can't edit the board / job folder (say which).
 - `rv.py doctor` reports something missing (it prints the install line; tell the person and end the session).
-- Veo 3.1 - Lite isn't offered, a clip would go over the credit limit, or a cost request shows no cost.
+- Veo 3.1 - Lite isn't offered, a clip would go over the credit limit, or a cost request shows no cost. (An edit
+  that doesn't fit isn't a stop: make a new clip instead, flow.md "Fixing a clip".)
 - A sign-in page, a CAPTCHA, or a browser or Google account permission or access prompt appears in Chrome (Flow's
   own cost request is not one: flow.md "Clips" handles it).
 - The product page can't be read and there is no product-only photo.
-- The plan check (step 6) still fails after two fixes, or a clip is still wrong after its retries (step 7).
+- The plan check (step 6) still fails after two fixes, or a scene is still wrong after its edit and 2 new clips (step 7).
 - The product, listing or photos carry ANOTHER brand's name or logo and the seller isn't that brand's official store.
   Write what you saw.
 - A Flow helper keeps failing after one reload of the Flow tab (Flow changed its page).
@@ -113,26 +118,44 @@ video linked in Idea / angle (template.md). Take a row only if Status is
      fictional young adult (age, hair, clothes in one line). One bright, tidy room for all four.
    - `pov` and `unboxing`: as in checks.md "Styles"; `line` is empty.
    - `template`: scenes, lines, length and sound from `template.txt`, as template.md "plan.json and Flow" says.
+   - **4 s shots** (the person's message says "4s", "4 s" or "short shots", or Idea / angle contains "4s"; not for
+     `unboxing` or `template`, which keep their own timing): write `"shot": 4` and `"length": [18, 30]`. Veo 3.1 -
+     Lite still makes 8 s clips; only about 4 s of each is kept (step 8), so each scene is one short action that is
+     done by the 4th second, then the person or hand holds still. `review`: 5 scenes, lines 6-10 words (~3 s): 1 hook,
+     2 using it, 3 close-up, 4 a second claimed detail, 5 colours / variants then "Tap the cart below to check it
+     out!" (up to 14 words). `pov`: 5 shots (checks.md "Styles"). Otherwise `"shot": 8` (the default).
    - Actions as body mechanics (which hand, where the fingers are, what touches what, direction, end position), one
      simple real action per scene, from the lock card. Close-ups: the product stands still, the camera is fixed or
      pushes in slowly (never an orbit or a turn).
 5. **Pictures in Flow** (flow.md "Pictures"): upload the lock photos, make each scene's start picture (and an end
    picture where flow.md says so), pick takes by checks.md "Pictures".
-6. **Plan check (no question).** Lines: English, 12-18 words (template: about as long as the template's lines),
-   listing claims only, numbers as digits. Pictures pass checks.md. Veo 3.1 - Lite is the video default and a clip's
-   quoted cost fits in the limit: every planned clip (one per scene: 4, or a template's count) plus 2 retries must fit
-   in what is left of it, and a template has at most 6 scenes (template.md "How many clips"). Something fails → fix
-   it and check again; twice → stop. Write a short plan summary in Notes.
-7. **Clips** (flow.md "Clips"): one clip per scene with Veo 3.1 - Lite, 9:16, 8 s, start frame (+ end frame where
-   flow.md says), the prompt word for word. Keep a running total of credits approved, starting from the row's
-   Flow credits used (empty = 0), so a row made again never gets a second full limit. Log every Generate in
-   `prompts.txt` (flow.md "Prompt log"). Download them, `rv.py take`, then `rv.py speech <slug> all` (review, and
-   template with `"voice": true`) and `rv.py sheet <slug>`, and check every clip by checks.md "Clips". Wrong clip →
-   regenerate it (up to twice, each time with a simpler action or a more exact product sentence), then once with a simpler action (for pov: the product
-   alone on the table, slow push-in); still wrong → stop.
+6. **Plan check (no question).** Lines: English, 12-18 words (4 s shots: 6-10, the last up to 14; template: about as
+   long as the template's lines), listing claims only, numbers as digits. Pictures pass checks.md. Veo 3.1 - Lite is
+   the video default and a clip's quoted cost fits in the limit: every planned clip (one per scene: 4, 5 with 4 s
+   shots, or a template's count) plus one clip edit (flow.md "Fixing a clip") must fit in what is left of it, and a
+   template has at most 6 scenes (template.md "How many clips"). Something fails → fix it and check again; twice →
+   stop. Write a short plan summary in Notes.
+7. **Clips, one at a time** (flow.md "Clips"): scene 1 first, then 2, …. Make the scene's clip with Veo 3.1 - Lite,
+   9:16, 8 s, start frame (+ end frame where flow.md says), the prompt word for word; download it, `rv.py take`, and
+   check it **right away, before the next clip is made**: `rv.py speech <slug> <N>` (a clip with a line), `rv.py
+   sheet <slug>`, and checks.md "Clips". Fix what's wrong before going on:
+   - The fault is outside a clean stretch long enough for the cut (step 8; 4 s shots: about 4 s) → nothing to fix;
+     note the stretch.
+   - Otherwise a wrong look (the product, a material, the lid, hands, face, an extra part) → **edit the clip** in Flow
+     (flow.md "Fixing a clip"), and check the edited clip the same way.
+   - The edit didn't fix it or broke something else, or the speech is wrong (an edit can't fix words) → a **new clip**
+     with Veo 3.1 - Lite: first with a more exact product sentence, then once with a simpler action (pov: the product
+     alone on the table, slow push-in). Each new clip is checked and fixed the same way: an edit first, then the next
+     new clip. A scene still wrong after 2 new clips → stop.
+   - Carry every fix into the prompts of the clips still to make (the sentence that kept the lid right, the simpler
+     action), so the same fault isn't made again. Each fix goes in Notes.
+   Keep a running total of credits approved (clips and edits), starting from the row's Flow credits used (empty = 0),
+   so a row made again never gets a second full limit. Log every Generate and every edit in `prompts.txt` (flow.md
+   "Prompt log").
 8. **Cut and join.** Choose each clip's clean stretch by checks.md "Clean cut" and write `cut.json`:
    `[{"clip": 1, "from": 0.4, "to": 4.6}, …]` in play order. `rv.py join <slug>`. Lengths: review 22-30 s, pov 20-30 s,
-   unboxing 14-20 s, template its plan.json "length"; too short → one or two extra shots (flow.md "Extra shots"), never a flawed second.
+   unboxing 14-20 s, template and 4 s shots their plan.json "length"; too short → one or two extra shots (flow.md
+   "Extra shots"), never a flawed second.
 9. **Deliver** to the job folder's `output/`: `out/<slug>-drive.mp4` uploaded as `<slug>-review.mp4`;
    `<slug>-tiktok.txt` (a hook line, the product name, "Tap the cart below to check it out!", the disclosure line —
    review: "This video uses an AI-generated presenter. Contains affiliate links."; pov / unboxing: "This video was
@@ -145,8 +168,9 @@ video linked in Idea / angle (template.md). Take a row only if Status is
 10. **Board.** Final video = Drive link of the video, TikTok caption = Drive link of the caption file, Flow credits
     used = the running total, Notes = your decisions (dropped claims, regenerations, skipped files) + "Prompts: <Drive
     link>" + "Khi đăng: bật nhãn AI-generated content và công bố nội dung thương mại / TikTok Shop; nhạc chọn trong
-    Commercial Music Library". Status **Ready for review**. Tell the person "Job #N: ready for review" with the link.
-11. **Next job.** Read the board again; take the oldest takeable Queued row from step 2. None left → the one retry:
+    Commercial Music Library". Status **Ready for review**. Tell the person "Job #N: ready for review" with the link, then go straight on to
+    step 11 without waiting for an answer (a job started from links stops here, step 2).
+11. **Next job.** Never ask whether to go on. Read the board again; take the oldest takeable Queued row from step 2. None left → the one retry:
     the oldest Blocked row whose Notes start with "Flow tạm thời:" and don't contain "Đã thử lại": add "Đã thử lại
     <date>" to Notes, set Status Queued and make it; its credit limit counts from the row's Flow credits used, as
     in "Changes requested". Ends Blocked again → it stays Blocked. Nothing left → say "No

@@ -60,10 +60,10 @@ def _voice(job: Path) -> bool:
 
 
 def _range(job: Path) -> tuple:
-    """A template's length comes from plan.json "length": [lo, hi] (the template video's length, give or take)."""
-    if _style(job) != 'template':
-        return RANGES[_style(job)]
-    lo, hi = _plan(job).get('length') or TEMPLATE_RANGE
+    """plan.json "length": [lo, hi] wins when set (a template's video length; a 4 s shot job's shorter video);
+    otherwise the style's usual range."""
+    default = TEMPLATE_RANGE if _style(job) == 'template' else RANGES[_style(job)]
+    lo, hi = _plan(job).get('length') or default
     return float(lo), float(hi)
 
 
