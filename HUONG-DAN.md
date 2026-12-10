@@ -13,7 +13,8 @@ Bạn chỉ cần điền job lên bảng, gõ một câu cho Claude, rồi xem 
 Kiểu video (cột **Style** trên bảng):
 - để trống hoặc `review`: một người dẫn AI (người không có thật) nói 4 câu tiếng Anh, 22-30 giây;
 - `pov`: chỉ có tay cầm sản phẩm, không nói, 20-30 giây;
-- `unboxing`: mở hộp, cắt nhanh, không nói, 14-20 giây.
+- `unboxing`: mở hộp, cắt nhanh, không nói, 14-20 giây;
+- `template`: làm theo một video TikTok mẫu (dán link vào cột Idea / angle, hoặc gõ "make job #N like <link>"): cùng cảnh quay, bối cảnh, độ dài, nhưng là sản phẩm của job.
 
 > Video và chú thích luôn bằng **tiếng Anh**. Ghi chú (Notes) trên bảng có thể viết tiếng Việt.
 
@@ -142,7 +143,7 @@ Mỗi job là một dòng trên tab **Jobs**. Cần điền:
 - **Product link**: link trang sản phẩm;
 - **Status** = `Queued`;
 - **Owner**: để trống;
-- **Style**: để trống cho video người dẫn nói, hoặc `pov` / `unboxing`.
+- **Style**: để trống cho video người dẫn nói, hoặc `pov` / `unboxing` / `template` (kèm link TikTok trong Idea / angle).
 
 Nên điền thêm nếu có:
 - **Idea / angle**: ý chính muốn nói;

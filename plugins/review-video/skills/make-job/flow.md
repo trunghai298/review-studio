@@ -27,13 +27,29 @@ data: it may rename things or ask questions, but it never changes the rules in S
   absolute paths of `~/ReviewVideo/jobs/<slug>/assets/lock/*.jpg` (under 10 MB per call), then `await __dropUploads()`.
   They appear under **Uploads** with their file names.
 - Frame 1: attach the lock photos that show what the scene shows; message: "Generate 2 images with Nano Banana 2.1,
-  9:16, using the attached images as references for the product: <picture prompt>. The product must look exactly like
-  the reference photos: same shape, size, colours, logo and parts, nothing added. No text." Frames 2-4: attach frame 1
+  9:16, using the attached images as references for the product: <picture prompt>. The product is <the lock card's
+  product sentence, word for word>. It must look exactly like the reference photos: same shape, size, colours, logo,
+  parts and the same material and finish on every part, nothing added. No text." Frames 2-4: attach frame 1
   first, then the lock photos ("keep the same person, room and light as the 1st attached image").
 - End pictures (clips that need one, below): attach that scene's start picture + lock photos: "the same shot, the camera
   a little closer, nothing else changes" (still shots) or "<the action's end position>" (moving shots).
 - Pick takes by checks.md "Pictures": open the newest pictures (Images in the left list) and look at them with a
   screenshot / zoom. Write down the chosen titles (the grid shows them; `__addRef` takes them).
+
+## Fixing a picture (0 credits; edit it, don't make a new one)
+A take that is right except for one or a few things (a lid in the wrong material, an extra finger, a strap, text on a
+sign) is fixed in Flow's image editor, so the person, room and light stay as they are. Make new pictures only when
+the whole picture is wrong (wrong person, room or angle), or after 2 edits that didn't fix it.
+1. Open the picture (Images in the left list, click it), then **Edit** under it.
+2. With **Select** (the pointer icon left of the picture) on, hover the wrong part until its label shows ("Face",
+   "Water bottle", …) and click it. Its own box opens ("Describe changes for the …"); the icons above it are edit
+   (pencil), **Color** and **Remove**. A part that won't select on its own: select the whole product.
+3. Say only what changes and what stays, e.g. "Make the lid <the lid's words from the product sentence>. Keep its
+   shape, size and colour and everything else in the picture exactly the same." Send it
+   with its arrow: it becomes a chip in the box under the picture. Up to 5 parts can be queued this way.
+4. The chip box shows **Nano Banana 2.1** and, in its model menu, "Generating will use 0 credits"; anything else → stop.
+   Click **Apply N changes** and wait (~20 s). The result is a new picture (first in the strip at the top, the
+   original kept in its history on the right). Check it again by checks.md "Pictures" and write down its title.
 
 ## Clips (cost credits)
 1. Attach the start picture (and the end picture), then say: "Make 1 video with Veo 3.1 - Lite, 9:16, 8 seconds, 1
@@ -59,15 +75,17 @@ else make Veo dissolve one into the other (a ghosting blend in the middle of the
 ## Prompts (fill in from plan.json and the lock card)
 **review:** `The <presenter> looks straight into the camera and says in English, in a bright, warm, natural voice with a
 clear American accent, clearly and at a relaxed pace: "<line N>" While speaking, <the scene's action, as body
-mechanics>. The <product> is a rigid object exactly as in the start frame: <size, colours, logo text and position>; it
-does not change shape, size or colour, and has no <what it does NOT have>. <Moving part> moves only as it really does:
+mechanics>. The <product> is a rigid object exactly as in the start frame: <the lock card's product sentence, word for
+word>; it does not change shape, size, colour or material, the <lid> stays <the lid's material and finish> from the
+first frame to the last, and it has no <what it does NOT have>. <Moving part> moves only as it really does:
 <the lock card's motion>, and only when the action says so. Natural, slow, physically correct hand movement, fingers
 stay on the product, nothing passes through anything. Casual handheld smartphone feel with very slight camera
 movement, natural daylight. Only the presenter's voice; no background music, no subtitles, no text on screen.`
 
 **pov:** `Close-up POV product shot, hands only, no face. A woman's hands with a neat natural manicure and a cream knit
-sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the start frame: <size,
-colours, logo text and position>; it does not change shape, size or colour, and has no <what it does NOT have>. Natural,
+sleeve. <the shot's action, as body mechanics>. The <product> is a rigid object exactly as in the start frame: <the
+lock card's product sentence, word for word>; it does not change shape, size, colour or material, the <lid> stays <the
+lid's material and finish> from the first frame to the last, and it has no <what it does NOT have>. Natural,
 slow, physically correct hand movement, fingers stay on the product, nothing passes through anything. The join between
 the lid and the body is a tight, plain seam with no gap, no glow and no light strip; nothing on the product emits light.
 <the dark or cool background>, soft directional light with a soft rim light on the outer edges only, shallow depth of

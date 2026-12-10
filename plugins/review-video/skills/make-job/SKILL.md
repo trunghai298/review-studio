@@ -1,6 +1,6 @@
 ---
 name: make-job
-description: Make a Review Jobs board job's 9:16 TikTok product video end to end with Google Flow (Veo 3.1 - Lite) and deliver it to the job's Drive folder. Default style is a fictional AI presenter speaking 4 English lines; Style "pov" (silent hands-only showcase) and "unboxing" (silent fast cuts) are options. Reads and writes the board (Google Sheet) and Drive with Claude's Google Sheets / Google Drive connectors and drives Flow and the product page with Claude in Chrome. Use when someone says "make job #N", "làm job số N", "next job", "run the queue", or "redo job #N" after Changes requested.
+description: Make a Review Jobs board job's 9:16 TikTok product video end to end with Google Flow (Veo 3.1 - Lite) and deliver it to the job's Drive folder. Default style is a fictional AI presenter speaking 4 English lines; Style "pov" (silent hands-only showcase) and "unboxing" (silent fast cuts) are options, and "template" follows a TikTok video the person links (watched in Chrome, same shots, setting and length). Reads and writes the board (Google Sheet) and Drive with Claude's Google Sheets / Google Drive connectors and drives Flow and the product page with Claude in Chrome. Use when someone says "make job #N", "làm job số N", "next job", "run the queue", or "redo job #N" after Changes requested, or pastes a TikTok link to follow ("make job #N like <link>").
 allowed-tools: Bash(python3 ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Bash(python ${CLAUDE_PLUGIN_ROOT}/scripts/rv.py *), Read, Write(~/ReviewVideo/**), Edit(~/ReviewVideo/**), mcp__claude-in-chrome__*, mcp__claude_ai_Google_Sheets__get_spreadsheet, mcp__claude_ai_Google_Sheets__get_values, mcp__claude_ai_Google_Sheets__update_values, mcp__claude_ai_Google_Drive__search_files, mcp__claude_ai_Google_Drive__get_file_metadata, mcp__claude_ai_Google_Drive__create_file, mcp__claude_ai_Google_Drive__read_file_content, mcp__claude_ai_Google_Drive__download_file_content
 ---
 
@@ -55,7 +55,8 @@ job with **Blocked** when a stop below is hit. Flow steps: [flow.md](flow.md). E
 ## The board
 Columns: Job # · Status · Owner · Product name · Product link · Job folder · Idea / angle · Presenter · Colours /
 variants · Affiliate link · Music mood · Notes · Final video · TikTok caption · Approved by · Posted date · Flow credits
-used · Style. Style: empty or `review` = presenter talks (default); `pov`; `unboxing`. Take a row only if Status is
+used · Style. Style: empty or `review` = presenter talks (default); `pov`; `unboxing`; `template` = follow the TikTok
+video linked in Idea / angle (template.md). Take a row only if Status is
 **Queued** (or the old **Muse queued**) or **Changes requested**, and Owner is empty, `Muse` or your owner name.
 **Clips ready** rows are left for a person.
 
@@ -74,12 +75,22 @@ used · Style. Style: empty or `review` = presenter talks (default); `pov`; `unb
      scale if there is one. Save each with `rv.py photo <slug> <image url> <name>` (add `--page-host <host>` when the
      image is on the shop's own site), crop tight to the product with `rv.py crop` (look at it first with Read), and
      keep the crops as `lock/01-front.jpg`, `lock/02-back.jpg`, …. Leave out any photo with text, badges, arrows,
-     props, people, packaging or other colours that can't be cropped away. Never edit a photo with an image model.
+     props, people, packaging or other colours that can't be cropped away. Never edit a lock photo with an image
+     model (a generated picture may be edited: flow.md "Fixing a picture").
    - Lock card `assets/lock/lock-card.txt` (write it with the Write tool): size and how big it is in an adult's hand;
      shape, materials, finish, exact colours of each part; logo / printed text, where, which way it reads; every
      moving part and exactly how it moves (watch the listing's how-to video if there is one); what it does NOT have.
+     **Materials per part**, from the product page as written (quote its words: "BPA-free plastic lid", "stainless
+     steel body"), each with its finish (matte, glossy, clear, see-through, printed pattern) and colour; the lid,
+     cap and straw first. A part the page doesn't name → what the lock photos show, marked "(from photos)".
+   - On the card, write one **product sentence**: the product's size, then each part's material, finish and colour,
+     then its logo text and position, e.g. "a 24 oz tumbler: matte black plastic lid with a clear see-through
+     straw, stainless steel body with a brown tortoise print, white 'owala' logo up the front". Every picture and
+     clip prompt uses it word for word, so the lid stays the same material in the whole video.
    - Upload the lock photos and the card to the job folder's `assets/lock/` (Drive connector, file reference from
      `rv.py ref <slug> assets/lock/<file>`). Fewer than front + back + the moving parts → say so in Notes.
+   - **Template video** (Style `template`, or a TikTok link in Idea / angle or in the person's message): watch it
+     and write `assets/template.txt` as template.md says. The whole video then follows it (template.md).
 4. **Plan** → write `plan.json` in the job folder: `{"style", "claims": ["…quoted…"], "presenter": "…", "room": "…",
    "scenes": [{"n": 1, "line": "…", "action": "…", "frame": "…"}, …]}`. Follow Idea / angle; drop any asked-for claim
    the listing doesn't make (Notes).
@@ -88,27 +99,31 @@ used · Style. Style: empty or `review` = presenter talks (default); `pov`; `unb
      4 colours / variants ending "Tap the cart below to check it out!". Presenter: the Presenter column, or a new
      fictional young adult (age, hair, clothes in one line). One bright, tidy room for all four.
    - `pov` and `unboxing`: as in checks.md "Styles"; `line` is empty.
+   - `template`: scenes, lines, length and sound from `template.txt`, as template.md "plan.json and Flow" says.
    - Actions as body mechanics (which hand, where the fingers are, what touches what, direction, end position), one
      simple real action per scene, from the lock card. Close-ups: the product stands still, the camera is fixed or
      pushes in slowly (never an orbit or a turn).
 5. **Pictures in Flow** (flow.md "Pictures"): upload the lock photos, make each scene's start picture (and an end
    picture where flow.md says so), pick takes by checks.md "Pictures".
-6. **Plan check (no question).** Lines: English, 12-18 words, listing claims only, numbers as digits. Pictures pass
-   checks.md. Veo 3.1 - Lite is the video default and a clip's quoted cost fits in the limit (4 clips must fit with
-   room for retries). Something fails → fix it and check again; twice → stop. Write a short plan summary in Notes.
+6. **Plan check (no question).** Lines: English, 12-18 words (template: about as long as the template's lines),
+   listing claims only, numbers as digits. Pictures pass checks.md. Veo 3.1 - Lite is the video default and a clip's
+   quoted cost fits in the limit: every planned clip (one per scene: 4, or a template's count) plus 2 retries must fit
+   in what is left of it, and a template has at most 6 scenes (template.md "How many clips"). Something fails → fix
+   it and check again; twice → stop. Write a short plan summary in Notes.
 7. **Clips** (flow.md "Clips"): one clip per scene with Veo 3.1 - Lite, 9:16, 8 s, start frame (+ end frame where
    flow.md says), the prompt word for word. Keep a running total of credits approved. Log every Generate in
-   `prompts.txt` (flow.md "Prompt log"). Download them, `rv.py take`, then `rv.py speech <slug> all` (review) and
-   `rv.py sheet <slug>`, and check every clip by checks.md "Clips". Wrong clip → regenerate it (up to twice, each time
-   with a simpler action or a more exact product sentence), then once with a simpler action (for pov: the product
+   `prompts.txt` (flow.md "Prompt log"). Download them, `rv.py take`, then `rv.py speech <slug> all` (review, and
+   template with `"voice": true`) and `rv.py sheet <slug>`, and check every clip by checks.md "Clips". Wrong clip →
+   regenerate it (up to twice, each time with a simpler action or a more exact product sentence), then once with a simpler action (for pov: the product
    alone on the table, slow push-in); still wrong → stop.
 8. **Cut and join.** Choose each clip's clean stretch by checks.md "Clean cut" and write `cut.json`:
    `[{"clip": 1, "from": 0.4, "to": 4.6}, …]` in play order. `rv.py join <slug>`. Lengths: review 22-30 s, pov 20-30 s,
-   unboxing 14-20 s; too short → one or two extra shots (flow.md "Extra shots"), never a flawed second.
+   unboxing 14-20 s, template its plan.json "length"; too short → one or two extra shots (flow.md "Extra shots"), never a flawed second.
 9. **Deliver** to the job folder's `output/`: `out/<slug>-drive.mp4` uploaded as `<slug>-review.mp4`;
    `<slug>-tiktok.txt` (a hook line, the product name, "Tap the cart below to check it out!", the disclosure line —
    review: "This video uses an AI-generated presenter. Contains affiliate links."; pov / unboxing: "This video was
-   made with AI. Contains affiliate links." — and 4-6 hashtags including #affiliate); `<slug>-prompts.txt`. Also
+   made with AI. Contains affiliate links."; template: the review line if a person shows, otherwise the pov one —
+   and 4-6 hashtags including #affiliate; template: also its "On-screen text:" and sound lines, template.md); `<slug>-prompts.txt`. Also
    upload `clipN.mp4` (the kept takes), `plan.json` and `cut.json` to `assets/work/` (the pictures stay in the
    Flow project named in Notes), so a redo can happen on any computer; a file the connector refuses as too big is
    skipped and Notes says "redo on <owner name>'s computer". Files are written to the job folder with the Write

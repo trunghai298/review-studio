@@ -51,6 +51,20 @@ class CheckAllTest(unittest.TestCase):
             self.assertFalse(r['ok'])
             self.assertEqual(r['heard'], 'missing')
 
+    def test_check_all_skips_scenes_without_a_line(self):
+        # a talking template can have a hands-only shot with no line: nothing to hear, so it is not checked
+        heard = {'clip1.mp4': [{'start': 0.5, 'end': 5.0, 'text': LINE1}]}
+        with TempWork():
+            job = paths.job_dir('job-a', create=True)
+            (job / 'plan.json').write_text(json.dumps({'style': 'template', 'voice': True, 'scenes': [
+                {'n': 1, 'line': LINE1}, {'n': 2, 'line': ''}, {'n': 3}]}))
+            for n in (1, 2, 3):
+                make_clip(job / f'clip{n}.mp4', 1)
+            with mock.patch.object(speech, 'transcribe', side_effect=lambda c: heard[c.name]):
+                results = speech.check_all('job-a')
+            self.assertEqual([r['clip'] for r in results], [1])
+            self.assertTrue(results[0]['ok'])
+
     def test_check_all_uses_transcribe(self):
         heard = {'clip1.mp4': [{'start': 0.5, 'end': 5.0, 'text': LINE1}],
                  'clip2.mp4': [{'start': 0.4, 'end': 3.0, 'text': 'The lid flips and stuff.'}]}

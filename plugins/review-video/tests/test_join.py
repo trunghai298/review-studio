@@ -6,9 +6,9 @@ from tests.helpers import TempWork, make_clip
 from rvlib import join, media, paths
 
 
-def _job(style, clips, cut, audio=None):
+def _job(style, clips, cut, audio=None, **plan):
     job = paths.job_dir('job-a', create=True)
-    (job / 'plan.json').write_text(json.dumps({'style': style, 'scenes': []}))
+    (job / 'plan.json').write_text(json.dumps({'style': style, 'scenes': [], **plan}))
     for i, seconds in enumerate(clips, 1):
         make_clip(job / f'clip{i}.mp4', seconds, audio=(audio or {}).get(i, True), noisy=seconds >= 8)
     (job / 'cut.json').write_text(json.dumps(cut))
@@ -32,6 +32,22 @@ class JoinTest(unittest.TestCase):
             review, drive = join.join('job-a')
             self.assertFalse(media.probe(review)['has_audio'])
             self.assertFalse(media.probe(drive)['has_audio'])
+
+    def test_template_with_voice_keeps_sound_and_uses_its_length(self):
+        # a TikTok template video sets the length and whether someone talks
+        with TempWork():
+            _job('template', [3, 3], [{'clip': 1, 'from': 0, 'to': 2}, {'clip': 2, 'from': 0, 'to': 2}],
+                 voice=True, length=[3, 5])
+            review, drive = join.join('job-a')
+            self.assertTrue(media.probe(review)['has_audio'])
+            self.assertTrue(join.length_note('job-a', review).startswith('4.0 s (template: 3-5 s)'))
+
+    def test_template_without_voice_is_silent(self):
+        with TempWork():
+            _job('template', [3], [{'clip': 1, 'from': 0, 'to': 2}], length=[8, 10])
+            review, drive = join.join('job-a')
+            self.assertFalse(media.probe(review)['has_audio'])
+            self.assertIn('WARNING: outside 8-10 s', join.length_note('job-a', review))
 
     def test_join_review_clip_without_audio(self):
         with TempWork():
