@@ -57,6 +57,8 @@ def check_all(slug: str) -> list:
     plan = json.loads((job / 'plan.json').read_text(encoding='utf-8'))
     out = []
     for sc in plan['scenes']:
+        if not sc.get('line'):  # a shot with nothing to say (a template's hands-only shot) has nothing to check
+            continue
         clip = job / f'clip{sc["n"]}.mp4'
         if not clip.is_file():
             out.append({'clip': sc['n'], 'score': 0.0, 'ok': False, 'start': 0.0, 'end': 0.0, 'heard': 'missing'})

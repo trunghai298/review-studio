@@ -38,7 +38,8 @@ part of it (a strap hanging below a lid was missed that way). Compare with the l
 ## Clips
 Make the sheet (`rv.py sheet <slug>`, then Read `out/clips.jpg`: row N = clipN, one frame every 0.5 s) and look at
 full frames where something seems off (`rv.py frames <slug> clipN.mp4 <seconds>…`, then Read them).
-- Speech (review): `rv.py speech <slug> all` must print OK (≥ 0.85 of the line's words in order). FAIL → regenerate.
+- Speech (review, and a template with `"voice": true`): `rv.py speech <slug> all` must print OK (≥ 0.85 of the
+  line's words in order) for every clip with a line; clips without one are skipped. FAIL → regenerate.
 - Product: same shape, size, colours and logo all the way through; no added or missing parts; no melting, bending or
   flicker; no glowing line or gap at the lid seam; nothing added anywhere.
 - Material: every part keeps the lock card's material and finish in every frame of every clip; the lid is the same
@@ -58,7 +59,7 @@ What Veo 3.1 - Lite does wrong most (seen 2026-12-07):
 ## Clean cut (`cut.json`)
 - Step through each clip on the sheet against the lock photos and keep only its clean stretch, usually 2-5 s. Never
   keep a second where a detail is added, missing or changed, even a small one, a part's material or finish included.
-- review: never cut inside a spoken line. `rv.py speech` prints each clip's speech start and end (rounded to whole
+- review, and a template with `"voice": true`: never cut inside a spoken line. `rv.py speech` prints each clip's speech start and end (rounded to whole
   segments): start the stretch ~0.2 s before the speech start and end it ~0.3 s after the speech end, then check on the
   sheet that the end isn't inside the next movement. A flawed second during speech → regenerate that clip.
 - pov: cut on movement, hero shot last. unboxing: 0.7-1.6 s shots, hero shot last.

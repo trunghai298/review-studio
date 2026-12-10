@@ -105,14 +105,16 @@ video linked in Idea / angle (template.md). Take a row only if Status is
      pushes in slowly (never an orbit or a turn).
 5. **Pictures in Flow** (flow.md "Pictures"): upload the lock photos, make each scene's start picture (and an end
    picture where flow.md says so), pick takes by checks.md "Pictures".
-6. **Plan check (no question).** Lines: English, 12-18 words, listing claims only, numbers as digits. Pictures pass
-   checks.md. Veo 3.1 - Lite is the video default and a clip's quoted cost fits in the limit (4 clips must fit with
-   room for retries). Something fails → fix it and check again; twice → stop. Write a short plan summary in Notes.
+6. **Plan check (no question).** Lines: English, 12-18 words (template: about as long as the template's lines),
+   listing claims only, numbers as digits. Pictures pass checks.md. Veo 3.1 - Lite is the video default and a clip's
+   quoted cost fits in the limit: every planned clip (one per scene: 4, or a template's count) plus 2 retries must fit
+   in what is left of it, and a template has at most 6 scenes (template.md "How many clips"). Something fails → fix
+   it and check again; twice → stop. Write a short plan summary in Notes.
 7. **Clips** (flow.md "Clips"): one clip per scene with Veo 3.1 - Lite, 9:16, 8 s, start frame (+ end frame where
    flow.md says), the prompt word for word. Keep a running total of credits approved. Log every Generate in
-   `prompts.txt` (flow.md "Prompt log"). Download them, `rv.py take`, then `rv.py speech <slug> all` (review) and
-   `rv.py sheet <slug>`, and check every clip by checks.md "Clips". Wrong clip → regenerate it (up to twice, each time
-   with a simpler action or a more exact product sentence), then once with a simpler action (for pov: the product
+   `prompts.txt` (flow.md "Prompt log"). Download them, `rv.py take`, then `rv.py speech <slug> all` (review, and
+   template with `"voice": true`) and `rv.py sheet <slug>`, and check every clip by checks.md "Clips". Wrong clip →
+   regenerate it (up to twice, each time with a simpler action or a more exact product sentence), then once with a simpler action (for pov: the product
    alone on the table, slow push-in); still wrong → stop.
 8. **Cut and join.** Choose each clip's clean stretch by checks.md "Clean cut" and write `cut.json`:
    `[{"clip": 1, "from": 0.4, "to": 4.6}, …]` in play order. `rv.py join <slug>`. Lengths: review 22-30 s, pov 20-30 s,
