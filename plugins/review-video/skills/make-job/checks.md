@@ -60,8 +60,11 @@ What Veo 3.1 - Lite does wrong most (seen 2026-12-07):
 - It drifts most late in a clip and during movement.
 
 ## Clean cut (`cut.json`)
-- Step through each clip on the sheet against the lock photos and keep only its clean stretch, usually 2-5 s. Never
+- Step through each clip on the sheet against the lock photos and keep its clean stretch, usually 2-5 s. Never
   keep a second where a detail is added, missing or changed, even a small one, a part's material or finish included.
+- The stretch always holds what the scene needs: its whole action, its whole line, a template shot's moment. Only the
+  end after that is cut. A fault inside it was edited or remade in step 7; one still there → back to step 7 for that
+  clip, never a shorter stretch that leaves the moment out.
 - review, and a template with `"voice": true`: never cut inside a spoken line. `rv.py speech` prints each clip's speech start and end (rounded to whole
   segments): start the stretch ~0.2 s before the speech start and end it ~0.3 s after the speech end, then check on the
   sheet that the end isn't inside the next movement. A flawed second during speech → regenerate that clip.

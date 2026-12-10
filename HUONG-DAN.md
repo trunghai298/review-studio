@@ -184,8 +184,9 @@ Video có 5 cảnh, dài khoảng 18-30 giây, lời nói ngắn hơn. Không d�
 
 #### Claude tự kiểm tra từng clip
 Claude làm từng clip một: làm xong một clip là xem ngay, có lỗi (nắp đổi chất liệu, ngón tay xuyên qua sản phẩm…) thì
-sửa luôn rồi mới làm clip sau: cắt bỏ đoạn lỗi nếu được, không thì sửa clip trong Flow (khoảng 24 tín dụng), sửa
-không được thì làm clip mới (khoảng 10 tín dụng). Mọi lần sửa đều nằm trong giới hạn tín dụng của job và được ghi
+sửa luôn rồi mới làm clip sau. Lỗi nằm trong phần cảnh cần (động tác, câu nói, khoảnh khắc của video mẫu) thì sửa clip
+trong Flow (khoảng 24 tín dụng), sửa không được thì làm clip mới (khoảng 10 tín dụng); Claude không cắt ngắn cảnh để bỏ
+lỗi. Chỉ phần thừa sau khi cảnh đã xong mới được cắt. Mọi lần sửa đều nằm trong giới hạn tín dụng của job và được ghi
 trong Notes.
 
 Một job thường mất 20-40 phút. Trong lúc đó:
