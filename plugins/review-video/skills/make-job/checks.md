@@ -25,6 +25,10 @@ part of it (a strap hanging below a lid was missed that way). Compare with the l
 ## Pictures (before any clip)
 - The product matches the lock set: shape, size in the hand, colours, logo text and position, every part; nothing
   added (straps, buttons, rings, text, stickers), no glow or light strip at the lid seam.
+- Every part is the material and finish on the lock card, the lid above all (matte plastic stays matte plastic, never
+  metal, glass, glossy or see-through; a clear straw stays clear), and the same in every picture of the job.
+- One or a few things wrong and the rest right → fix it with the image editor (flow.md "Fixing a picture"), don't make
+  a new picture.
 - The side the scene needs faces the camera.
 - A natural grip: five fingers, held where a person really would.
 - review: the same face, hair and clothes in every frame, a fictional person (not someone recognisable). pov: no face,
@@ -37,6 +41,8 @@ full frames where something seems off (`rv.py frames <slug> clipN.mp4 <seconds>�
 - Speech (review): `rv.py speech <slug> all` must print OK (≥ 0.85 of the line's words in order). FAIL → regenerate.
 - Product: same shape, size, colours and logo all the way through; no added or missing parts; no melting, bending or
   flicker; no glowing line or gap at the lid seam; nothing added anywhere.
+- Material: every part keeps the lock card's material and finish in every frame of every clip; the lid is the same
+  in clip 1 and clip 4. A lid that turns shiny, metallic, see-through or another colour, even for a moment, is a fault.
 - Interaction: five fingers, a real grip, no fingers through the product, no floating; a moving part moves the real way
   and only when the action says so; the product doesn't jump between hands; pov: no hand on a mechanism.
 - review: the same face throughout; pov: no face or person, the same hands and sleeve, the background stays dark.
@@ -51,7 +57,7 @@ What Veo 3.1 - Lite does wrong most (seen 2026-12-07):
 
 ## Clean cut (`cut.json`)
 - Step through each clip on the sheet against the lock photos and keep only its clean stretch, usually 2-5 s. Never
-  keep a second where a detail is added, missing or changed, even a small one.
+  keep a second where a detail is added, missing or changed, even a small one, a part's material or finish included.
 - review: never cut inside a spoken line. `rv.py speech` prints each clip's speech start and end (rounded to whole
   segments): start the stretch ~0.2 s before the speech start and end it ~0.3 s after the speech end, then check on the
   sheet that the end isn't inside the next movement. A flawed second during speech → regenerate that clip.

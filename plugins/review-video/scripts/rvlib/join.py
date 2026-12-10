@@ -1,7 +1,8 @@
 """Join the clean stretches of a job's clips (cut.json) into the finished video and a small copy for Drive.
 
 cut.json: [{"clip": 1, "from": 0.6, "to": 5.2}, ...] in play order. plan.json's "style" decides the sound:
-review keeps the voices (loudness -14 LUFS; a clip with no sound gets silence), pov and unboxing are silent.
+review keeps the voices (loudness -14 LUFS; a clip with no sound gets silence), pov and unboxing are silent, and a
+template (a TikTok video to follow) keeps them only when plan.json says "voice": true.
 """
 import hashlib
 import json
@@ -13,6 +14,7 @@ from .paths import inside, job_dir
 
 DRIVE_CAP = 7_000_000
 RANGES = {'review': (22, 30), 'pov': (20, 30), 'unboxing': (14, 20)}
+TEMPLATE_RANGE = (8, 30)
 W, H, FPS = 720, 1280, 30
 
 
@@ -41,10 +43,28 @@ def load_cut(slug: str) -> list:
     return cut
 
 
-def _style(job: Path) -> str:
+def _plan(job: Path) -> dict:
     plan = job / 'plan.json'
-    style = json.loads(plan.read_text(encoding='utf-8')).get('style') if plan.is_file() else None
-    return style if style in RANGES else 'review'
+    return json.loads(plan.read_text(encoding='utf-8')) if plan.is_file() else {}
+
+
+def _style(job: Path) -> str:
+    style = _plan(job).get('style')
+    return style if style in RANGES or style == 'template' else 'review'
+
+
+def _voice(job: Path) -> bool:
+    """review keeps the voices; a template keeps them when someone talks in the template video (plan "voice")."""
+    style = _style(job)
+    return style == 'review' or (style == 'template' and _plan(job).get('voice') is True)
+
+
+def _range(job: Path) -> tuple:
+    """A template's length comes from plan.json "length": [lo, hi] (the template video's length, give or take)."""
+    if _style(job) != 'template':
+        return RANGES[_style(job)]
+    lo, hi = _plan(job).get('length') or TEMPLATE_RANGE
+    return float(lo), float(hi)
 
 
 def _join(job: Path, cut: list, out: Path, voice: bool):
@@ -93,8 +113,7 @@ def _drive_copy(src: Path, out: Path, voice: bool):
 def join(slug: str) -> tuple:
     job = job_dir(slug, create=True)
     cut = load_cut(slug)
-    style = _style(job)
-    voice = style == 'review'
+    voice = _voice(job)
     review, drive = job / 'out' / f'{slug}-review.mp4', job / 'out' / f'{slug}-drive.mp4'
     tmp = review.with_name(review.stem + '.part.mp4')
     _join(job, cut, tmp, voice)
@@ -104,10 +123,10 @@ def join(slug: str) -> tuple:
 
 
 def length_note(slug: str, review: Path) -> str:
-    style = _style(job_dir(slug))
-    lo, hi = RANGES[style]
+    job = job_dir(slug)
+    style, (lo, hi) = _style(job), _range(job)
     d = probe(review)['duration']
-    return f'{d:.1f} s ({style}: {lo}-{hi} s)' + ('' if lo <= d <= hi else f'  WARNING: outside {lo}-{hi} s')
+    return f'{d:.1f} s ({style}: {lo:g}-{hi:g} s)' + ('' if lo <= d <= hi else f'  WARNING: outside {lo:g}-{hi:g} s')
 
 
 def file_ref(slug: str, name: str) -> str:

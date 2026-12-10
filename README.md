@@ -10,7 +10,7 @@
 5. It puts the video, the TikTok caption and the prompt log in the job's Drive folder, and sets the row to
    **Ready for review**.
 
-The default style is a fictional AI presenter speaking English; `pov` and `unboxing` are the other Style options.
+The default style is a fictional AI presenter speaking English; `pov`, `unboxing` and `template` (follow a linked TikTok video) are the other Style options.
 
 ## Install (each teammate)
 

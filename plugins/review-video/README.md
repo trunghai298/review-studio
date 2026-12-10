@@ -10,6 +10,7 @@ row to **Ready for review**.
 | empty or `review` | A fictional AI presenter says 4 English lines (22-30 s), ending "Tap the cart below to check it out!" |
 | `pov` | Silent hands-only product showcase, dark premium look (20-30 s) |
 | `unboxing` | Silent fast cuts, hands only (14-20 s) |
+| `template` | Follows a TikTok video linked in Idea / angle (or pasted in chat): same shots, setting, styling and length, with the job's product |
 
 No captions or text are added to the video. Add music and switch on TikTok's AI-generated and commercial content
 labels when posting (the board's Notes remind you).
