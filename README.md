@@ -21,7 +21,8 @@ In Claude Code:
 /plugin install review-video@review-studio
 ```
 
-Then say `make job #12`, `next job` or `run the queue`. Setup (ffmpeg, whisper-cli, the Google connectors, Claude in
+Then say `make job #12`, `next job` or `run the queue`; to follow a TikTok, `make a video of <product link> like
+<TikTok link>` (no board row needed). Setup (ffmpeg, whisper-cli, the Google connectors, Claude in
 Chrome, the four settings) and how runs and approvals work: **[plugins/review-video/README.md](plugins/review-video/README.md)**.
 
 Staff guide (Vietnamese, step by step: install, the four settings, making and reviewing a job): **[HUONG-DAN.md](HUONG-DAN.md)**.

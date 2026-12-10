@@ -42,6 +42,8 @@ labels when posting (the board's Notes remind you).
 ## Run
 - `make job #12` makes that row, then goes on to the next **Queued** row by itself; `next job` or `run the queue`
   starts with the oldest Queued row. Keep Chrome open and don't click in it while Claude works.
+- Follow a TikTok: `make job #12 like <TikTok link>` (the row needs a Product link), or with no row at all
+  `make a video of <product link> like <TikTok link>`: Claude adds the row to the board and makes only that job.
 - Rows it takes: Status **Queued** (or the old **Muse queued**) or **Changes requested**, Owner empty, `Muse` or your
   name. Anything that needs a person ends **Blocked** with the reason in Notes.
 - Files on this computer: `~/ReviewVideo/jobs/<slug>/` (clips, plan, cut, the full-quality video in `out/`).

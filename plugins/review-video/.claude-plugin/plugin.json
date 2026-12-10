@@ -1,6 +1,6 @@
 {
   "name": "review-video",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Claude makes a Review Jobs board job's 9:16 TikTok video in Google Flow (Veo 3.1 - Lite, with a per-job credit limit): English talking presenter by default, pov and unboxing styles, video, caption and prompt log to the job's Drive folder.",
   "author": {
     "name": "Hai"
